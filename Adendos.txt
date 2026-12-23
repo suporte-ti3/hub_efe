@@ -1,0 +1,117 @@
+Dentro da empresa temos alguns setores:
+    - Comercial
+    - Administrativo
+    - Trabalhista
+    - Tributário
+    - Contábil
+    - Marketing
+    - Financeiro
+    - BPO Financeiro
+    - TI
+    - Legalização
+    - Recursos Humanos
+
+Estrutura de ferramentas (sendo elas automações, ferramentas e aplicativos)
+
+Comercial - Não temos
+Administrativo - Não temos
+Trabalhista:
+    DCTF Web
+    RPA Envio de Holerites via e-mail
+    Macro: Folha da PIAB
+    RPA: Separação de PDF Miura
+
+Tributário:
+    RPA: Consulta Optante Simples Nacional
+    RPA: Giss Online: Download Declaração NFS Prestados - Pasta Rotinas Automáticas
+    RPA: Giss Online: Download Declaração NFS Prestados
+    RPA: Giss Online: Download Declaração NFS Tomados
+    RPA: Giss Online: Download PDF Notas Prestados
+    RPA: Consulta de Débitos Estaduais: Posto Fiscal
+    RPA: Consulta de Débitos Municipais: Jundiaí
+    RPA: Consulta ICMS ST IOB
+    RPA: Mover DAS para pasta do cliente
+    RPA: Cofre Sieg: Download Notas da Empresa
+    RPA: Optar tipo de regime do Simples Nacional do ano seguinte - Ecac
+    RPA: Onvio - Envio da Calculadora do Simples Nacional
+    RPA: Emissão e Envio de Guias do Sefaz para o Cliente
+    Macro: Calculadora do Simples Nacional - 2026
+    RPA: Conferência Impostos DIRF
+    RPA: Envio de Guias do DAS para os clientes MEI
+    RPA: SPED e EFD
+    RPA: ECONET - Alíquotas Substituição Tributária(por NCM)(só dois segmentos)
+    Aplicativo: Download de nfs-e (ADN)
+    RPA: Exportação de relatatório de notas não lançadas
+    RPA: Relatório de notas (modelo giss)
+    RPA: Econet Substituição tributáriia
+    RPA: GISS Rotinas automaticas prestados(API PORTAL NACIONAL)
+
+Contábil:
+    Sistema: Quanta
+    Macro: Fluxo de caixa Miura
+    Macro: Importações Miura
+    Macro: Balance sheet Miura
+    Macro: Folha - Resumo
+    Macro: Folha - Provisões
+    Macro: Líquidos da Folha - Clube Jundiaiense
+    Macro: Resumo da Folha - Clube Jundiaiense
+    RPA: Exportação cartas domínio
+    RPA: Solicitações Gerais ONVIO (Anexos variáveis)
+    Aplicativo: Resumo da folha SPIG
+    Macro: Provisões de Férias e 13º SPIG
+
+Marketing: Não temos
+
+Financeiro:
+    RPA: Cobrança de Inadimplência - EFE
+    Sistema: efe dunning (cobrança de inadimplentes)
+
+BPO Financeiro:
+    Dashboard:Financeiro/Omie
+    Macro: Conversor OFX Bonafide/Itaú
+    Macro: Conversor OFX SS/Haver
+    Macro: Relatório Financeiro
+    Macro: Conversor OFX On Projetos
+    Aplicativo: Gerador de OFX
+    Aplicativo: Relatório Financeiro 
+    Macro: Conferencia Omie contra sistema soul good
+
+TI:
+    Dashboard Suporte TI
+    Macro: Gráfico gantt nexus
+    Dashboard: RPAs
+
+Legalização:
+    RPA: Consulta de Procuração Ecac
+    RPA: Assinatura Authentic
+    RPA: Taxa de alvará
+    RPA: Balcão do Empreendedor
+
+Recursos Humanos:
+    Sistema: Conecta EFE
+
+Geral:
+    Sistema: Workbench
+    Sistema: Qualidade
+    RPA: Onvio: Solicitações Gerais
+    RPA: Consulta de Débitos Federais: Ecac
+    RPA: Consulta de Exclusão do Simples Nacional
+    RPA: Onvio: Alerta de Pendências
+    RPA: Envio de Débitos Onvio
+    Sistema:  Suporte TI
+    RPA: Organização de arquivos XML de serviços prestados da EFE
+    Sistema: Conversor de PDF
+    RPA:Relatório de certificados
+    RPA: Dashboard Onvio
+    Dashboard: Onvio
+    RPA: Aviso tarefas e apontamentos teams
+    Aplicativo: LoteFacil EFE
+    Aplicativo: Solicitações gerais onvio(via api)
+    RPA: Aviso novos arquivos (ENTRADA E SAIDA CLIENTES)
+    Sistema: Nexus
+    RPA: Dashboard Gestta
+    RPA: Apontamentos e tarefas gestta
+    Análise de tarefas gestta (IA)
+
+
+Provavelmente essa lista possui sistemas não mais utilizados, alguns faltando, mas já da uma grande base do que temos.
