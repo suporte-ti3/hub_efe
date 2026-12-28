@@ -2,11 +2,11 @@
 códigos backend da ferramentas
 \interface -> Códigos da interface divididos em html, javascript e css
 \applications (ou qualquer outro nome que fizer mais sentido)
-\manager_tools\rpas -> Códigos de execução das automações
-\manager_tools\tools -> Códigos de execução das ferramentas
-\manager_tools\workflows -> Códigos de funcionamento de ERPs, CRMs e etc...
+\applications\rpas -> Códigos de execução das automações
+\applications\tools -> Códigos de execução das ferramentas
+\applications\workflows -> Códigos de funcionamento de ERPs, CRMs e etc...
 \chatbot -> arquivos de dados e funcionamento do chatbot de Suporte
 \core -> arquivos de código com classes e funções específicas do hub (não das automações)
 \data -> Arquivos .db e .json para armazenamento de dados (salvo o chatbot)
-\TI_Data -> arquivos .txt/.md para auxiliar programadores e TI no suporte e desenvolvimento do sistema
+\TI_data -> arquivos .txt/.md para auxiliar programadores e TI no suporte e desenvolvimento do sistema
 \futuras possíveis necessidades
