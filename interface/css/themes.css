@@ -1,4 +1,11 @@
-:root {
+/* HUB EFE — Paletas globais. Cada tema redefine os mesmos tokens. */
+
+/* ==================================================
+   1. GRAVITEC
+   ================================================== */
+
+:root,
+:root[data-theme="gravitec"] {
     color-scheme: dark;
     --background: #243447;
     --sidebar: #293c51;
@@ -9,4 +16,72 @@
     --text: #f2f6fa;
     --muted: #c0cfde;
     --border: #60778e;
+}
+
+/* ==================================================
+   2. SOLUÇÕES EMPRESARIAIS
+   ================================================== */
+
+:root[data-theme="solucoes"] {
+    color-scheme: dark;
+    --background: #192b24;
+    --sidebar: #004023;
+    --header: #24513b;
+    --surface: #304c3e;
+    --surface-hover: #39634c;
+    --accent: #86d7a8;
+    --text: #f3faf5;
+    --muted: #c1d9ca;
+    --border: #577b66;
+}
+
+/* ==================================================
+   3. PRESENTE
+   ================================================== */
+
+:root[data-theme="presente"] {
+    color-scheme: light;
+    --background: #f5f6f7;
+    --sidebar: #ffffff;
+    --header: #fafafa;
+    --surface: #ffffff;
+    --surface-hover: #e9edf0;
+    --accent: #36475b;
+    --text: #20262c;
+    --muted: #52606d;
+    --border: #c9d0d7;
+}
+
+/* ==================================================
+   4. CONTABILIDADE
+   ================================================== */
+
+:root[data-theme="contabilidade"] {
+    color-scheme: dark;
+    --background: #2c2220;
+    --sidebar: #520701;
+    --header: #65302b;
+    --surface: #49332f;
+    --surface-hover: #69433d;
+    --accent: #f2aaa1;
+    --text: #fff5f2;
+    --muted: #e1c5bf;
+    --border: #89635b;
+}
+
+/* ==================================================
+   5. BPO
+   ================================================== */
+
+:root[data-theme="bpo"] {
+    color-scheme: dark;
+    --background: #202b40;
+    --sidebar: #001B5C;
+    --header: #203d76;
+    --surface: #30466b;
+    --surface-hover: #3c5684;
+    --accent: #a9c8ff;
+    --text: #f4f7ff;
+    --muted: #c2d0e9;
+    --border: #627ba4;
 }

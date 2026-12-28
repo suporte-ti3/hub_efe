@@ -1,4 +1,9 @@
-// As seções são fragmentos HTML carregados dentro do painel central.
+/** HUB EFE — navigation.js: carregamento dos fragmentos HTML. */
+
+// ==================================================
+// 1. SEÇÕES E ESTADO
+// ==================================================
+
 const sections = {
     catalogo: "Catálogo",
     recentes: "Recentes",
@@ -10,6 +15,11 @@ const sections = {
 
 let navigationVersion = 0;
 
+// ==================================================
+// 2. NAVEGAÇÃO PRINCIPAL
+// ==================================================
+
+/** @param {string} section - Identificador da seção. */
 async function navigateTo(section) {
     if (!Object.hasOwn(sections, section)) return;
     const version = ++navigationVersion;
@@ -27,7 +37,13 @@ async function navigateTo(section) {
         const response = await fetch("html/hub/" + section + ".html");
         if (!response.ok) throw new Error("HTTP " + response.status);
         const html = await response.text();
-        if (version === navigationVersion) content.innerHTML = html;
+        if (version === navigationVersion) {
+            content.innerHTML = html;
+
+            if (section === "configuracoes") {
+                syncSettingsControls();
+            }
+        }
     } catch (error) {
         if (version === navigationVersion) {
             content.textContent = "Não foi possível carregar a seção. Abra o Hub por um servidor local, como o Live Server.";
@@ -36,6 +52,11 @@ async function navigateTo(section) {
     }
 }
 
+// ==================================================
+// 3. CATÁLOGO
+// ==================================================
+
+/** @param {string} name - Nome do departamento. */
 function openDepartment(name) {
     const content = document.getElementById("sectionContent");
     document.getElementById("sectionTitle").textContent = name;

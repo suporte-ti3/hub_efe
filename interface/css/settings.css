@@ -1,0 +1,175 @@
+/* HUB EFE — settings.css: componentes exclusivos das configurações. */
+
+/* ==================================================
+   1. ESTRUTURA E NAVEGAÇÃO INTERNA
+   ================================================== */
+
+.settingsLayout {
+    display: grid;
+    grid-template-columns: minmax(145px, 190px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.settingsNav {
+    display: grid;
+    gap: 8px;
+}
+
+.settingsNav button,
+.settingsAction {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    text-align: left;
+}
+
+.settingsNav button[aria-pressed="true"],
+.settingsNav button:hover,
+.settingsAction:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+.settingsContent {
+    min-width: 0;
+}
+
+.settingsPanel[hidden] {
+    display: none;
+}
+
+.settingsPanel h2 {
+    margin: 0 0 8px;
+}
+
+.settingsPanel h3 {
+    margin: 20px 0 12px;
+}
+
+
+/* ==================================================
+   2. CAMPOS E ESTADOS
+   ================================================== */
+
+.settingRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 10px;
+    padding: 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.settingRow p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.settingRow select {
+    max-width: 100%;
+    padding: 8px;
+    font: inherit;
+    color: var(--text);
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.settingPending,
+.settingsStatus {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+
+/* ==================================================
+   3. SELEÇÃO DE TEMAS
+   ================================================== */
+
+.themeGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.themeCard {
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.themeCard:hover,
+.themeCard[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+}
+
+.themeCard[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.themeSwatches {
+    display: flex;
+    height: 36px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.themeSwatches span {
+    flex: 1;
+}
+
+.themeState {
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+
+/* ==================================================
+   4. PREFERÊNCIAS DE LAYOUT E RESPONSIVIDADE
+   ================================================== */
+
+:root[data-density="compact"] .settingRow {
+    padding: 10px;
+}
+
+:root[data-density="compact"] .departmentCard {
+    min-height: 85px;
+    padding: 12px;
+}
+
+@media (min-width: 651px) {
+    :root[data-sidebar="compact"] body {
+        grid-template-columns: 155px minmax(0, 1fr);
+    }
+
+    :root[data-sidebar="compact"] .brand {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 850px) {
+    .settingsLayout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .settingsNav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+}

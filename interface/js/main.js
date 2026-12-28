@@ -1,13 +1,29 @@
-// Inicialização da interface, independente do Python.
+/** HUB EFE — main.js: inicialização e eventos globais da interface. */
+
+// ==================================================
+// 1. INICIALIZAÇÃO
+// ==================================================
+
 document.addEventListener("DOMContentLoaded", () => {
+    const content = document.getElementById("sectionContent");
+
+    // Menu principal.
     document.querySelectorAll("[data-section]").forEach(button => {
         button.addEventListener("click", () => navigateTo(button.dataset.section));
     });
 
-    document.getElementById("sectionContent").addEventListener("click", event => {
+    // Eventos delegados: continuam funcionando após trocar o fragmento HTML.
+    content.addEventListener("click", event => {
         const department = event.target.closest("[data-department]");
-        if (department) openDepartment(department.dataset.department);
+
+        if (department) {
+            openDepartment(department.dataset.department);
+        }
+
+        handleSettingsClick(event);
     });
 
-    navigateTo("catalogo");
+    content.addEventListener("change", handleSettingsChange);
+
+    navigateTo(preferences.startSection);
 });
