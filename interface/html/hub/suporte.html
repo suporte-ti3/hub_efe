@@ -1,1 +1,57 @@
-<section><p class="sectionIntro">Ajuda com as ferramentas do Hub.</p><div class="emptyState">Área reservada ao assistente de suporte e à integração com o Teams.</div></section>
+<!-- HUB EFE — Atendimento guiado e editor de conhecimento do Túlio. -->
+<section class="tulioPage" id="tulioPage">
+    <header class="tulioHeader">
+        <div class="tulioAvatar" aria-hidden="true">TI</div>
+        <div><h2>Túlio, o TI</h2><p>Assistente de suporte do Grupo EFE</p></div>
+    </header>
+
+    <nav class="tulioTabs" aria-label="Áreas do suporte">
+        <button type="button" data-tulio-tab="chat" aria-pressed="true">Atendimento</button>
+        <button type="button" data-tulio-tab="editor" aria-pressed="false">Aprendizado</button>
+    </nav>
+
+    <!-- Atendimento: apenas opções cadastradas, sem entrada livre. -->
+    <section data-tulio-panel="chat">
+        <div class="tulioConversation" id="tulioConversation" aria-live="polite"></div>
+        <div class="tulioOptions" id="tulioOptions"></div>
+        <div class="tulioActions">
+            <button type="button" id="tulioBack">Voltar</button>
+            <button type="button" id="tulioHome">Menu inicial</button>
+        </div>
+        <footer class="tulioHelp">
+            <div><strong>Não encontrou o que precisava?</strong><p>Entre em contato com a equipe de TI.</p></div>
+            <a class="tulioButton" href="msteams:">Abrir Teams</a>
+        </footer>
+    </section>
+
+    <!-- Editor local de desenvolvimento; não constitui controle de acesso. -->
+    <section data-tulio-panel="editor" hidden>
+        <h3>Ensinar o Túlio</h3>
+        <p class="sectionIntro">Organize categorias e orientações sem modificar o código.</p>
+        <p class="tulioNotice">Modo de teste: edição local, ainda sem autenticação da TI ou sincronização entre computadores.</p>
+        <div class="tulioEditor">
+            <div>
+                <h4>Árvore de conhecimento</h4>
+                <div id="tulioTree"></div>
+                <button type="button" id="tulioNew">Adicionar conhecimento</button>
+            </div>
+            <form id="tulioForm">
+                <h4 id="tulioFormTitle">Novo conhecimento</h4>
+                <label>Local de inserção<select id="tulioParent"></select></label>
+                <label>Tipo<select id="tulioType"><option value="category">Categoria</option><option value="answer">Orientação</option></select></label>
+                <label>Texto da opção<input id="tulioTitle" required maxlength="180"></label>
+                <label>Mensagem ou resposta<textarea id="tulioMessage" rows="6" required></textarea></label>
+                <div class="tulioActions">
+                    <button type="submit">Salvar conhecimento</button>
+                    <button type="button" id="tulioDelete" hidden>Excluir</button>
+                    <button type="button" id="tulioUp" hidden>Subir</button>
+                    <button type="button" id="tulioDown" hidden>Descer</button>
+                </div>
+            </form>
+        </div>
+        <div class="tulioActions">
+            <button type="button" id="tulioExport">Exportar JSON</button>
+        </div>
+    </section>
+    <p id="tulioStatus" role="status"></p>
+</section>

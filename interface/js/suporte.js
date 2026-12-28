@@ -1,0 +1,366 @@
+/**
+ * HUB EFE — suporte.js
+ * Atendimento determinístico e editor de árvore de conhecimento.
+ * Nesta etapa, a persistência é local e não contém dados sensíveis.
+ */
+
+// ==================================================
+// 1. ESTADO E PERSISTÊNCIA
+// ==================================================
+
+const tulioStorageKey = "hub-efe.tulio.v1";
+let tulioNodes = [];
+let tulioPath = ["root"];
+let tulioEditing = null;
+
+/** @param {string} id - Identificador do elemento da seção. */
+function tulioElement(id) {
+    return document.getElementById(id);
+}
+
+/** @param {string} id - Identificador do conhecimento. */
+function tulioNode(id) {
+    return tulioNodes.find(node => node.id === id);
+}
+
+/** @param {string} id - Identificador da categoria pai. */
+function tulioChildren(id) {
+    return tulioNodes.filter(node => node.parent === id);
+}
+
+/**
+ * Valida a árvore: IDs únicos, raiz única, pais válidos e ausência de ciclos.
+ * @param {Array} nodes - Registros a validar.
+ * @returns {boolean}
+ */
+function tulioValid(nodes) {
+    if (!Array.isArray(nodes) || !nodes.length) return false;
+
+    const map = new Map();
+
+    for (const node of nodes) {
+        if (!node || typeof node.id !== "string" || !node.id ||
+            map.has(node.id) || !["category", "answer"].includes(node.type) ||
+            typeof node.title !== "string" || !node.title.trim() ||
+            typeof node.message !== "string" || !node.message.trim()) return false;
+
+        map.set(node.id, node);
+    }
+
+    const root = map.get("root");
+    if (!root || root.parent !== null || root.type !== "category") return false;
+
+    for (const node of nodes) {
+        if (node.id === "root") continue;
+
+        const visited = new Set([node.id]);
+        let parent = map.get(node.parent);
+
+        while (parent && parent.type === "category" && !visited.has(parent.id)) {
+            if (parent.id === "root") break;
+            visited.add(parent.id);
+            parent = map.get(parent.parent);
+        }
+
+        if (!parent || parent.id !== "root") return false;
+    }
+
+    return true;
+}
+
+/** Carrega a base local; na primeira utilização, lê o JSON inicial. */
+async function initTulio() {
+    const page = tulioElement("tulioPage");
+
+    try {
+        let saved = null;
+
+        try {
+            saved = JSON.parse(localStorage.getItem(tulioStorageKey) || "null");
+        } catch (error) {
+            console.warn("Base local indisponível.", error);
+        }
+
+        let nodes = saved;
+
+        if (!tulioValid(nodes)) {
+            const response = await fetch("data/tulio-knowledge.json");
+            if (!response.ok) throw new Error("Falha ao carregar a base inicial.");
+            nodes = await response.json();
+        }
+
+        if (!tulioValid(nodes)) throw new Error("Base de conhecimento inválida.");
+
+        // Evita atualizar uma seção que já foi substituída pela navegação.
+        if (tulioElement("tulioPage") !== page) return;
+
+        tulioNodes = nodes;
+        tulioPath = ["root"];
+        tulioEditing = null;
+
+        bindTulio(page);
+        renderTulioChat();
+        renderTulioEditor();
+    } catch (error) {
+        if (tulioElement("tulioPage") === page) {
+            tulioElement("tulioStatus").textContent = "Não foi possível carregar o Túlio.";
+        }
+        console.error(error);
+    }
+}
+
+/** Salva alterações locais e atualiza os dois ambientes. */
+function saveTulio() {
+    let message = "Conhecimento salvo neste navegador.";
+
+    try {
+        localStorage.setItem(tulioStorageKey, JSON.stringify(tulioNodes));
+    } catch (error) {
+        message = "Alteração disponível nesta sessão; não foi possível persistir.";
+        console.warn(error);
+    }
+
+    tulioPath = ["root"];
+    renderTulioChat();
+    renderTulioEditor();
+    tulioElement("tulioStatus").textContent = message;
+}
+
+
+// ==================================================
+// 2. ATENDIMENTO EM CASCATA
+// ==================================================
+
+/** @param {string} text - Texto cadastrado, exibido sem interpretar HTML. */
+function tulioBubble(text, user = false) {
+    const bubble = document.createElement("div");
+    bubble.className = user ? "tulioBubble tulioUser" : "tulioBubble";
+    bubble.textContent = text;
+    return bubble;
+}
+
+/** Reconstrói o histórico e apresenta somente as opções da etapa atual. */
+function renderTulioChat() {
+    const conversation = tulioElement("tulioConversation");
+    const options = tulioElement("tulioOptions");
+
+    conversation.replaceChildren();
+    options.replaceChildren();
+
+    tulioPath.forEach((id, index) => {
+        const node = tulioNode(id);
+
+        if (index > 0) conversation.append(tulioBubble(node.title, true));
+        conversation.append(tulioBubble(node.message));
+    });
+
+    const current = tulioNode(tulioPath[tulioPath.length - 1]);
+    const children = tulioChildren(current.id);
+
+    for (const node of children) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = node.title + "  ›";
+        button.addEventListener("click", () => {
+            tulioPath.push(node.id);
+            renderTulioChat();
+        });
+        options.append(button);
+    }
+
+    if (!children.length) {
+        const note = document.createElement("p");
+        note.textContent = current.type === "answer"
+            ? "Fim da orientação."
+            : "Ainda não há orientações cadastradas nesta categoria.";
+        options.append(note);
+    }
+
+    tulioElement("tulioBack").disabled = tulioPath.length === 1;
+    conversation.scrollTop = conversation.scrollHeight;
+}
+
+
+// ==================================================
+// 3. EDITOR DA ÁRVORE
+// ==================================================
+
+/** @param {string} id - Nó cuja descendência deve ser identificada. */
+function tulioDescendants(id) {
+    const result = new Set();
+    const pending = [id];
+
+    while (pending.length) {
+        const parent = pending.pop();
+        for (const child of tulioChildren(parent)) {
+            result.add(child.id);
+            pending.push(child.id);
+        }
+    }
+
+    return result;
+}
+
+/** Renderiza categorias e orientações em qualquer profundidade. */
+function renderTulioEditor() {
+    const tree = tulioElement("tulioTree");
+    tree.replaceChildren();
+
+    function appendBranch(parent, depth) {
+        for (const node of tulioChildren(parent)) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "tulioTreeItem";
+            button.style.paddingLeft = (12 + Math.min(depth, 8) * 15) + "px";
+            button.textContent = (node.type === "category" ? "▸ " : "• ") + node.title;
+            button.setAttribute("aria-pressed", String(tulioEditing === node.id));
+            button.addEventListener("click", () => {
+                tulioEditing = node.id;
+                renderTulioEditor();
+            });
+            tree.append(button);
+            appendBranch(node.id, depth + 1);
+        }
+    }
+
+    appendBranch("root", 0);
+
+    const editing = tulioNode(tulioEditing);
+    const excluded = editing ? tulioDescendants(editing.id) : new Set();
+    const parentSelect = tulioElement("tulioParent");
+    parentSelect.replaceChildren();
+
+    for (const node of tulioNodes) {
+        if (node.type !== "category" || node.id === tulioEditing || excluded.has(node.id)) continue;
+
+        const option = document.createElement("option");
+        option.value = node.id;
+
+        const names = [node.title];
+        let ancestor = tulioNode(node.parent);
+        while (ancestor) {
+            names.unshift(ancestor.title);
+            ancestor = tulioNode(ancestor.parent);
+        }
+
+        option.textContent = names.join(" / ");
+        parentSelect.append(option);
+    }
+
+    parentSelect.value = editing ? editing.parent : "root";
+    tulioElement("tulioType").value = editing ? editing.type : "category";
+    tulioElement("tulioType").disabled = Boolean(editing && tulioChildren(editing.id).length);
+    tulioElement("tulioTitle").value = editing ? editing.title : "";
+    tulioElement("tulioMessage").value = editing ? editing.message : "";
+    tulioElement("tulioFormTitle").textContent = editing ? "Editar conhecimento" : "Novo conhecimento";
+
+    for (const id of ["tulioDelete", "tulioUp", "tulioDown"]) {
+        tulioElement(id).hidden = !editing;
+    }
+}
+
+/** @param {SubmitEvent} event - Envio do formulário de conhecimento. */
+function submitTulio(event) {
+    event.preventDefault();
+
+    const node = {
+        id: tulioEditing || ("node-" + Date.now() + "-" + Math.random().toString(36).slice(2)),
+        parent: tulioElement("tulioParent").value,
+        type: tulioElement("tulioType").value,
+        title: tulioElement("tulioTitle").value.trim(),
+        message: tulioElement("tulioMessage").value.trim()
+    };
+
+    const next = tulioEditing
+        ? tulioNodes.map(item => item.id === tulioEditing ? node : item)
+        : [...tulioNodes, node];
+
+    if (!tulioValid(next)) {
+        tulioElement("tulioStatus").textContent = "Verifique os campos e a estrutura da categoria.";
+        return;
+    }
+
+    tulioNodes = next;
+    tulioEditing = node.id;
+    saveTulio();
+}
+
+/** Exclui uma orientação ou categoria e seus descendentes após confirmação. */
+function deleteTulio() {
+    if (!tulioEditing) return;
+    const descendants = tulioDescendants(tulioEditing);
+
+    if (!window.confirm("Excluir este conhecimento e seus " + descendants.size + " descendente(s)?")) return;
+
+    descendants.add(tulioEditing);
+    tulioNodes = tulioNodes.filter(node => !descendants.has(node.id));
+    tulioEditing = null;
+    saveTulio();
+}
+
+/** @param {number} direction - -1 para subir, 1 para descer entre irmãos. */
+function moveTulio(direction) {
+    const node = tulioNode(tulioEditing);
+    if (!node) return;
+
+    const siblings = tulioChildren(node.parent);
+    const target = siblings[siblings.indexOf(node) + direction];
+    if (!target) return;
+
+    const a = tulioNodes.indexOf(node);
+    const b = tulioNodes.indexOf(target);
+    [tulioNodes[a], tulioNodes[b]] = [tulioNodes[b], tulioNodes[a]];
+    saveTulio();
+}
+
+/** Exporta a base local para backup ou revisão pela equipe de TI. */
+function exportTulio() {
+    const blob = new Blob([JSON.stringify(tulioNodes, null, 4)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "tulio-knowledge.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
+// ==================================================
+// 4. EVENTOS DA SEÇÃO
+// ==================================================
+
+/** @param {HTMLElement} page - Fragmento atual da seção de suporte. */
+function bindTulio(page) {
+    page.querySelectorAll("[data-tulio-tab]").forEach(button => {
+        button.addEventListener("click", () => {
+            const tab = button.dataset.tulioTab;
+            page.querySelectorAll("[data-tulio-tab]").forEach(item => {
+                item.setAttribute("aria-pressed", String(item.dataset.tulioTab === tab));
+            });
+            page.querySelectorAll("[data-tulio-panel]").forEach(panel => {
+                panel.hidden = panel.dataset.tulioPanel !== tab;
+            });
+        });
+    });
+
+    tulioElement("tulioBack").addEventListener("click", () => {
+        if (tulioPath.length > 1) tulioPath.pop();
+        renderTulioChat();
+    });
+
+    tulioElement("tulioHome").addEventListener("click", () => {
+        tulioPath = ["root"];
+        renderTulioChat();
+    });
+
+    tulioElement("tulioNew").addEventListener("click", () => {
+        tulioEditing = null;
+        renderTulioEditor();
+    });
+
+    tulioElement("tulioForm").addEventListener("submit", submitTulio);
+    tulioElement("tulioDelete").addEventListener("click", deleteTulio);
+    tulioElement("tulioUp").addEventListener("click", () => moveTulio(-1));
+    tulioElement("tulioDown").addEventListener("click", () => moveTulio(1));
+    tulioElement("tulioExport").addEventListener("click", exportTulio);
+}

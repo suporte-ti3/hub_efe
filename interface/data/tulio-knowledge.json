@@ -1,0 +1,37 @@
+[
+    {
+        "id": "root",
+        "parent": null,
+        "type": "category",
+        "title": "Menu inicial",
+        "message": "Olá, tudo bem? Em que posso te ajudar?"
+    },
+    {
+        "id": "apps",
+        "parent": "root",
+        "type": "category",
+        "title": "Problemas com um aplicativo",
+        "message": "Com qual aplicativo você está tendo problemas?"
+    },
+    {
+        "id": "machine",
+        "parent": "root",
+        "type": "category",
+        "title": "Problemas com a máquina",
+        "message": "O que está acontecendo com sua máquina?"
+    },
+    {
+        "id": "questions",
+        "parent": "root",
+        "type": "category",
+        "title": "Dúvidas gerais",
+        "message": "Claro! Qual é a sua dúvida?"
+    },
+    {
+        "id": "vpn",
+        "parent": "questions",
+        "type": "answer",
+        "title": "Como conectar na VPN?",
+        "message": "1. Verifique se você possui acesso à internet.\n2. Verifique se inseriu as credenciais corretamente."
+    }
+]

@@ -42,6 +42,8 @@ async function navigateTo(section) {
 
             if (section === "configuracoes") {
                 syncSettingsControls();
+            } else if (section === "suporte") {
+                initTulio();
             }
         }
     } catch (error) {
