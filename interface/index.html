@@ -4,15 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EFE Hub</title>
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
+    <script src="js/navigation.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-    <div class="topPanel"></div>
-    <div class="sidePanel"></div>
-    <div class="centralPanel"></div>
+    <aside class="sidePanel">
+        <div class="brand"><span class="brandLogo">EFE</span><span>Hub EFE</span></div>
+        <nav aria-label="Menu principal">
+            <button type="button" data-section="catalogo">Catálogo</button>
+            <button type="button" data-section="recentes">Recentes</button>
+            <button type="button" data-section="uso">Uso</button>
+            <button type="button" data-section="duvidas">Dúvidas</button>
+            <button type="button" data-section="suporte">Suporte</button>
+            <button type="button" data-section="configuracoes">Configurações</button>
+        </nav>
+        <small class="sidebarFooter">Ambiente de desenvolvimento</small>
+    </aside>
+    <header class="topPanel">
+        <h1 id="sectionTitle">Catálogo</h1>
+        <span class="headerNote">Hub de ferramentas</span>
+    </header>
+    <main class="centralPanel" id="sectionContent" aria-live="polite">
+        <p>Carregando catálogo...</p>
+    </main>
 </body>
 </html>
