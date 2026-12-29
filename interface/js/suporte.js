@@ -265,8 +265,9 @@ function tulioOption(label, action) {
 }
 
 /** Exibe uma etapa de conversa, preservando a ordem das mensagens. */
-function tulioRenderPath(conversation, path) {
+function tulioRenderPath(conversation, path, showGreeting = true) {
     path.forEach((id, index) => {
+        if (index === 0 && !showGreeting) return;
         const node = tulioNode(id);
         if (index > 0) conversation.append(tulioBubble(node.title, true));
         conversation.append(tulioBubble(node.message));
@@ -281,14 +282,14 @@ function renderTulioChat() {
     options.className = "tulioOptions";
 
     // Tentativas anteriores continuam visíveis quando a solução não ajuda.
-    for (const path of tulioRetries) {
-        tulioRenderPath(conversation, path);
+    for (const [index, path] of tulioRetries.entries()) {
+        tulioRenderPath(conversation, path, index === 0);
         conversation.append(tulioBubble("Essa solução ajudou?"));
         conversation.append(tulioBubble("Não, ainda preciso de ajuda.", true));
         conversation.append(tulioBubble(tulioSupportHint));
     }
 
-    tulioRenderPath(conversation, tulioPath);
+    tulioRenderPath(conversation, tulioPath, tulioRetries.length === 0);
     const current = tulioNode(tulioPath[tulioPath.length - 1]);
     const children = tulioChildren(current.id);
 
