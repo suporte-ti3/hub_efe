@@ -10,7 +10,7 @@
         "master_categories": [
             {
                 "id": "apps",
-                "title": "Problemas com aplicativos",
+                "title": "Problemas com um aplicativo",
                 "message": "Com qual aplicativo você está tendo problemas?",
                 "options": []
             },
@@ -31,6 +31,17 @@
                         "response": [
                             "1. Verifique se você possui acesso à internet.",
                             "2. Verifique se inseriu as credenciais corretamente."
+                        ]
+                    },
+                    {
+                        "id": "node-1798573155807-tjucnugk4sl",
+                        "title": "Como abrir um chamado para o TI?",
+                        "response": [
+                            "1. Abra o Teams;",
+                            "2. No menu lateral esquerdo, selecione o ícone de suporte;",
+                            "3. Após abrir, clique em \"Abrir chamado\";",
+                            "4. Preencha os campos obrigatórios conforme a sua solicitação (Não esqueça de colocar seu Anydesk na descrição caso seu pedido possa necessitar);",
+                            "5. Clique em \"Enviar ticket\";"
                         ]
                     }
                 ]
