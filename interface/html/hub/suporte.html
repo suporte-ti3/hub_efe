@@ -21,23 +21,25 @@
         </div>
         <footer class="tulioHelp">
             <div><strong>Não encontrou o que precisava?</strong><p>Entre em contato com a equipe de TI.</p></div>
-            <a class="tulioButton" href="msteams:">Abrir Teams</a>
+            <div class="tulioHelpLinks"><button type="button" disabled title="Endereço do aplicativo de suporte ainda não configurado">Abrir app de suporte</button><a class="tulioButton" href="msteams:">Abrir Teams</a></div>
         </footer>
     </section>
 
     <!-- Editor local de desenvolvimento; não constitui controle de acesso. -->
     <section data-tulio-panel="editor" hidden>
         <h3>Ensinar o Túlio</h3>
-        <p class="sectionIntro">Organize categorias e orientações sem modificar o código.</p>
+        <p class="sectionIntro">Clique em um cartão para editar. Use “+ Adicionar opção” para criar uma ramificação diretamente na categoria desejada.</p>
         <p class="tulioNotice">Modo de teste: edição local, ainda sem autenticação da TI ou sincronização entre computadores.</p>
         <div class="tulioEditor">
             <div>
-                <h4>Árvore de conhecimento</h4>
+                <h4>Fluxograma de conhecimento</h4>
+                <p class="tulioNotice">Início → Categorias → Orientações. Role horizontalmente para explorar as ramificações.</p>
                 <div id="tulioTree"></div>
                 <button type="button" id="tulioNew">Adicionar conhecimento</button>
             </div>
             <form id="tulioForm">
                 <h4 id="tulioFormTitle">Novo conhecimento</h4>
+                <p class="tulioNotice">Escolha o tipo, escreva a opção e a mensagem do Túlio. Salve para atualizar o fluxograma.</p>
                 <label>Local de inserção<select id="tulioParent"></select></label>
                 <label>Tipo<select id="tulioType"><option value="category">Categoria</option><option value="answer">Orientação</option></select></label>
                 <label>Texto da opção<input id="tulioTitle" required maxlength="180"></label>

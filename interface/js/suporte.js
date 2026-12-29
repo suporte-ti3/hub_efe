@@ -21,6 +21,10 @@ let tulioBot = tulioDefaultBot;
 let tulioNodes = [];
 let tulioPath = ["root"];
 let tulioEditing = null;
+let tulioFeedback = null;
+let tulioRetries = [];
+let tulioNewParent = "root";
+const tulioSupportHint = "Se as opções acima não correspondem ou resolvem o que você precisa, você pode abrir uma solicitação de suporte no app de suporte. Abra-o instantaneamente no botão no final da página. 😊";
 
 /** @param {string} id - Identificador do elemento da seção. */
 function tulioElement(id) {
@@ -194,6 +198,9 @@ async function initTulio() {
         tulioNodes = nodes;
         tulioBot = bot;
         tulioPath = ["root"];
+        tulioFeedback = null;
+        tulioRetries = [];
+        tulioNewParent = "root";
         tulioEditing = null;
         page.querySelector(".tulioHeader h2").textContent = tulioBot.name;
 
@@ -228,6 +235,8 @@ function saveTulio() {
     }
 
     tulioPath = ["root"];
+    tulioFeedback = null;
+    tulioRetries = [];
     renderTulioChat();
     renderTulioEditor();
     tulioElement("tulioStatus").textContent = message;
@@ -246,43 +255,76 @@ function tulioBubble(text, user = false) {
     return bubble;
 }
 
-/** Reconstrói o histórico e apresenta somente as opções da etapa atual. */
+/** Cria uma opção de resposta predefinida dentro do chat. */
+function tulioOption(label, action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", action);
+    return button;
+}
+
+/** Exibe uma etapa de conversa, preservando a ordem das mensagens. */
+function tulioRenderPath(conversation, path) {
+    path.forEach((id, index) => {
+        const node = tulioNode(id);
+        if (index > 0) conversation.append(tulioBubble(node.title, true));
+        conversation.append(tulioBubble(node.message));
+    });
+}
+
+/** Reconstrói o histórico e apresenta as opções ou a avaliação da solução. */
 function renderTulioChat() {
     const conversation = tulioElement("tulioConversation");
     conversation.replaceChildren();
     const options = document.createElement("div");
     options.className = "tulioOptions";
 
-    tulioPath.forEach((id, index) => {
-        const node = tulioNode(id);
+    // Tentativas anteriores continuam visíveis quando a solução não ajuda.
+    for (const path of tulioRetries) {
+        tulioRenderPath(conversation, path);
+        conversation.append(tulioBubble("Essa solução ajudou?"));
+        conversation.append(tulioBubble("Não, ainda preciso de ajuda.", true));
+        conversation.append(tulioBubble(tulioSupportHint));
+    }
 
-        if (index > 0) conversation.append(tulioBubble(node.title, true));
-        conversation.append(tulioBubble(node.message));
-    });
-
+    tulioRenderPath(conversation, tulioPath);
     const current = tulioNode(tulioPath[tulioPath.length - 1]);
     const children = tulioChildren(current.id);
 
     for (const node of children) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = node.title + "  ›";
-        button.addEventListener("click", () => {
+        options.append(tulioOption(node.title + "  ›", () => {
             tulioPath.push(node.id);
+            tulioFeedback = null;
             renderTulioChat();
-        });
-        options.append(button);
+        }));
     }
 
-    if (!children.length) {
-        conversation.append(tulioBubble(current.type === "answer"
-            ? tulioBot.messages.despedida
-            : "Ainda não há orientações cadastradas nesta categoria."));
+    if (current.type === "answer") {
+        conversation.append(tulioBubble("Essa solução ajudou?"));
+
+        if (tulioFeedback === "yes") {
+            conversation.append(tulioBubble("Sim, resolveu!", true));
+            conversation.append(tulioBubble(tulioBot.messages.despedida));
+        } else {
+            options.append(tulioOption("Sim, resolveu!", () => {
+                tulioFeedback = "yes";
+                renderTulioChat();
+            }));
+            options.append(tulioOption("Não, ainda preciso de ajuda.", () => {
+                tulioRetries.push([...tulioPath]);
+                tulioPath = ["root"];
+                tulioFeedback = null;
+                renderTulioChat();
+            }));
+        }
+    } else if (!children.length) {
+        conversation.append(tulioBubble("Ainda não há orientações cadastradas nesta categoria."));
     }
 
-    if (children.length) conversation.append(options);
+    if (options.childElementCount) conversation.append(options);
 
-    tulioElement("tulioBack").disabled = tulioPath.length === 1;
+    tulioElement("tulioBack").disabled = tulioPath.length === 1 || tulioFeedback === "yes";
     conversation.scrollTop = conversation.scrollHeight;
 }
 
@@ -312,24 +354,69 @@ function renderTulioEditor() {
     const tree = tulioElement("tulioTree");
     tree.replaceChildren();
 
-    function appendBranch(parent, depth) {
-        for (const node of tulioChildren(parent)) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "tulioTreeItem";
-            button.style.paddingLeft = (12 + Math.min(depth, 8) * 15) + "px";
-            button.textContent = (node.type === "category" ? "▸ " : "• ") + node.title;
-            button.setAttribute("aria-pressed", String(tulioEditing === node.id));
-            button.addEventListener("click", () => {
+    // Cada categoria contém um grupo de filhos ligados por conectores CSS.
+    function createBranch(node) {
+        const branch = document.createElement("li");
+        const card = document.createElement("div");
+        card.className = "tulioFlowCard";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "tulioFlowNode";
+        button.dataset.kind = node.type;
+        button.setAttribute("aria-pressed", String(tulioEditing === node.id));
+
+        const kind = document.createElement("small");
+        kind.textContent = node.id === "root" ? "INÍCIO" :
+            node.type === "category" ? "CATEGORIA" : "ORIENTAÇÃO";
+        const title = document.createElement("strong");
+        title.textContent = node.title;
+        const preview = document.createElement("span");
+        preview.textContent = node.message;
+        button.append(kind, title, preview);
+
+        button.addEventListener("click", () => {
+            if (node.id === "root") {
+                tulioEditing = null;
+                tulioNewParent = "root";
+            } else {
                 tulioEditing = node.id;
+            }
+            renderTulioEditor();
+        });
+
+        card.append(button);
+
+        if (node.type === "category") {
+            const add = document.createElement("button");
+            add.type = "button";
+            add.className = "tulioFlowAdd";
+            add.textContent = "+ Adicionar opção";
+            add.addEventListener("click", () => {
+                tulioEditing = null;
+                tulioNewParent = node.id;
                 renderTulioEditor();
+                tulioElement("tulioTitle").focus();
             });
-            tree.append(button);
-            appendBranch(node.id, depth + 1);
+            card.append(add);
         }
+
+        branch.append(card);
+        const children = tulioChildren(node.id);
+
+        if (children.length) {
+            const group = document.createElement("ul");
+            for (const child of children) group.append(createBranch(child));
+            branch.append(group);
+        }
+
+        return branch;
     }
 
-    appendBranch("root", 0);
+    const root = document.createElement("ul");
+    root.className = "tulioFlowRoot";
+    root.append(createBranch(tulioNode("root")));
+    tree.append(root);
 
     const editing = tulioNode(tulioEditing);
     const excluded = editing ? tulioDescendants(editing.id) : new Set();
@@ -353,7 +440,8 @@ function renderTulioEditor() {
         parentSelect.append(option);
     }
 
-    parentSelect.value = editing ? editing.parent : "root";
+    parentSelect.value = editing ? editing.parent : tulioNewParent;
+    if (!parentSelect.value) parentSelect.value = "root";
     tulioElement("tulioType").value = editing ? editing.type : "category";
     tulioElement("tulioType").disabled = Boolean(editing && tulioChildren(editing.id).length);
     tulioElement("tulioTitle").value = editing ? editing.title : "";
@@ -451,16 +539,20 @@ function bindTulio(page) {
 
     tulioElement("tulioBack").addEventListener("click", () => {
         if (tulioPath.length > 1) tulioPath.pop();
+        tulioFeedback = null;
         renderTulioChat();
     });
 
     tulioElement("tulioHome").addEventListener("click", () => {
         tulioPath = ["root"];
+        tulioFeedback = null;
+        tulioRetries = [];
         renderTulioChat();
     });
 
     tulioElement("tulioNew").addEventListener("click", () => {
         tulioEditing = null;
+        tulioNewParent = "root";
         renderTulioEditor();
     });
 
