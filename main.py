@@ -1,6 +1,9 @@
 """Inicialização desktop do Hub EFE."""
 
 import os
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+from urllib.parse import urlsplit, unquote
 from pathlib import Path
 
 import webview
@@ -29,18 +32,47 @@ class HubAPI:
             return {"success": False, "message": str(error)}
 
 
-# 3. Inicialização da janela
+# 3. Servidor local: somente arquivos públicos da interface e chatbot
+class HubHandler(SimpleHTTPRequestHandler):
+    """Restringe o servidor aos módulos estáticos autorizados."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(BASE_DIR), **kwargs)
+
+    def do_GET(self):
+        self._serve(super().do_GET)
+
+    def do_HEAD(self):
+        self._serve(super().do_HEAD)
+
+    def _serve(self, action):
+        path = unquote(urlsplit(self.path).path)
+        target = (BASE_DIR / path.lstrip("/")).resolve()
+        allowed = [BASE_DIR / "interface", BASE_DIR / "chatbot"]
+        if not any(root in target.parents for root in allowed) or not target.is_file():
+            self.send_error(404)
+            return
+        action()
+
+
+# 4. Inicialização da janela
 def main():
     """Carrega a interface local em uma janela desktop."""
+    server = ThreadingHTTPServer(("127.0.0.1", 0), HubHandler)
+    Thread(target=server.serve_forever, daemon=True).start()
     webview.create_window(
         "Hub EFE",
-        str(INTERFACE),
+        f"http://127.0.0.1:{server.server_port}/interface/index.html",
         js_api=HubAPI(),
         width=1200,
         height=800,
         min_size=(800, 600),
     )
-    webview.start(http_server=True, gui="edgechromium")
+    try:
+        webview.start(gui="edgechromium")
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 if __name__ == "__main__":
