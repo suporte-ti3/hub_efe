@@ -1,37 +1,40 @@
-[
-    {
-        "id": "root",
-        "parent": null,
-        "type": "category",
-        "title": "Menu inicial",
-        "message": "Olá, tudo bem? Em que posso te ajudar?"
+{
+    "bot": {
+        "name": "Túlio, o TI",
+        "messages": {
+            "saudacao": "Olá, tudo bem? Em que posso te ajudar?",
+            "despedida": "Foi um prazer atendê-lo, até a próxima. 😁🖐️"
+        }
     },
-    {
-        "id": "apps",
-        "parent": "root",
-        "type": "category",
-        "title": "Problemas com um aplicativo",
-        "message": "Com qual aplicativo você está tendo problemas?"
-    },
-    {
-        "id": "machine",
-        "parent": "root",
-        "type": "category",
-        "title": "Problemas com a máquina",
-        "message": "O que está acontecendo com sua máquina?"
-    },
-    {
-        "id": "questions",
-        "parent": "root",
-        "type": "category",
-        "title": "Dúvidas gerais",
-        "message": "Claro! Qual é a sua dúvida?"
-    },
-    {
-        "id": "vpn",
-        "parent": "questions",
-        "type": "answer",
-        "title": "Como conectar na VPN?",
-        "message": "1. Verifique se você possui acesso à internet.\n2. Verifique se inseriu as credenciais corretamente."
+    "system": {
+        "master_categories": [
+            {
+                "id": "apps",
+                "title": "Problemas com aplicativos",
+                "message": "Com qual aplicativo você está tendo problemas?",
+                "options": []
+            },
+            {
+                "id": "machine",
+                "title": "Problemas com a máquina",
+                "message": "O que está acontecendo com sua máquina?",
+                "options": []
+            },
+            {
+                "id": "questions",
+                "title": "Dúvidas gerais",
+                "message": "Claro! Qual é a sua dúvida?",
+                "options": [
+                    {
+                        "id": "vpn",
+                        "title": "Como conectar na VPN?",
+                        "response": [
+                            "1. Verifique se você possui acesso à internet.",
+                            "2. Verifique se inseriu as credenciais corretamente."
+                        ]
+                    }
+                ]
+            }
+        ]
     }
-]
+}

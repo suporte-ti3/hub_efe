@@ -8,7 +8,16 @@
 // 1. ESTADO E PERSISTÊNCIA
 // ==================================================
 
-const tulioStorageKey = "hub-efe.tulio.v1";
+const tulioStorageKey = "hub-efe.tulio.v2";
+const tulioLegacyKey = "hub-efe.tulio.v1";
+const tulioDefaultBot = {
+    "name": "Túlio, o TI",
+    "messages": {
+        "saudacao": "Olá, tudo bem? Em que posso te ajudar?",
+        "despedida": "Foi um prazer atendê-lo, até a próxima. 😁🖐️"
+    }
+};
+let tulioBot = tulioDefaultBot;
 let tulioNodes = [];
 let tulioPath = ["root"];
 let tulioEditing = null;
@@ -68,35 +77,133 @@ function tulioValid(nodes) {
     return true;
 }
 
-/** Carrega a base local; na primeira utilização, lê o JSON inicial. */
+// ==================================================
+// 2. FORMATO JSON E MIGRAÇÃO
+// ==================================================
+
+/**
+ * Converte o JSON hierárquico em registros internos para o editor.
+ * @param {object} data - Base de conhecimento organizada por categorias.
+ * @returns {Array} Registros internos, com referências aos pais.
+ */
+function tulioDecode(data) {
+    if (!data || typeof data.bot?.name !== "string" ||
+        typeof data.bot?.messages?.saudacao !== "string" ||
+        typeof data.bot?.messages?.despedida !== "string" ||
+        !Array.isArray(data.system?.master_categories)) {
+        throw new Error("Formato JSON inválido.");
+    }
+
+    const nodes = [{
+        id: "root", parent: null, type: "category",
+        title: "Menu inicial", message: data.bot.messages.saudacao
+    }];
+
+    function visit(options, parent) {
+        for (const item of options) {
+            const category = Array.isArray(item.options);
+            const answer = Array.isArray(item.response);
+
+            if (category === answer || (answer &&
+                (!item.response.length || !item.response.every(line => typeof line === "string")))) {
+                throw new Error("Categoria ou orientação inválida.");
+            }
+
+            nodes.push({
+                id: item.id,
+                parent,
+                type: category ? "category" : "answer",
+                title: item.title,
+                message: category ? item.message : item.response.join("\n")
+            });
+
+            if (category) visit(item.options, item.id);
+        }
+    }
+
+    visit(data.system.master_categories, "root");
+    if (!tulioValid(nodes)) throw new Error("Árvore de conhecimento inválida.");
+    return nodes;
+}
+
+/**
+ * Organiza os registros internos em uma árvore legível para armazenamento.
+ * @returns {object} Base com personalidade e conhecimento separados.
+ */
+function tulioEncode() {
+    function branch(parent) {
+        return tulioChildren(parent).map(node => {
+            const item = { id: node.id, title: node.title };
+
+            if (node.type === "category") {
+                item.message = node.message;
+                item.options = branch(node.id);
+            } else {
+                item.response = node.message.split("\n");
+            }
+
+            return item;
+        });
+    }
+
+    return {
+        bot: {
+            ...tulioBot,
+            messages: { ...tulioBot.messages, saudacao: tulioNode("root").message }
+        },
+        system: { master_categories: branch("root") }
+    };
+}
+
+/** Carrega a base local e migra registros da versão anterior sem apagá-los. */
 async function initTulio() {
     const page = tulioElement("tulioPage");
 
     try {
         let saved = null;
+        let legacy = null;
 
         try {
             saved = JSON.parse(localStorage.getItem(tulioStorageKey) || "null");
+            legacy = JSON.parse(localStorage.getItem(tulioLegacyKey) || "null");
         } catch (error) {
             console.warn("Base local indisponível.", error);
         }
 
-        let nodes = saved;
+        let nodes;
+        let bot = tulioDefaultBot;
+        let migrated = false;
 
-        if (!tulioValid(nodes)) {
+        if (saved !== null) {
+            nodes = tulioDecode(saved);
+            bot = saved.bot;
+        } else if (tulioValid(legacy)) {
+            nodes = legacy;
+            migrated = true;
+        } else {
             const response = await fetch("data/tulio-knowledge.json");
             if (!response.ok) throw new Error("Falha ao carregar a base inicial.");
-            nodes = await response.json();
+            const data = await response.json();
+            nodes = tulioDecode(data);
+            bot = data.bot;
         }
-
-        if (!tulioValid(nodes)) throw new Error("Base de conhecimento inválida.");
 
         // Evita atualizar uma seção que já foi substituída pela navegação.
         if (tulioElement("tulioPage") !== page) return;
 
         tulioNodes = nodes;
+        tulioBot = bot;
         tulioPath = ["root"];
         tulioEditing = null;
+        page.querySelector(".tulioHeader h2").textContent = tulioBot.name;
+
+        if (migrated) {
+            try {
+                localStorage.setItem(tulioStorageKey, JSON.stringify(tulioEncode()));
+            } catch (error) {
+                console.warn("Migração não persistida; base anterior preservada.", error);
+            }
+        }
 
         bindTulio(page);
         renderTulioChat();
@@ -114,7 +221,7 @@ function saveTulio() {
     let message = "Conhecimento salvo neste navegador.";
 
     try {
-        localStorage.setItem(tulioStorageKey, JSON.stringify(tulioNodes));
+        localStorage.setItem(tulioStorageKey, JSON.stringify(tulioEncode()));
     } catch (error) {
         message = "Alteração disponível nesta sessão; não foi possível persistir.";
         console.warn(error);
@@ -128,7 +235,7 @@ function saveTulio() {
 
 
 // ==================================================
-// 2. ATENDIMENTO EM CASCATA
+// 3. ATENDIMENTO EM CASCATA
 // ==================================================
 
 /** @param {string} text - Texto cadastrado, exibido sem interpretar HTML. */
@@ -142,10 +249,9 @@ function tulioBubble(text, user = false) {
 /** Reconstrói o histórico e apresenta somente as opções da etapa atual. */
 function renderTulioChat() {
     const conversation = tulioElement("tulioConversation");
-    const options = tulioElement("tulioOptions");
-
     conversation.replaceChildren();
-    options.replaceChildren();
+    const options = document.createElement("div");
+    options.className = "tulioOptions";
 
     tulioPath.forEach((id, index) => {
         const node = tulioNode(id);
@@ -169,12 +275,12 @@ function renderTulioChat() {
     }
 
     if (!children.length) {
-        const note = document.createElement("p");
-        note.textContent = current.type === "answer"
-            ? "Fim da orientação."
-            : "Ainda não há orientações cadastradas nesta categoria.";
-        options.append(note);
+        conversation.append(tulioBubble(current.type === "answer"
+            ? tulioBot.messages.despedida
+            : "Ainda não há orientações cadastradas nesta categoria."));
     }
+
+    if (children.length) conversation.append(options);
 
     tulioElement("tulioBack").disabled = tulioPath.length === 1;
     conversation.scrollTop = conversation.scrollHeight;
@@ -182,7 +288,7 @@ function renderTulioChat() {
 
 
 // ==================================================
-// 3. EDITOR DA ÁRVORE
+// 4. EDITOR DA ÁRVORE
 // ==================================================
 
 /** @param {string} id - Nó cuja descendência deve ser identificada. */
@@ -315,7 +421,7 @@ function moveTulio(direction) {
 
 /** Exporta a base local para backup ou revisão pela equipe de TI. */
 function exportTulio() {
-    const blob = new Blob([JSON.stringify(tulioNodes, null, 4)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(tulioEncode(), null, 4)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -326,7 +432,7 @@ function exportTulio() {
 
 
 // ==================================================
-// 4. EVENTOS DA SEÇÃO
+// 5. EVENTOS DA SEÇÃO
 // ==================================================
 
 /** @param {HTMLElement} page - Fragmento atual da seção de suporte. */
