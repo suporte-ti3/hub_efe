@@ -1,19 +1,135 @@
+/** Interface visual do atendimento e treinamento do Túlio. */
 
+function tulioElement(id) {
+    return document.getElementById(id);
+}
 
+async function initTulio() {
+    const page = tulioElement("tulioPage");
 
+    try {
+        const {nodes, bot, migrated} = await tulioLoadKnowledge();
 
+        // Evita atualizar uma seção que já foi substituída pela navegação.
+        if (tulioElement("tulioPage") !== page) return;
 
+        tulioNodes = nodes;
+        tulioBot = bot;
+        tulioResetConversation();
+        tulioNewParent = "root";
+        tulioEditing = null;
+        page.querySelector(".tulioHeader h2").textContent = tulioBot.name;
 
+        if (migrated) {
+            try {
+                tulioPersistKnowledge();
+            } catch (error) {
+                console.warn("Migração não persistida; base anterior preservada.", error);
+            }
+        }
 
+        bindTulio(page);
+        renderTulioChat();
+        renderTulioEditor();
+    } catch (error) {
+        if (tulioElement("tulioPage") === page) {
+            tulioElement("tulioStatus").textContent = "Não foi possível carregar o Túlio.";
+        }
+        console.error(error);
+    }
+}
 
+function saveTulio() {
+    let message = "Conhecimento salvo neste navegador.";
 
+    try {
+        tulioPersistKnowledge();
+    } catch (error) {
+        message = "Alteração disponível nesta sessão; não foi possível persistir.";
+        console.warn(error);
+    }
 
+    tulioResetConversation();
+    renderTulioChat();
+    renderTulioEditor();
+    tulioElement("tulioStatus").textContent = message;
+}
 
+function tulioBubble(text, user = false) {
+    const bubble = document.createElement("div");
+    bubble.className = user ? "tulioBubble tulioUser" : "tulioBubble";
+    bubble.textContent = text;
+    return bubble;
+}
 
+function tulioOption(label, action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", action);
+    return button;
+}
 
+function tulioRenderPath(conversation, path, showGreeting = true) {
+    path.forEach((id, index) => {
+        if (index === 0 && !showGreeting) return;
+        const node = tulioNode(id);
+        if (index > 0) conversation.append(tulioBubble(node.title, true));
+        conversation.append(tulioBubble(node.message));
+    });
+}
 
+function renderTulioChat() {
+    const conversation = tulioElement("tulioConversation");
+    conversation.replaceChildren();
+    const options = document.createElement("div");
+    options.className = "tulioOptions";
 
-/** Renderiza categorias e orientações em qualquer profundidade. */
+    // Tentativas anteriores continuam visíveis quando a solução não ajuda.
+    for (const [index, path] of tulioRetries.entries()) {
+        tulioRenderPath(conversation, path, index === 0);
+        conversation.append(tulioBubble("Essa solução ajudou?"));
+        conversation.append(tulioBubble("Não, ainda preciso de ajuda.", true));
+        conversation.append(tulioBubble(tulioSupportHint));
+    }
+
+    tulioRenderPath(conversation, tulioPath, tulioRetries.length === 0);
+    const current = tulioNode(tulioPath[tulioPath.length - 1]);
+    const children = tulioChildren(current.id);
+
+    for (const node of children) {
+        options.append(tulioOption(node.title + "  ›", () => {
+            tulioSelect(node.id);
+            renderTulioChat();
+        }));
+    }
+
+    if (current.type === "answer") {
+        conversation.append(tulioBubble("Essa solução ajudou?"));
+
+        if (tulioFeedback === "yes") {
+            conversation.append(tulioBubble("Sim, resolveu!", true));
+            conversation.append(tulioBubble(tulioBot.messages.despedida));
+        } else {
+            options.append(tulioOption("Sim, resolveu!", () => {
+                tulioAccept();
+                renderTulioChat();
+            }));
+            options.append(tulioOption("Não, ainda preciso de ajuda.", () => {
+                tulioRetry();
+                renderTulioChat();
+            }));
+        }
+    } else if (!children.length) {
+        conversation.append(tulioBubble("Ainda não há orientações cadastradas nesta categoria."));
+    }
+
+    if (options.childElementCount) conversation.append(options);
+
+    tulioElement("tulioBack").disabled = tulioPath.length === 1 || tulioFeedback === "yes";
+    conversation.scrollTop = conversation.scrollHeight;
+}
+
 function renderTulioEditor() {
     const tree = tulioElement("tulioTree");
     tree.replaceChildren();
@@ -117,7 +233,6 @@ function renderTulioEditor() {
     }
 }
 
-/** @param {SubmitEvent} event - Envio do formulário de conhecimento. */
 function submitTulio(event) {
     event.preventDefault();
 
@@ -136,7 +251,6 @@ function submitTulio(event) {
     saveTulio();
 }
 
-/** Exclui uma orientação ou categoria e seus descendentes após confirmação. */
 function deleteTulio() {
     if (!tulioEditing) return;
     const descendants = tulioDescendants(tulioEditing);
@@ -147,12 +261,10 @@ function deleteTulio() {
     saveTulio();
 }
 
-/** @param {number} direction - -1 para subir, 1 para descer entre irmãos. */
 function moveTulio(direction) {
     if (tulioMove(direction)) saveTulio();
 }
 
-/** Exporta a base local para backup ou revisão pela equipe de TI. */
 function exportTulio() {
     const blob = new Blob([tulioExportData()], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -163,12 +275,6 @@ function exportTulio() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-
-// ==================================================
-// 5. EVENTOS DA SEÇÃO
-// ==================================================
-
-/** @param {HTMLElement} page - Fragmento atual da seção de suporte. */
 function bindTulio(page) {
     page.querySelectorAll("[data-tulio-tab]").forEach(button => {
         button.addEventListener("click", () => {

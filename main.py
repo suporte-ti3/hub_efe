@@ -3,7 +3,6 @@
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
-from urllib.parse import urlsplit, unquote
 from pathlib import Path
 
 import webview
@@ -46,8 +45,7 @@ class HubHandler(SimpleHTTPRequestHandler):
         self._serve(super().do_HEAD)
 
     def _serve(self, action):
-        path = unquote(urlsplit(self.path).path)
-        target = (BASE_DIR / path.lstrip("/")).resolve()
+        target = Path(self.translate_path(self.path)).resolve()
         allowed = [BASE_DIR / "interface", BASE_DIR / "chatbot"]
         if not any(root in target.parents for root in allowed) or not target.is_file():
             self.send_error(404)
