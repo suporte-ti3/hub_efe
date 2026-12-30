@@ -7,6 +7,7 @@ from pathlib import Path
 
 import webview
 from core import persistence
+from core.auth.microsoft import MicrosoftAuth
 
 
 # 1. Configurações da aplicação
@@ -23,16 +24,36 @@ SUPPORT_URL = (
 class HubAPI:
     """Expõe somente operações autorizadas à interface."""
 
+    def __init__(self):
+        self._auth = MicrosoftAuth()
+
+    def login(self):
+        return self._auth.login()
+
+    def logout(self):
+        return self._auth.logout()
+
+    def session_status(self):
+        return {"success": True, "data": self._auth.session.current()}
+
     def load_preferences(self):
+        if not self._auth.session.permits():
+            return {"success": False, "message": "Acesso não autorizado ou sessão expirada."}
         return self._read(persistence.PREFERENCES, {})
 
     def save_preferences(self, data):
+        if not self._auth.session.permits():
+            return {"success": False, "message": "Acesso não autorizado ou sessão expirada."}
         return self._write(persistence.PREFERENCES, data, persistence.validate_preferences)
 
     def load_knowledge(self):
+        if not self._auth.session.permits():
+            return {"success": False, "message": "Acesso não autorizado ou sessão expirada."}
         return self._read(persistence.KNOWLEDGE)
 
     def save_knowledge(self, data):
+        if not self._auth.session.permits(("AdminMaster", "Admin")):
+            return {"success": False, "message": "Acesso não autorizado ou sessão expirada."}
         return self._write(persistence.KNOWLEDGE, data, persistence.validate_knowledge)
 
     def _read(self, path, default=None):
@@ -50,6 +71,8 @@ class HubAPI:
             return {"success": False, "message": str(error)}
 
     def open_support(self):
+        if not self._auth.session.permits():
+            return {"success": False, "message": "Acesso não autorizado ou sessão expirada."}
         """Solicita ao Windows a abertura do suporte no Teams."""
         try:
             os.startfile(SUPPORT_URL)

@@ -5,6 +5,8 @@
 // ==================================================
 
 document.addEventListener("DOMContentLoaded", async () => {
+    if (!await authenticateHub()) return;
+    bindHubSession();
     await restoreDesktopPreferences();
     const content = document.getElementById("sectionContent");
 

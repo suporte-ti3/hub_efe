@@ -30,7 +30,7 @@ async function initTulio() {
 
         bindTulio(page);
         renderTulioChat();
-        renderTulioEditor();
+        if (hubCanTrain()) renderTulioEditor();
     } catch (error) {
         if (tulioElement("tulioPage") === page) {
             tulioElement("tulioStatus").textContent = "Não foi possível carregar o Túlio.";
@@ -311,6 +311,13 @@ function bindTulioZoom() {
 }
 
 function bindTulio(page) {
+    if (!hubCanTrain()) {
+        page.querySelector('[data-tulio-tab="editor"]')?.remove();
+        page.querySelector('[data-tulio-panel="editor"]')?.remove();
+        tulioElement("tulioBack").addEventListener("click", () => { tulioBack(); renderTulioChat(); });
+        tulioElement("tulioHome").addEventListener("click", () => { tulioResetConversation(); renderTulioChat(); });
+        return;
+    }
     bindTulioZoom();
     page.querySelectorAll("[data-tulio-tab]").forEach(button => {
         button.addEventListener("click", () => {
