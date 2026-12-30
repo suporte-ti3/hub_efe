@@ -20,7 +20,7 @@ if day == 5 or day == 6:
     sys.exit()
 
 # Recuperação de variáveis credenciais
-load_dotenv(r'C:\Documentos\EFE\aplicativos_efe\Concluídos\Rotinas Automáticas\Alerta de pendências\credentials.env')
+load_dotenv(r'C:\Users\AiO-04\Documents\RPAs\RPA_Onvio_Alerta_Pendencias\credentials.env')
 email = os.getenv('ONVIO_EMAIL')
 password = os.getenv('ONVIO_PASSWORD')
 PowerAutomate_url = os.getenv("URL")
