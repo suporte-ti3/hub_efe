@@ -36,6 +36,9 @@ class HubAPI:
     def logout(self):
         return self._auth.logout()
 
+    def profile_photo(self):
+        return self._auth.profile_photo()
+
     def session_status(self):
         return {"success": True, "data": self._auth.status()}
 

@@ -1,5 +1,7 @@
 """Autenticação Microsoft com renovação silenciosa e cache protegido."""
 import time
+import base64
+from urllib.request import Request, urlopen
 from threading import Lock
 import msal
 from .cache import create_cache
@@ -14,6 +16,7 @@ class MicrosoftAuth:
         self.login_lock = Lock()
         self.app = None
         self.next_check = 0
+        self._graph_token = None
 
     def _client(self):
         """Inicializa MSAL sob demanda, sem fallback para cache em texto puro."""
@@ -36,6 +39,7 @@ class MicrosoftAuth:
         identity = {"name": claims.get("name") or "Funcionário",
                     "email": claims.get("preferred_username", ""),
                     "role": role, "id": claims["oid"]}
+        self._graph_token = result['access_token']
         self.session.start(identity, expires)
         self.next_check = min(time.time() + 900, expires - 60)
         return {"success": True, "data": identity}
@@ -90,6 +94,29 @@ class MicrosoftAuth:
             if result["success"]:
                 return result["data"]
         return None
+
+    def profile_photo(self):
+        """Consulta a foto do próprio usuário; falhas mantêm o avatar padrão."""
+        identity = self.session.current()
+        token = self._graph_token
+        if not identity or not token:
+            return {"success": False}
+        try:
+            request = Request(
+                "https://graph.microsoft.com/v1.0/me/photos/48x48/$value",
+                headers={"Authorization": f"Bearer {token}"}
+            )
+            with urlopen(request, timeout=8) as response:
+                mime = response.headers.get_content_type()
+                data = response.read(512 * 1024 + 1)
+            if mime not in ("image/jpeg", "image/png") or len(data) > 512 * 1024:
+                return {"success": False}
+            if self.session.current() != identity:
+                return {"success": False}
+            encoded = base64.b64encode(data).decode("ascii")
+            return {"success": True, "data": f"data:{mime};base64,{encoded}"}
+        except Exception:
+            return {"success": False}
 
     # 3. Saída explícita
     def logout(self):

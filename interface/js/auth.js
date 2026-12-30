@@ -18,9 +18,18 @@ async function authenticateHub() {
     }
     function unlock(identity) {
         hubIdentity = identity;
-        const labels = {AdminMaster: "Admin Master", Admin: "Admin", User: "Comum"};
-        document.getElementById("authIdentity").textContent =
-            identity.name + " · " + labels[identity.role];
+        document.getElementById("authIdentity").textContent = identity.name;
+        document.getElementById("authInitials").textContent = identity.name.trim().split(/\s+/).slice(0, 2).map(word => word[0] || "").join("").toUpperCase();
+        const photo = document.getElementById("authPhoto");
+        photo.hidden = true;
+        // A foto é opcional: não atrasa nem impede a entrada no Hub.
+        hubNativeReady.then(api => api.profile_photo()).then(result => {
+            if (!result.success || !result.data || hubIdentity?.id !== identity.id ||
+                document.body.classList.contains("auth-locked")) return;
+            photo.onload = () => { photo.hidden = false; };
+            photo.onerror = () => { photo.hidden = true; };
+            photo.src = result.data;
+        }).catch(() => {});
         screen.hidden = true;
         document.body.classList.remove("auth-locked");
     }

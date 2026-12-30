@@ -21,10 +21,10 @@
 <body class="auth-locked">
     <section id="authScreen" aria-label="Autenticação">
         <div class="authCard">
-            <img src="images/Logo-Grupo-EFE.ico" alt="Grupo EFE">
+            <img class="authLogo" src="images/logo_hub_efe.png" alt="Hub EFE">
             <h1>Hub EFE</h1>
             <p>Entre com sua conta corporativa para continuar.</p>
-            <button id="authLogin" type="button">Entrar com Microsoft</button>
+            <button id="authLogin" type="button"><span>Entre com sua conta microsoft</span><img class="authWindows" src="images/logo_windows.png" alt=""></button>
             <p id="authStatus" role="status"></p>
         </div>
     </section>
@@ -32,7 +32,7 @@
         <!-- Identidade visual do Grupo EFE -->
         <div class="brand">
             <span class="brandLogo">
-                <img src="images/Logo-Grupo-EFE.ico" alt="Logo do Grupo EFE">
+                <img src="images/logo_hub_efe.png" alt="Logo do Grupo EFE">
             </span>
             <span>Hub EFE</span>
         </div>
@@ -48,7 +48,7 @@
     </aside>
     <header class="topPanel">
         <h1 id="sectionTitle">Catálogo</h1>
-        <div class="authProfile"><span id="authIdentity"></span><button id="authLogout" type="button">Sair</button></div>
+        <div class="authProfile"><span class="authAvatar"><span id="authInitials" aria-hidden="true"></span><img id="authPhoto" alt="" hidden></span><span id="authIdentity"></span><button id="authLogout" type="button">Sair</button></div>
     </header>
     <main class="centralPanel" id="sectionContent" aria-live="polite">
         <p>Carregando catálogo...</p>
