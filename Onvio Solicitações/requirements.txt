@@ -1,5 +1,0 @@
-pywebview>=5.4,<7
-openpyxl>=3.1,<4
-requests>=2.32,<3
-selenium>=4.26,<5
-pyinstaller>=6,<7
