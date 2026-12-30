@@ -166,4 +166,74 @@
     }
 }
 
-.systemWebsite { color: var(--accent); }
+/* ==================================================
+   5. IDENTIDADE E INFORMAÇÕES DO SISTEMA
+   ================================================== */
+
+.systemCard {
+    max-width: 760px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.systemBrand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    background: var(--surface-hover);
+}
+
+.systemBrand img {
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.systemBrand h3 { margin: 0 0 5px; font-size: 1.5rem; }
+.systemBrand p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+.systemFacts { margin: 0; padding: 8px 24px; }
+.systemFacts > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+.systemFacts > div:last-child { border-bottom: 0; }
+.systemFacts dt { color: var(--muted); }
+.systemFacts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+
+.systemAbout {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+}
+.systemAbout p { margin: 0; color: var(--muted); line-height: 1.65; }
+.systemAbout strong { font-size: .95rem; }
+.systemWebsite {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: .9rem;
+}
+.systemWebsite:hover { background: var(--surface-hover); text-decoration: underline; }
+.systemWebsite:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.systemWebsite .hubIcon { width: 16px; height: 16px; }
+
+@media (max-width: 650px) {
+    .systemBrand, .systemAbout { padding: 16px; }
+    .systemFacts { padding: 4px 16px; }
+    .systemBrand img { width: 56px; height: 56px; }
+}
