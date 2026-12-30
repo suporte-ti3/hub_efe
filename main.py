@@ -30,11 +30,14 @@ class HubAPI:
     def login(self):
         return self._auth.login()
 
+    def restore_session(self):
+        return self._auth.restore()
+
     def logout(self):
         return self._auth.logout()
 
     def session_status(self):
-        return {"success": True, "data": self._auth.session.current()}
+        return {"success": True, "data": self._auth.status()}
 
     def load_preferences(self):
         if not self._auth.session.permits():

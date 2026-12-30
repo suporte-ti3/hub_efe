@@ -16,6 +16,30 @@ async function authenticateHub() {
         status.textContent = "Abra o Hub pelo main.py para autenticar.";
         return false;
     }
+    function unlock(identity) {
+        hubIdentity = identity;
+        const labels = {AdminMaster: "Admin Master", Admin: "Admin", User: "Comum"};
+        document.getElementById("authIdentity").textContent =
+            identity.name + " · " + labels[identity.role];
+        screen.hidden = true;
+        document.body.classList.remove("auth-locked");
+    }
+
+    button.disabled = true;
+    status.textContent = "Verificando sessão Microsoft...";
+    try {
+        const api = await hubNativeReady;
+        const result = await api.restore_session();
+        if (result.success) {
+            unlock(result.data);
+            return true;
+        }
+        status.textContent = result.message;
+    } catch (error) {
+        status.textContent = "Não foi possível restaurar a sessão.";
+    }
+    button.disabled = false;
+
     return new Promise(resolve => {
         button.addEventListener("click", async () => {
             button.disabled = true;
@@ -24,12 +48,7 @@ async function authenticateHub() {
                 const api = await hubNativeReady;
                 const result = await api.login();
                 if (!result.success) throw new Error(result.message);
-                hubIdentity = result.data;
-                const labels = {AdminMaster: "Admin Master", Admin: "Admin", User: "Comum"};
-                document.getElementById("authIdentity").textContent =
-                    hubIdentity.name + " · " + labels[hubIdentity.role];
-                screen.hidden = true;
-                document.body.classList.remove("auth-locked");
+                unlock(result.data);
                 resolve(true);
             } catch (error) {
                 status.textContent = error.message;
@@ -47,24 +66,34 @@ async function endHubSession() {
     try {
         await hubWriteQueue;
         const api = await hubNativeReady;
-        await api.logout();
+        const result = await api.logout();
+        if (!result.success) throw new Error(result.message);
         location.reload();
     } catch (error) {
-        document.getElementById("authStatus").textContent = "Feche e reabra o Hub para encerrar a sessão.";
+        document.getElementById("authStatus").textContent = error.message;
+        const button = document.getElementById("authLogin");
+        button.textContent = "Tentar sair novamente";
+        button.disabled = false;
+        button.onclick = endHubSession;
     }
 }
 
 function bindHubSession() {
     document.getElementById("authLogout").addEventListener("click", endHubSession);
+    let checking = false;
     setInterval(async () => {
+        if (checking || document.body.classList.contains("auth-locked")) return;
+        checking = true;
         try {
             const api = await hubNativeReady;
             const result = await api.session_status();
-            if (!result.success || !result.data) location.reload();
+            if (!result.success || !result.data || result.data.role !== hubIdentity.role || result.data.id !== hubIdentity.id) location.reload();
         } catch (error) {
             document.body.classList.add("auth-locked");
             document.getElementById("authScreen").hidden = false;
             document.getElementById("authStatus").textContent = "Sessão indisponível. Reinicie o Hub.";
+        } finally {
+            checking = false;
         }
     }, 30000);
 }
