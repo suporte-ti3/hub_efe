@@ -32,6 +32,8 @@ class HubAPI:
         self._window = None
         self._das = None
         self._das_owner = None
+        self._xml = None
+        self._xml_owner = None
 
     def login(self):
         return self._auth.login()
@@ -56,7 +58,7 @@ class HubAPI:
 
     def _can_close(self):
         with self._onvio_lock:
-            return (not self._onvio or self._onvio._can_close()) and (not self._das or not self._das.status()["active"])
+            return (not self._onvio or self._onvio._can_close()) and (not self._das or not self._das.status()["active"]) and (not self._xml or not self._xml.status()["active"])
 
     def _onvio_call(self, method, *args):
         """Isola os dados do robô por sessão corporativa."""
@@ -132,6 +134,39 @@ class HubAPI:
     def das_status(self):
         return self._das_call("status")
 
+    def _xml_call(self, method, *args):
+        try:
+            with self._onvio_lock:
+                identity = self._auth.session.current()
+                if not identity:
+                    raise PermissionError("Sessão indisponível.")
+                if self._xml_owner != identity["id"]:
+                    if not self._can_close():
+                        raise RuntimeError("Operação em andamento.")
+                    from applications.rpas.organizador_xml_servicos.api import XmlAPI
+                    self._xml = XmlAPI(self._window)
+                    self._xml_owner = identity["id"]
+                if method == "start" and not self._can_close():
+                    raise RuntimeError("Operação em andamento.")
+                return {"success": True, "data": getattr(self._xml, method)(*args)}
+        except Exception as error:
+            return {"success": False, "message": str(error)}
+
+    def xml_metadata(self):
+        return self._xml_call("metadata")
+
+    def xml_select(self, kind):
+        return self._xml_call("select", kind)
+
+    def xml_start(self, competence):
+        return self._xml_call("start", competence)
+
+    def xml_status(self):
+        return self._xml_call("status")
+
+    def xml_cancel(self):
+        return self._xml_call("cancel")
+
     def _usage_path(self):
         """Histórico local separado pelo identificador da conta Microsoft."""
         import hashlib
@@ -151,7 +186,7 @@ class HubAPI:
         """Registra abertura da ferramenta, não envio de solicitações."""
         import time
         try:
-            if automation_id not in ("onvio_solicitacoes_gerais", "movimentacao_das_pgdas", "onvio_alerta_pendencias"):
+            if automation_id not in ("onvio_solicitacoes_gerais", "movimentacao_das_pgdas", "onvio_alerta_pendencias", "organizador_xml_servicos"):
                 raise ValueError("Automação desconhecida.")
             path = self._usage_path()
             with persistence.LOCK:

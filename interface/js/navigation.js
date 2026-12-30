@@ -21,7 +21,7 @@ let navigationVersion = 0;
 
 /** @param {string} section - Identificador da seção. */
 async function navigateTo(section) {
-    if (onvioBusy || dasBusy) { alert('Aguarde a operação terminar.'); return; }
+    if (onvioBusy || dasBusy || xmlBusy) { alert('Aguarde a operação terminar.'); return; }
     if (!Object.hasOwn(sections, section)) return;
     const version = ++navigationVersion;
     const content = document.getElementById("sectionContent");
@@ -64,13 +64,14 @@ const departmentAutomations = {
     "Tributário": [{ id: "movimentacao_das_pgdas", name: "Movimentação de Pastas - DAS PGDAS", open: openDas }],
     Geral: [
         { id: "onvio_solicitacoes_gerais", name: "Onvio Solicitações Gerais", open: openOnvio },
-        { id: "onvio_alerta_pendencias", name: "Onvio Alerta de Pendências", open: openAlertMonitor }
+        { id: "onvio_alerta_pendencias", name: "Onvio Alerta de Pendências", open: openAlertMonitor },
+        { id: "organizador_xml_servicos", name: "Organizador de XMLs — Serviços Prestados", open: openXml }
     ]
 };
 
 /** @param {string} name - Nome do departamento. */
 function openDepartment(name) {
-    if (onvioBusy || dasBusy) return;
+    if (onvioBusy || dasBusy || xmlBusy) return;
     ++navigationVersion;
     const content = document.getElementById("sectionContent");
     document.getElementById("sectionTitle").textContent = name;
@@ -186,7 +187,7 @@ async function openOnvio() {
 
 /** Abre a interface de movimentação DAS-PGDAS. */
 async function openDas() {
-    if (onvioBusy || dasBusy) return;
+    if (onvioBusy || dasBusy || xmlBusy) return;
     const version=++navigationVersion, content=document.getElementById("sectionContent");
     document.getElementById("sectionTitle").textContent="Movimentação de Pastas - DAS PGDAS";
     content.textContent="Carregando automação...";
@@ -203,7 +204,7 @@ async function openDas() {
 
 /** Abre o monitor visual, sem executar a rotina externa. */
 async function openAlertMonitor() {
-    if (onvioBusy || dasBusy) return;
+    if (onvioBusy || dasBusy || xmlBusy) return;
     const version = ++navigationVersion;
     const content = document.getElementById("sectionContent");
     document.getElementById("sectionTitle").textContent = "Onvio Alerta de Pendências";
@@ -219,4 +220,12 @@ async function openAlertMonitor() {
     } catch (error) {
         if (version === navigationVersion) content.textContent = "Não foi possível abrir o monitor.";
     }
+}
+
+async function openXml(){
+    if(onvioBusy||dasBusy||xmlBusy)return;
+    const version=++navigationVersion,content=document.getElementById("sectionContent");
+    document.getElementById("sectionTitle").textContent="Organizador de XMLs — Serviços Prestados";
+    content.textContent="Carregando automação...";
+    try{const response=await fetch("html/automacoes/organizador_xml_servicos/index.html");if(!response.ok)throw Error("HTTP "+response.status);const html=await response.text();if(version!==navigationVersion)return;content.innerHTML=html;initXml(content.querySelector(".xmlPage"));hubNativeReady.then(api=>api.record_automation_usage("organizador_xml_servicos")).catch(console.warn);}catch(error){if(version===navigationVersion)content.textContent="Não foi possível abrir a automação.";}
 }
