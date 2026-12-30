@@ -59,26 +59,77 @@ async function navigateTo(section) {
 // 3. CATÁLOGO
 // ==================================================
 
+/** Registro das automações disponíveis por departamento. */
+const departmentAutomations = {
+    Geral: [
+        { name: "Onvio Solicitações Gerais", open: openOnvio }
+    ]
+};
+
 /** @param {string} name - Nome do departamento. */
 function openDepartment(name) {
     if (onvioBusy) return;
     ++navigationVersion;
     const content = document.getElementById("sectionContent");
     document.getElementById("sectionTitle").textContent = name;
+
+    const page = document.createElement("div");
+    page.className = "automationCatalog";
+    const toolbar = document.createElement("div");
+    toolbar.className = "automationToolbar";
     const back = document.createElement("button");
     back.className = "backButton";
     back.textContent = "← Voltar ao catálogo";
-    back.addEventListener("click", () => navigateTo("catalogo"));
-    const message = document.createElement("div");
-    message.className = "emptyState";
-    message.textContent = "As ferramentas deste departamento serão integradas futuramente.";
-    if (name === "Geral") {
-        const card = document.createElement("button");
-        card.className = "backButton";
-        card.textContent = "Onvio Solicitações Gerais";
-        card.onclick = openOnvio;
-        content.replaceChildren(back, card);
-    } else content.replaceChildren(back, message);
+    back.onclick = () => navigateTo("catalogo");
+
+    const entries = departmentAutomations[name] || [];
+    let ascending = true;
+    const sort = document.createElement("button");
+    sort.className = "automationSort";
+    sort.disabled = entries.length < 2;
+    const list = document.createElement("div");
+    list.className = "automationList";
+
+    /** Atualiza a lista conforme a ordenação escolhida. */
+    function render() {
+        sort.textContent = ascending ? "A/Z ↓" : "Z/A ↓";
+        sort.title = ascending ? "Ordem crescente — inverter" : "Ordem decrescente — inverter";
+        sort.setAttribute("aria-label", sort.title);
+        list.replaceChildren();
+        if (!entries.length) {
+            const message = document.createElement("div");
+            message.className = "emptyState";
+            message.textContent = "As ferramentas deste departamento serão integradas futuramente.";
+            list.append(message);
+            return;
+        }
+        const ordered = [...entries].sort((a, b) =>
+            a.name.localeCompare(b.name, "pt-BR") * (ascending ? 1 : -1));
+        for (const entry of ordered) {
+            const card = document.createElement("button");
+            card.className = "automationCard";
+            card.type = "button";
+            const icon = document.createElement("span");
+            icon.className = "departmentIcon";
+            icon.innerHTML = '<svg class="hubIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V3m-3 0h6M2 12v4m20-4v4M9 12h.01M15 12h.01M9 16h6"/></svg>';
+            const label = document.createElement("span");
+            label.className = "automationName";
+            label.textContent = entry.name;
+            const arrow = document.createElement("span");
+            arrow.className = "automationArrow";
+            arrow.textContent = "›";
+            arrow.setAttribute("aria-hidden", "true");
+            card.append(icon, label, arrow);
+            card.onclick = entry.open;
+            list.append(card);
+        }
+    }
+
+    sort.onclick = () => { ascending = !ascending; render(); };
+    toolbar.append(back, sort);
+    page.append(toolbar, list);
+    content.replaceChildren(page);
+    render();
 }
 
 /** Carrega a automação dentro da área central. */
