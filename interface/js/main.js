@@ -28,5 +28,5 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     content.addEventListener("change", handleSettingsChange);
 
-    navigateTo(preferences.startSection);
+    navigateTo("catalogo");
 });

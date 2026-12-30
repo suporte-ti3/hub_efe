@@ -17,9 +17,9 @@ const preferenceDefaults = Object.freeze({
 
 const preferenceOptions = {
     theme: ["gravitec", "solucoes", "presente", "contabilidade", "bpo"],
-    startSection: ["catalogo", "recentes", "uso", "duvidas", "suporte", "configuracoes"],
+    startSection: ["catalogo"],
     sidebar: ["expanded", "compact"],
-    density: ["comfortable", "compact"]
+    density: ["comfortable"]
 };
 
 const preferenceStorageKey = "hub-efe.preferences.v1";
@@ -90,6 +90,12 @@ async function savePreferences() {
 
 /** Sincroniza os controles após carregar o fragmento HTML das configurações. */
 function syncSettingsControls() {
+    const user = document.querySelector("[data-system-user]");
+    const role = document.querySelector("[data-system-role]");
+    const labels = {AdminMaster: "Admin Master", Admin: "Admin", User: "Comum"};
+    if (user) user.textContent = hubIdentity?.name || "Indisponível";
+    if (role) role.textContent = labels[hubIdentity?.role] || "Indisponível";
+
     document.querySelectorAll("[data-preference]").forEach(control => {
         control.value = preferences[control.dataset.preference];
     });

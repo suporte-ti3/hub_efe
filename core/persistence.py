@@ -12,9 +12,9 @@ KNOWLEDGE = BASE_DIR / "chatbot" / "knowledge.json"
 LOCK = RLock()
 OPTIONS = {
     "theme": ("gravitec", "solucoes", "presente", "contabilidade", "bpo"),
-    "startSection": ("catalogo", "recentes", "uso", "duvidas", "suporte", "configuracoes"),
+    "startSection": ("catalogo",),
     "sidebar": ("expanded", "compact"),
-    "density": ("comfortable", "compact"),
+    "density": ("comfortable",),
 }
 
 

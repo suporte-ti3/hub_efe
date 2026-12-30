@@ -1,13 +1,10 @@
 <!-- HUB EFE — Configurações: navegação interna e painéis. -->
 <section class="settingsPage" aria-label="Configurações do Hub">
-    <p class="sectionIntro">Gerencie suas preferências e o ambiente de funcionamento do Hub.</p>
+    <p class="sectionIntro">Gerencie suas preferências e consulte informações do Hub.</p>
     <div class="settingsLayout">
         <nav class="settingsNav" aria-label="Categorias de configurações">
             <button type="button" data-settings-tab="geral" aria-pressed="true">Geral</button>
             <button type="button" data-settings-tab="aparencia" aria-pressed="false">Aparência</button>
-            <button type="button" data-settings-tab="credenciais" aria-pressed="false">Credenciais</button>
-            <button type="button" data-settings-tab="ambiente" aria-pressed="false">Ambiente</button>
-            <button type="button" data-settings-tab="automacoes" aria-pressed="false">Automações</button>
             <button type="button" data-settings-tab="sistema" aria-pressed="false">Sistema</button>
         </nav>
         <div class="settingsContent">
@@ -15,23 +12,11 @@
         <h2>Geral</h2>
         <p class="sectionIntro">Preferências gerais da aplicação.</p>
         <div class="settingRow">
-            <div><strong>Seção inicial</strong><p>Página aberta ao iniciar o Hub.</p></div>
-            <select aria-label="Seção inicial" data-preference="startSection"><option value="catalogo">Catálogo</option><option value="recentes">Recentes</option><option value="uso">Uso</option><option value="duvidas">Dúvidas</option><option value="suporte">Suporte</option><option value="configuracoes">Configurações</option></select>
-        </div>
-        <div class="settingRow">
             <div><strong>Notificações</strong><p>Avisos de execução e conclusão.</p></div>
             <span class="settingPending">A integrar</span>
         </div>
         <div class="settingRow">
-            <div><strong>Confirmação de execução</strong><p>Confirmação de operações sensíveis.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Preferências de inicialização</strong><p>Integração com o ambiente desktop.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Restaurar preferências</strong><p>Retorna tema, seção inicial, menu e densidade aos padrões.</p></div>
+            <div><strong>Restaurar preferências</strong><p>Retorna o tema e o menu lateral aos padrões.</p></div>
             <button class="settingsAction" type="button" data-reset-preferences>Restaurar</button>
         </div>
     </section>
@@ -70,158 +55,13 @@
             <div><strong>Menu lateral</strong><p>Escolha a largura do menu.</p></div>
             <select aria-label="Menu lateral" data-preference="sidebar"><option value="expanded">Expandido</option><option value="compact">Compacto</option></select>
         </div>
-        <div class="settingRow">
-            <div><strong>Densidade visual</strong><p>Espaçamento dos cartões e configurações.</p></div>
-            <select aria-label="Densidade visual" data-preference="density"><option value="comfortable">Confortável</option><option value="compact">Compacta</option></select>
-        </div>
-    </section>
-    <section class="settingsPanel" data-settings-panel="credenciais" hidden>
-        <h2>Credenciais</h2>
-        <p class="sectionIntro">Gerenciamento seguro de acessos.</p>
-        <div class="settingRow">
-            <div><strong>Onvio</strong><p>Cadastro seguro após integração com o backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Domínio</strong><p>Cadastro seguro após integração com o backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>GISS Online</strong><p>Cadastro seguro após integração com o backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Gestta</strong><p>Cadastro seguro após integração com o backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Omie</strong><p>Cadastro seguro após integração com o backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>SIEG</strong><p>Cadastro seguro após integração com o backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>ECONET</strong><p>Cadastro seguro após integração com o backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Certificados digitais</strong><p>Cadastro seguro após integração com o backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Credenciais Windows</strong><p>Cadastro seguro após integração com o backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-    </section>
-    <section class="settingsPanel" data-settings-panel="ambiente" hidden>
-        <h2>Ambiente</h2>
-        <p class="sectionIntro">Recursos e diretórios de trabalho.</p>
-        <div class="settingRow">
-            <div><strong>Diretório de clientes</strong><p>Configuração ou verificação pelo backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Diretório de trabalho</strong><p>Configuração ou verificação pelo backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Diretório de exportações</strong><p>Configuração ou verificação pelo backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Diretório temporário</strong><p>Configuração ou verificação pelo backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Diretórios de rede</strong><p>Configuração ou verificação pelo backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Microsoft Excel</strong><p>Configuração ou verificação pelo backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Navegadores</strong><p>Configuração ou verificação pelo backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Microsoft Teams</strong><p>Configuração ou verificação pelo backend.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-    </section>
-    <section class="settingsPanel" data-settings-panel="automacoes" hidden>
-        <h2>Automações</h2>
-        <p class="sectionIntro">Preferências de execução.</p>
-        <div class="settingRow">
-            <div><strong>Execução em segundo plano</strong><p>Disponível após integração do gerenciador de execução.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Execuções simultâneas</strong><p>Disponível após integração do gerenciador de execução.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Notificações de conclusão</strong><p>Disponível após integração do gerenciador de execução.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Tempo limite</strong><p>Disponível após integração do gerenciador de execução.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Limpeza de temporários</strong><p>Disponível após integração do gerenciador de execução.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Registro e retenção de logs</strong><p>Disponível após integração do gerenciador de execução.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Comportamento em caso de falha</strong><p>Disponível após integração do gerenciador de execução.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
     </section>
     <section class="settingsPanel" data-settings-panel="sistema" hidden>
         <h2>Sistema</h2>
-        <p class="sectionIntro">Informações e diagnóstico.</p>
-        <div class="settingRow">
-            <div><strong>Versão</strong><p>Hub EFE em desenvolvimento.</p></div>
-            <span class="settingPending">Desenvolvimento</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Backend Python</strong><p>Diagnóstico ainda não implementado.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Banco de dados</strong><p>Diagnóstico ainda não implementado.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Cofre de credenciais</strong><p>Diagnóstico ainda não implementado.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Microsoft Excel</strong><p>Diagnóstico ainda não implementado.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Microsoft Teams</strong><p>Diagnóstico ainda não implementado.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Diretórios de rede</strong><p>Diagnóstico ainda não implementado.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Permissões de arquivos</strong><p>Diagnóstico ainda não implementado.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
-        <div class="settingRow">
-            <div><strong>Relatório de diagnóstico e logs</strong><p>Diagnóstico ainda não implementado.</p></div>
-            <span class="settingPending">A integrar</span>
-        </div>
+        <div class="settingRow"><strong>Versão</strong><span>Desenvolvimento</span></div>
+        <div class="settingRow"><strong>Usuário</strong><span data-system-user></span></div>
+        <div class="settingRow"><strong>Tipo de Usuário</strong><span data-system-role></span></div>
+        <p class="sectionIntro">O Hub EFE é uma ferramenta corporativa que centraliza automações, ferramentas de trabalho e suporte interno. Pertence à EFE Contabilidade e Auditoria LTDA. <a class="systemWebsite" href="https://grupoefe.com.br/" target="_blank" rel="noopener noreferrer">grupoefe.com.br</a></p>
     </section>
         </div>
     </div>

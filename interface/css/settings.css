@@ -144,14 +144,6 @@
    4. PREFERÊNCIAS DE LAYOUT E RESPONSIVIDADE
    ================================================== */
 
-:root[data-density="compact"] .settingRow {
-    padding: 10px;
-}
-
-:root[data-density="compact"] .departmentCard {
-    min-height: 85px;
-    padding: 12px;
-}
 
 @media (min-width: 651px) {
     :root[data-sidebar="compact"] body {
@@ -173,3 +165,5 @@
         flex-wrap: wrap;
     }
 }
+
+.systemWebsite { color: var(--accent); }
