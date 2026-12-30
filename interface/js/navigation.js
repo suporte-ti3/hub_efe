@@ -62,7 +62,7 @@ async function navigateTo(section) {
 /** Registro das automações disponíveis por departamento. */
 const departmentAutomations = {
     Geral: [
-        { name: "Onvio Solicitações Gerais", open: openOnvio }
+        { id: "onvio_solicitacoes_gerais", name: "Onvio Solicitações Gerais", open: openOnvio }
     ]
 };
 
@@ -83,18 +83,27 @@ function openDepartment(name) {
     back.onclick = () => navigateTo("catalogo");
 
     const entries = departmentAutomations[name] || [];
-    let ascending = true;
-    const sort = document.createElement("button");
+    let usage = {};
+    const search = document.createElement("input");
+    search.type = "search";
+    search.className = "automationSearch";
+    search.placeholder = "Pesquisar ferramentas e automações...";
+    search.setAttribute("aria-label", "Pesquisar automações");
+    const sort = document.createElement("select");
     sort.className = "automationSort";
-    sort.disabled = entries.length < 2;
+    sort.setAttribute("aria-label", "Ordenar automações");
+    for (const [value, label] of [["az","A/Z"],["za","Z/A"],["recent","Último uso"],["old","Menos recentes"]]) {
+        sort.add(new Option(label, value));
+    }
+    const filters = document.createElement("div");
+    filters.className = "automationFilters";
+    filters.append(search, sort);
+    const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const list = document.createElement("div");
     list.className = "automationList";
 
     /** Atualiza a lista conforme a ordenação escolhida. */
     function render() {
-        sort.textContent = ascending ? "A/Z ↓" : "Z/A ↓";
-        sort.title = ascending ? "Ordem crescente — inverter" : "Ordem decrescente — inverter";
-        sort.setAttribute("aria-label", sort.title);
         list.replaceChildren();
         if (!entries.length) {
             const message = document.createElement("div");
@@ -103,8 +112,21 @@ function openDepartment(name) {
             list.append(message);
             return;
         }
-        const ordered = [...entries].sort((a, b) =>
-            a.name.localeCompare(b.name, "pt-BR") * (ascending ? 1 : -1));
+        const query = normalize(search.value.trim());
+        const ordered = entries.filter(entry => normalize(entry.name).includes(query)).sort((a, b) => {
+            const alphabetical = a.name.localeCompare(b.name, "pt-BR");
+            if (sort.value === "az") return alphabetical;
+            if (sort.value === "za") return -alphabetical;
+            const first = usage[a.id] || 0, second = usage[b.id] || 0;
+            if (!first || !second) return Number(!first) - Number(!second) || alphabetical;
+            return (sort.value === "recent" ? second - first : first - second) || alphabetical;
+        });
+        if (!ordered.length) {
+            const message = document.createElement("div");
+            message.className = "emptyState";
+            message.textContent = "Nenhuma ferramenta encontrada.";
+            list.append(message);
+        }
         for (const entry of ordered) {
             const card = document.createElement("button");
             card.className = "automationCard";
@@ -114,7 +136,12 @@ function openDepartment(name) {
             icon.innerHTML = '<svg class="hubIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V3m-3 0h6M2 12v4m20-4v4M9 12h.01M15 12h.01M9 16h6"/></svg>';
             const label = document.createElement("span");
             label.className = "automationName";
-            label.textContent = entry.name;
+            const title = document.createElement("span");
+            title.textContent = entry.name;
+            const last = document.createElement("small");
+            last.className = "automationLastUse";
+            last.textContent = usage[entry.id] ? "Último acesso: " + new Date(usage[entry.id]).toLocaleString("pt-BR") : "Ainda não utilizada";
+            label.append(title, last);
             const arrow = document.createElement("span");
             arrow.className = "automationArrow";
             arrow.textContent = "›";
@@ -125,11 +152,15 @@ function openDepartment(name) {
         }
     }
 
-    sort.onclick = () => { ascending = !ascending; render(); };
-    toolbar.append(back, sort);
-    page.append(toolbar, list);
+    sort.onchange = render;
+    search.oninput = render;
+    toolbar.append(back);
+    page.append(toolbar, filters, list);
     content.replaceChildren(page);
     render();
+    hubNativeReady.then(api => api.load_automation_usage()).then(result => {
+        if (result.success && page.isConnected) { usage = result.data; render(); }
+    }).catch(error => console.warn("Histórico indisponível", error));
 }
 
 /** Carrega a automação dentro da área central. */
@@ -145,5 +176,8 @@ async function openOnvio() {
         if (version !== navigationVersion) return;
         content.innerHTML = html;
         initOnvio(content.querySelector(".onvioPage"));
+        hubNativeReady.then(api => api.record_automation_usage("onvio_solicitacoes_gerais")).then(result => {
+            if (!result.success) console.warn(result.message);
+        }).catch(error => console.warn("Histórico indisponível", error));
     } catch (error) { if (version === navigationVersion) content.textContent = "Não foi possível abrir a automação."; }
 }

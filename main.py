@@ -94,6 +94,36 @@ class HubAPI:
         return self._onvio_call("report")
 
 
+    def _usage_path(self):
+        """Histórico local separado pelo identificador da conta Microsoft."""
+        import hashlib
+        identity = self._auth.session.current()
+        if not identity:
+            raise PermissionError("Sessão indisponível.")
+        key = hashlib.sha256(identity["id"].encode("utf-8")).hexdigest()
+        return persistence.PREFERENCES.parent / "usage" / (key + ".json")
+
+    def load_automation_usage(self):
+        try:
+            return self._read(self._usage_path(), {})
+        except Exception as error:
+            return {"success": False, "message": str(error)}
+
+    def record_automation_usage(self, automation_id):
+        """Registra abertura da ferramenta, não envio de solicitações."""
+        import time
+        try:
+            if automation_id not in ("onvio_solicitacoes_gerais",):
+                raise ValueError("Automação desconhecida.")
+            path = self._usage_path()
+            with persistence.LOCK:
+                data = persistence.read_json(path, {})
+                data[automation_id] = int(time.time() * 1000)
+                persistence.write_json(path, data)
+            return {"success": True}
+        except Exception as error:
+            return {"success": False, "message": str(error)}
+
     def profile_photo(self):
         return self._auth.profile_photo()
 

@@ -162,3 +162,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .automationCard { padding: 12px; min-height: 72px; gap: 10px; }
     .automationName { font-size: 1rem; }
 }
+
+/* 7. Pesquisa e ordenação do catálogo interno */
+.automationFilters { display: flex; gap: 12px; margin-bottom: 18px; align-items: stretch; }
+.automationSearch { flex: 1; min-width: 0; padding: 11px 14px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.automationSearch::placeholder { color: var(--muted); }
+.automationFilters .automationSort { font: inherit; color: var(--text); max-width: 45%; }
+.automationSearch:focus-visible, .automationSort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.automationName { display: flex; flex-direction: column; gap: 5px; }
+.automationLastUse { font-size: .78rem; color: var(--muted); font-weight: 400; }
