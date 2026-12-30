@@ -277,10 +277,45 @@ function exportTulio() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Zoom restrito à árvore, preservando a posição sob o cursor. */
+function bindTulioZoom() {
+    const tree = tulioElement("tulioTree");
+    const reset = tulioElement("tulioZoomReset");
+    let zoom = 1;
+    function change(next, x = tree.clientWidth / 2, y = tree.clientHeight / 2) {
+        const previous = zoom;
+        zoom = Math.max(.25, Math.min(2, Math.round(next * 100) / 100));
+        const root = tree.querySelector(".tulioFlowRoot");
+        const before = root?.getBoundingClientRect();
+        const bounds = tree.getBoundingClientRect();
+        const px = bounds.left + x, py = bounds.top + y;
+        tree.style.setProperty("--tulio-zoom", zoom);
+        if (root && before) {
+            const after = root.getBoundingClientRect();
+            tree.scrollLeft += after.left + (px - before.left) * zoom / previous - px;
+            tree.scrollTop += after.top + (py - before.top) * zoom / previous - py;
+        }
+        reset.textContent = Math.round(zoom * 100) + "%";
+        tulioElement("tulioZoomOut").disabled = zoom <= .25;
+        tulioElement("tulioZoomIn").disabled = zoom >= 2;
+    }
+    tulioElement("tulioZoomOut").addEventListener("click", () => change(zoom - .1));
+    tulioElement("tulioZoomIn").addEventListener("click", () => change(zoom + .1));
+    reset.addEventListener("click", () => change(1));
+    tree.addEventListener("wheel", event => {
+        if (!event.ctrlKey) return;
+        event.preventDefault();
+        const rect = tree.getBoundingClientRect();
+        change(zoom + (event.deltaY < 0 ? .1 : -.1), event.clientX - rect.left, event.clientY - rect.top);
+    }, {passive: false});
+}
+
 function bindTulio(page) {
+    bindTulioZoom();
     page.querySelectorAll("[data-tulio-tab]").forEach(button => {
         button.addEventListener("click", () => {
             const tab = button.dataset.tulioTab;
+            page.dataset.mode = tab;
             page.querySelectorAll("[data-tulio-tab]").forEach(item => {
                 item.setAttribute("aria-pressed", String(item.dataset.tulioTab === tab));
             });

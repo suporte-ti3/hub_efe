@@ -344,3 +344,36 @@
     .tulioBubble, .tulioOptions { width: 92%; }
     .tulioConversation { padding: 14px; }
 }
+
+/* 5. Área de trabalho do aprendizado e zoom independente */
+.tulioPage[data-mode="editor"] { max-width: none; position: relative; }
+.tulioPage[data-mode="editor"] .tulioHeader { display: none; }
+.tulioPage[data-mode="editor"] .tulioTabs {
+    position: absolute; top: 12px; right: calc(clamp(270px, 28%, 360px) + 24px);
+    margin: 0; z-index: 2;
+}
+.tulioPage[data-mode="editor"] .tulioEditor {
+    grid-template-columns: minmax(0, 1fr) clamp(270px, 28%, 360px);
+    gap: 10px; align-items: start;
+}
+.tulioTreePanel { display: flex; flex-direction: column; }
+.tulioTreePanel h4 { padding-right: 220px; min-height: 32px; }
+.tulioTreePanel > .tulioNotice { margin: 0 0 10px; }
+.tulioZoomBar { display: flex; gap: 5px; justify-content: flex-end; margin-bottom: 8px; }
+.tulioZoomBar button { text-align: center; min-width: 36px; padding: 6px 10px; }
+.tulioPage[data-mode="editor"] #tulioTree {
+    height: max(320px, calc(100vh - 245px)); max-height: none; margin-bottom: 0;
+    overscroll-behavior: contain;
+}
+#tulioTree > .tulioFlowRoot { zoom: var(--tulio-zoom, 1); min-width: 0; margin-inline: auto; }
+.tulioTreePanel > .tulioActions { margin: 10px 0 0; }
+.tulioPage[data-mode="editor"] #tulioForm { max-height: calc(100vh - 115px); overflow: auto; }
+.tulioPage:not([data-mode="editor"]) .tulioTabs { justify-content: flex-end; }
+@media (max-width: 1000px) {
+    .tulioPage[data-mode="editor"] .tulioTabs { position: static; justify-content: flex-end; margin: 0 0 10px; }
+    .tulioTreePanel h4 { padding-right: 0; }
+}
+@media (max-width: 720px) {
+    .tulioPage[data-mode="editor"] .tulioEditor { grid-template-columns: minmax(0, 1fr); }
+    .tulioPage[data-mode="editor"] #tulioForm { max-height: none; }
+}

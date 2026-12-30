@@ -27,18 +27,22 @@
 
     <!-- Editor local de desenvolvimento; não constitui controle de acesso. -->
     <section data-tulio-panel="editor" hidden>
-        <h3>Ensinar o Túlio</h3>
-        <p class="sectionIntro">Clique em um cartão para editar. Use “+ Adicionar opção” para criar uma ramificação diretamente na categoria desejada.</p>
-        <p class="tulioNotice">Edição local: no aplicativo desktop, as alterações são gravadas diretamente na base JSON. Ainda sem autenticação da TI ou sincronização entre computadores.</p>
         <div class="tulioEditor">
-            <div>
+            <div class="tulioTreePanel">
                 <h4>Fluxograma de conhecimento</h4>
-                <p class="tulioNotice">Início → Categorias → Orientações. Role horizontalmente para explorar as ramificações.</p>
-                <div id="tulioTree"></div>
-                <button type="button" id="tulioNew">Adicionar conhecimento</button>
+                <p class="tulioNotice">Início → Categorias → Orientações. Ctrl + rolagem para ampliar ou reduzir.</p>
+                <div class="tulioZoomBar" aria-label="Zoom do fluxograma">
+                    <button type="button" id="tulioZoomOut" aria-label="Reduzir zoom">−</button>
+                    <button type="button" id="tulioZoomReset" title="Restaurar zoom">100%</button>
+                    <button type="button" id="tulioZoomIn" aria-label="Ampliar zoom">+</button>
+                </div>
+                <div id="tulioTree" tabindex="0" aria-label="Árvore de conhecimentos"></div>
+                <div class="tulioActions"><button type="button" id="tulioNew">Adicionar conhecimento</button>
+                    <button type="button" id="tulioExport">Exportar JSON</button></div>
             </div>
             <form id="tulioForm">
                 <h4 id="tulioFormTitle">Novo conhecimento</h4>
+                <p class="tulioNotice">Edição local, ainda sem autenticação ou sincronização entre computadores.</p>
                 <p class="tulioNotice">Escolha o tipo, escreva a opção e a mensagem do Túlio. Salve para atualizar o fluxograma.</p>
                 <label>Local de inserção<select id="tulioParent"></select></label>
                 <label>Tipo<select id="tulioType"><option value="category">Categoria</option><option value="answer">Orientação</option></select></label>
@@ -52,9 +56,7 @@
                 </div>
             </form>
         </div>
-        <div class="tulioActions">
-            <button type="button" id="tulioExport">Exportar JSON</button>
-        </div>
+
     </section>
     <p id="tulioStatus" role="status"></p>
 </section>
