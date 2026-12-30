@@ -1,0 +1,315 @@
+
+/* ============================================================
+   CONFIGURAÇÕES GERAIS
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+.onvioPage { color: var(--text); font-size: 14px; }
+
+.onvioPage.main-container {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   TÍTULO
+   ============================================================ */
+
+h1 {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin: 5px 0 15px;
+}
+
+.onvioPage .title-line {
+    height: 3px;
+    background: var(--accent);
+    margin-bottom: 12px;
+}
+
+/* ============================================================
+   SEÇÕES
+   ============================================================ */
+
+.section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px 12px;
+    margin-bottom: 12px;
+}
+
+.onvioPage .section h2 {
+    font-size: 15px;
+    margin: 0 0 12px;
+    font-weight: bold;
+}
+
+/* ============================================================
+   CAMPOS
+   ============================================================ */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+    width: 100%;
+    height: 35px;
+    padding: 8px 10px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.onvioPage input::placeholder {
+    color: var(--muted);
+}
+
+.onvioPage input:focus, .onvioPage textarea:focus, .onvioPage select:focus {
+    border-color: var(--accent);
+}
+
+.onvioPage .section > input {
+    margin-bottom: 10px;
+}
+
+.onvioPage .section > input:last-child {
+    margin-bottom: 0;
+}
+
+.onvioPage textarea {
+    height: 110px;
+    resize: vertical;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.onvioPage select {
+    cursor: pointer;
+}
+
+.onvioPage select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.onvioPage .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* ============================================================
+   RADIO BUTTONS
+   ============================================================ */
+
+.radio-group {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 4px 0;
+}
+
+.onvioPage .radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.onvioPage input[type="radio"], .onvioPage input[type="checkbox"] {
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+
+.btn {
+    min-height: 35px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.onvioPage .btn-red {
+    background: var(--accent);
+}
+
+.onvioPage .btn-red:hover {
+    background: var(--accent);
+}
+
+.onvioPage .btn-gray {
+    background: var(--surface-hover);
+}
+
+.onvioPage .btn-gray:hover {
+    background: var(--background);
+}
+
+.onvioPage .full-width {
+    width: 100%;
+}
+
+/* ============================================================
+   CLIENTES
+   ============================================================ */
+
+.clients-content {
+    margin-top: 10px;
+}
+
+.onvioPage .client-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px 85px;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.onvioPage .client-tools input {
+    min-width: 0;
+}
+
+.onvioPage .client-tools .btn {
+    padding: 6px;
+}
+
+.onvioPage .clients-list {
+    height: 150px;
+    overflow-y: auto;
+    padding: 8px;
+    background: var(--background);
+    border-radius: 6px;
+}
+
+.onvioPage .client-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 2px;
+    font-size: 13px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.onvioPage .client-item input {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.onvioPage .empty-message {
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ============================================================
+   ANEXOS
+   ============================================================ */
+
+.attachments-area {
+    padding: 5px 0 0;
+}
+
+.onvioPage .attachments-area p {
+    font-size: 13px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    margin: 10px 0 0;
+}
+
+/* ============================================================
+   BOTÕES PRINCIPAIS
+   ============================================================ */
+
+.buttons-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.onvioPage .buttons-area .btn {
+    min-height: 38px;
+    font-weight: bold;
+}
+
+/* ============================================================
+   UTILITÁRIOS
+   ============================================================ */
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================================================
+   BARRA DE ROLAGEM
+   ============================================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+.onvioPage ::-webkit-scrollbar-track {
+    background: var(--surface);
+    border-radius: 5px;
+}
+
+.onvioPage ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 5px;
+}
+
+.onvioPage ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+@media (max-width: 450px) {
+    .onvioPage .client-tools {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .onvioPage .client-tools input {
+        grid-column: 1 / -1;
+    }
+}
+
+.onvioPage .base-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.onvioPage #base-status, .onvioPage #progress { color:var(--muted); font-size:13px; }
+.onvioPage #progress { margin:0 0 8px; }
+.onvioPage #progress-bar { width:100%; height:8px; accent-color:var(--accent); display:block; margin-bottom:10px; }
+.onvioPage #execution-log { height:170px; overflow-y:auto; background:var(--background); border:1px solid var(--border); border-radius:6px; padding:8px; font-size:13px; overflow-wrap:anywhere; }
+.onvioPage .log-entry { padding:5px 2px; }
+.onvioPage .log-success { color:var(--text); }
+.onvioPage .log-warning { color:var(--text); }
+.onvioPage .log-error { color:var(--text); }
+.onvioPage .log-info { color:var(--text); }
+.onvioPage .app-version { text-align:center; color:var(--muted); font-size:12px; margin-top:16px; padding:10px; border-top:1px solid var(--border); }
+
+.onvioPage .btn-red { color: var(--background); font-weight: 600; }
+.onvioPage .btn:disabled { opacity: .55; cursor: not-allowed; }
+.onvioPage .log-success::before { content: '✓ '; }
+.onvioPage .log-warning::before { content: '⚠ '; }
+.onvioPage .log-error::before { content: '✕ '; }

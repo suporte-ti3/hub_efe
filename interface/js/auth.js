@@ -71,6 +71,7 @@ async function authenticateHub() {
 
 /** Encerra a sessão local e limpa o estado da interface. */
 async function endHubSession() {
+    if (onvioBusy) { alert('Aguarde a operação do Onvio terminar.'); return; }
     document.body.classList.add("auth-locked");
     document.getElementById("authScreen").hidden = false;
     document.getElementById("authLogin").disabled = true;

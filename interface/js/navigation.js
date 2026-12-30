@@ -21,6 +21,7 @@ let navigationVersion = 0;
 
 /** @param {string} section - Identificador da seção. */
 async function navigateTo(section) {
+    if (onvioBusy) { alert('Aguarde a operação do Onvio terminar.'); return; }
     if (!Object.hasOwn(sections, section)) return;
     const version = ++navigationVersion;
     const content = document.getElementById("sectionContent");
@@ -60,6 +61,8 @@ async function navigateTo(section) {
 
 /** @param {string} name - Nome do departamento. */
 function openDepartment(name) {
+    if (onvioBusy) return;
+    ++navigationVersion;
     const content = document.getElementById("sectionContent");
     document.getElementById("sectionTitle").textContent = name;
     const back = document.createElement("button");
@@ -69,5 +72,27 @@ function openDepartment(name) {
     const message = document.createElement("div");
     message.className = "emptyState";
     message.textContent = "As ferramentas deste departamento serão integradas futuramente.";
-    content.replaceChildren(back, message);
+    if (name === "Geral") {
+        const card = document.createElement("button");
+        card.className = "backButton";
+        card.textContent = "Onvio Solicitações Gerais";
+        card.onclick = openOnvio;
+        content.replaceChildren(back, card);
+    } else content.replaceChildren(back, message);
+}
+
+/** Carrega a automação dentro da área central. */
+async function openOnvio() {
+    const version = ++navigationVersion;
+    const content = document.getElementById("sectionContent");
+    document.getElementById("sectionTitle").textContent = "Onvio Solicitações Gerais";
+    content.textContent = "Carregando automação...";
+    try {
+        const response = await fetch("html/automacoes/onvio_solicitacoes_gerais/index.html");
+        if (!response.ok) throw Error("HTTP " + response.status);
+        const html = await response.text();
+        if (version !== navigationVersion) return;
+        content.innerHTML = html;
+        initOnvio(content.querySelector(".onvioPage"));
+    } catch (error) { if (version === navigationVersion) content.textContent = "Não foi possível abrir a automação."; }
 }
