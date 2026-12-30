@@ -48,6 +48,8 @@ class HubAPI:
             self._reset_onvio()
             self._das = None
             self._das_owner = None
+            self._xml = None
+            self._xml_owner = None
             return self._auth.logout()
 
     def _reset_onvio(self):

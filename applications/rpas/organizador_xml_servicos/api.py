@@ -14,6 +14,13 @@ class XmlAPI:
         self.paths = {}
         self.clients = {}
         self.job = self.empty_job()
+        default = Path(__file__).resolve().parent / "data" / "Empresas.xlsx"
+        if default.is_file():
+            try:
+                self.clients = load_clients(default)
+                self.paths["sheet"] = str(default)
+            except Exception:
+                pass
 
     @staticmethod
     def empty_job():

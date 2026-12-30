@@ -5,7 +5,6 @@
 3. Limpeza de Pastas na Rede
 4. Ferramentas da Miura
 6. Conversor de OFX
-8. Organização de XMLs Tomados do Cleinte de Prestados da EFE
 9. Relatório BPO
 10. Relatório Certificados
 11. Relatório de Status do CNPJ
