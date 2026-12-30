@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onvio Solicitações Gerais</title>
+
+    <link rel="icon" type="image/x-icon" href="Images/Ícone-EFE-Contabilidade-v2.ico">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="configs.js" defer></script>
+</head>
+<body>
+
+    <main class="main-container">
+
+        <h1>ONVIO SOLICITAÇÕES GERAIS</h1>
+        <div class="title-line"></div>
+
+        <!-- Autenticação -->
+        <section class="section">
+            <h2>Autenticação Onvio</h2>
+
+            <input type="email" id="email" placeholder="E-mail">
+            <input type="password" id="password" placeholder="Senha">
+        </section>
+
+        <!-- Modalidade -->
+        <section class="section">
+            <h2>Modalidade de envio</h2>
+
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="attachment-mode" value="sem_anexo" checked>
+                    Sem anexos
+                </label>
+
+                <label>
+                    <input type="radio" name="attachment-mode" value="unico">
+                    Com anexos
+                </label>
+            </div>
+        </section>
+
+        <!-- Assunto -->
+        <section class="section">
+            <h2>Assunto da solicitação</h2>
+            <input type="text" id="subject" placeholder="Digite o assunto...">
+        </section>
+
+        <!-- Descrição -->
+        <section class="section">
+            <h2>Descrição da solicitação</h2>
+
+            <textarea id="description"></textarea>
+
+            <label class="field-label" for="department">
+                Departamento responsável:
+            </label>
+
+            <select id="department">
+                <option value="">Selecione o departamento</option>
+            </select>
+        </section>
+
+        <!-- Clientes -->
+        <section class="section">
+            <h2>Seleção de clientes</h2>
+
+            <button class="btn btn-red full-width" id="toggle-clients">
+                ▼ Exibir clientes
+            </button>
+
+            <div id="clients-content" class="clients-content hidden">
+                <div class="base-tools">
+                    <div>
+                        <span id="base-status" role="status">Aguardando base oficial...</span>
+                        <span id="selected-count" role="status"> | 0 selecionados</span>
+                    </div>
+                    <button class="btn btn-gray" id="refresh">Atualizar base</button>
+                </div>
+
+                <div class="client-tools">
+                    <input
+                        type="text"
+                        id="client-search"
+                        placeholder="Pesquisar por razão social ou CNPJ..."
+                    >
+
+                    <button class="btn btn-gray" id="select-all">
+                        Selecionar todos
+                    </button>
+
+                    <button class="btn btn-red" id="import-clients">
+                        Importar
+                    </button>
+                </div>
+
+                <div id="clients-list" class="clients-list">
+                    <p class="empty-message">
+                        Aguardando carregamento dos clientes.
+                    </p>
+                </div>
+
+                
+            </div>
+        </section>
+
+        <!-- Anexos -->
+        <section class="section hidden" id="attachments-section">
+            <h2>Anexos</h2>
+
+            <div class="attachments-area">
+                <button class="btn btn-red full-width" id="select-files">
+                    Selecionar arquivos
+                </button>
+
+                <p id="files-label">Nenhum arquivo selecionado.</p>
+
+                
+            </div>
+        </section>
+
+        <section class="section hidden" id="execution-section">
+            <h2>Acompanhamento da execução</h2>
+            <p id="progress" role="status">Aguardando processamento.</p>
+            <progress id="progress-bar" value="0" max="1"></progress>
+            <div id="execution-log" role="log" aria-live="polite" tabindex="0"></div>
+        </section>
+
+        <!-- Botões principais -->
+        <div class="buttons-area">
+            <button class="btn btn-gray" id="clear-all">
+                Limpar tudo
+            </button>
+
+            <button class="btn btn-red" id="send">
+                Enviar solicitações
+            </button>
+        </div>
+
+        <!-- Baixar relatório -->
+        <button
+            class="btn btn-gray full-width hidden"
+            id="download-report"
+            type="button"
+        >
+            Baixar relatório em Excel
+        </button>
+
+        <!-- Encerrar aplicação -->
+        <button
+            class="btn btn-gray full-width"
+            id="shutdown"
+            type="button"
+            style="margin-top: 12px;"
+        >
+            Encerrar aplicação
+        </button>
+
+        <footer id="app-version" class="app-version"></footer>
+    </main>
+
+</body>
+</html>
