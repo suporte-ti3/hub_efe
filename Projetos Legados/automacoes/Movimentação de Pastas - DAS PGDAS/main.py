@@ -1,77 +1,42 @@
 import pandas as pd
-import config
 import functions
 import os
+import datetime
 
-base_path = input("Digíte o caminho dos arquivos DAS:\n")
-competencia = input("Digite a competência de busca dos arquivos [mm/aaaa]:\n").replace("/", "").replace(" ", "")
-mes = competencia[0:2]
-ano = competencia[2:6]
-df = config.df
-df = pd.read_excel(df, sheet_name="Ativos")
-client_base = r'Z:\Comum\Clientes'
+class Process:
+    def __init__(self, base_path=None, year: int=None, month: int=None, client_base=None, column_base='Código da Domínio', column_name='Pasta', data_file=r'Z:\Comum\TI\Automações - Auxiliares\Pastas Clientes\Clientes Ativos.xlsx'):
+        now = datetime.datetime.now()
+        downloads = os.path.join(os.path.expanduser("~"), "Downloads")
+        self.base_path = base_path if base_path is not None else downloads
+        self.files = [f for f in os.listdir(self.base_path) if not (f.startswith('Relatorio') or f.startswith('Relatório'))]
+        self.year = year if year is not None else now.year
+        self.month = f'{month if month is not None else now.month:02d}'
+        self.client_base = r'Z:\Comum\Clientes' if client_base is None else client_base
+        self.column_base = column_base
+        self.column_name = column_name
+        self.df = pd.read_excel(data_file, sheet_name='Ativos')
 
-counter = 0
-files = os.listdir(base_path)
-files = [f for f in files if not (f.startswith('Relatorio') or f.startswith('Relatório'))]
+    def process(self, file, prefix_file, char, sep, pos, doc_name, count):
+        if not file.startswith(prefix_file) or not file.endswith(f'{self.month}{self.year}.pdf'):
+            return count
 
-print(f"Total de arquivos encontrados: {(len(files))}")
-
-for file in files:
-    if file.startswith("DAS - API Integra Contador - Empresa"):
-        code = int(functions.separate(file, caractere=" ", separator=",", position=7))
-        result = functions.locate(search_value=code, column_base='Código da Domínio', column_name='Pasta', df=df)
-        path = functions.make_path(client_base, result, 'GUIAS IMPOSTOS REQUERIMENTOS', ano, mes)
+        code = int(functions.separate(file, char, sep, pos))
+        result = functions.locate(code, self.column_base, self.column_name, self.df)
+        path = functions.make_path(self.client_base, result, doc_name, self.year, self.month)
         if path is not None:
-            f = fr'{base_path}\{file}'
-            counter = functions.move_files(path, f, counter)
+            file_path = os.path.join(self.base_path, file)
+            count = functions.move_files(path, file_path, count)
 
-    elif file.startswith("Declaração Mensal_Recibo DAS - API Integra Contador - Empresa") and file.endswith(f'{competencia}.pdf'):
-        code = int(functions.separate(file, caractere=" ", separator=",", position=9))
-        result = functions.locate(search_value=code, column_base='Código da Domínio', column_name='Pasta', df=df)
-        path = functions.make_path(client_base, result, 'GUIAS IMPOSTOS REQUERIMENTOS', ano, mes)
-        if path is not None:
-            f = fr'{base_path}\{file}'
-            counter = functions.move_files(path, f, counter)
+        return count
 
-    elif file.startswith("Anexo") and file.endswith(f"{competencia}.pdf"):
-        code = int(functions.separate(file, caractere='_', separator=",", position=1))
-        result = functions.locate(search_value=code, column_base="Código da Domínio", column_name="Pasta", df=df)
-        path = functions.make_path(client_base, result, 'GUIAS IMPOSTOS REQUERIMENTOS', ano, mes)
-        if path is not None:
-            f = fr'{base_path}\{file}'
-            counter = functions.move_files(path, f, counter)
+    def run(self):
+        counter = 0
+        for file in self.files:
+            counter = self.process(file, 'DAS - API Integra Contador - Empresa', ' ', ',', 7, 'GUIAS IMPOSTOS REQUERIMENTOS', counter)
+            counter = self.process(file, 'Declaração Mensal_Recibo DAS - API Integra Contador - Empresa', ' ', ',', 9, 'GUIAS IMPOSTOS REQUERIMENTOS', counter)
+            counter = self.process(file, 'Anexo', '_', ',', 1, 'GUIAS IMPOSTOS REQUERIMENTOS', counter)
+            counter = self.process(file, 'Memória de cálculo', '_', ',', 1, 'GUIAS IMPOSTOS REQUERIMENTOS', counter)
+            counter = self.process(file, 'Simples Nacional', '_', ',', 1, 'GUIAS IMPOSTOS REQUERIMENTOS', counter)
+            counter = self.process(file, 'Serviços', '_', ',', 1, 'NOTAS FISCAIS', counter)
 
-    elif file.startswith("Memória de cálculo") and file.endswith(f"{competencia}.pdf"):
-        code = int(functions.separate(file, caractere='_', separator=",", position=1))
-        result = functions.locate(search_value=code, column_base="Código da Domínio", column_name="Pasta", df=df)
-        path = functions.make_path(client_base, result, 'GUIAS IMPOSTOS REQUERIMENTOS', ano, mes)
-        if path is not None:
-            f = fr'{base_path}\{file}'
-            counter = functions.move_files(path, f, counter)
-
-    elif file.startswith("Simples Nacional") and file.endswith(f"{competencia}.pdf"):
-        code = int(functions.separate(file, caractere='_', separator=",", position=1))
-        result = functions.locate(search_value=code, column_base="Código da Domínio", column_name="Pasta", df=df)
-        path = functions.make_path(client_base, result, 'GUIAS IMPOSTOS REQUERIMENTOS', ano, mes)
-        if path is not None:
-            f = fr'{base_path}\{file}'
-            counter = functions.move_files(path, f, counter)
-
-    elif file.startswith("NFS-e Arquivo XML - ABRASF") and file.endswith(".pdf"):
-        code = int(functions.separate(file, caractere=' ', separator=",", position=6))
-        result = functions.locate(search_value=code, column_base="Código da Domínio", column_name="Pasta", df=df)
-        path = functions.make_path(client_base, result, 'GUIAS IMPOSTOS REQUERIMENTOS', ano, mes)
-        if path is not None:
-            f = fr'{base_path}\{file}'
-            counter = functions.move_files(path, f, counter)
-
-    elif file.startswith("Serviços") and file.endswith(f"{competencia}.pdf"):
-        code = int(functions.separate(file, caractere='_', separator=",", position=1))
-        result = functions.locate(search_value=code, column_base="Código da Domínio", column_name="Pasta", df=df)
-        path = functions.make_path(client_base, result, 'NOTAS FISCAIS', ano, mes)
-        if path is not None:
-            f = fr'{base_path}\{file}'
-            counter = functions.move_files(path, f, counter)
-
-print(f"\n\033[32m{counter}\033[0m Foram encontrados na base atual de clientes.")
+        print(f"\n\033[32m{counter}\033[0m Foram encontrados na base atual de clientes.")
