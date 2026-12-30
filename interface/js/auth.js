@@ -19,6 +19,8 @@ async function authenticateHub() {
     function unlock(identity) {
         hubIdentity = identity;
         document.getElementById("authIdentity").textContent = identity.name;
+        document.getElementById("authMenuName").textContent = identity.name;
+        document.getElementById("authProfileEmail").textContent = identity.email || "E-mail indisponível";
         document.getElementById("authInitials").textContent = identity.name.trim().split(/\s+/).slice(0, 2).map(word => word[0] || "").join("").toUpperCase();
         const photo = document.getElementById("authPhoto");
         photo.hidden = true;
@@ -88,7 +90,41 @@ async function endHubSession() {
 }
 
 function bindHubSession() {
-    document.getElementById("authLogout").addEventListener("click", endHubSession);
+    // Menu de perfil: abertura, fechamento e ações de navegação.
+    const toggle = document.getElementById("authProfileToggle");
+    const menu = document.getElementById("authProfileMenu");
+    const profile = document.getElementById("authMyProfile");
+    const details = document.getElementById("authProfileDetails");
+    function setOpen(open) {
+        menu.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (!open) {
+            details.hidden = true;
+            profile.setAttribute("aria-expanded", "false");
+        }
+    }
+    toggle.addEventListener("click", () => setOpen(menu.hidden));
+    document.addEventListener("click", event => {
+        if (!event.target.closest(".authProfile")) setOpen(false);
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !menu.hidden) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+    profile.addEventListener("click", () => {
+        details.hidden = !details.hidden;
+        profile.setAttribute("aria-expanded", String(!details.hidden));
+    });
+    document.getElementById("authSettings").addEventListener("click", () => {
+        setOpen(false);
+        navigateTo("configuracoes");
+    });
+    document.getElementById("authLogout").addEventListener("click", () => {
+        setOpen(false);
+        endHubSession();
+    });
     let checking = false;
     setInterval(async () => {
         if (checking || document.body.classList.contains("auth-locked")) return;

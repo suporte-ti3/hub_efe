@@ -94,3 +94,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .catalogGrid { grid-template-columns: 1fr; }
     .departmentCard { min-height: 80px; }
 }
+
+/* 5. Ícones locais e identificação dos departamentos */
+.hubIcon { width: 20px; height: 20px; flex-shrink: 0; }
+.sidePanel nav button { display: flex; align-items: center; gap: 10px; }
+.sidePanel nav button .hubIcon { color: var(--muted); }
+.sidePanel nav button[aria-current="page"] .hubIcon { color: var(--accent); }
+.departmentCard { display: flex; align-items: center; gap: 14px; }
+.departmentIcon { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border-radius: 9px; background: var(--surface-hover); color: var(--accent); }
+.departmentIcon .hubIcon { width: 25px; height: 25px; }
+.departmentName { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.departmentCard > .hubIcon { color: var(--muted); }

@@ -25,3 +25,17 @@
 #authIdentity { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 250px; font-weight: 600; }
 .authProfile button { flex-shrink: 0; }
 @media (max-width: 650px) { #authIdentity { max-width: 120px; } .authProfile { gap: 8px; } }
+
+/* 3. Menu do perfil: mantém o avatar original de 38 px */
+.authProfile { position: relative; }
+#authProfileToggle { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 4px 8px; background: transparent; border-color: transparent; }
+#authProfileToggle:hover, #authProfileToggle[aria-expanded="true"] { background: var(--surface-hover); border-color: var(--border); }
+.authProfileMenu { position: absolute; right: 0; top: calc(100% + 8px); width: 245px; max-width: calc(100vw - 32px); z-index: 100; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 8px 24px #0003; }
+.authProfileMenu[hidden], #authProfileDetails[hidden] { display: none; }
+.authProfileMenu strong, .authProfileMenu small { display: block; overflow-wrap: anywhere; }
+.authProfileMenu small { color: var(--muted); margin: 4px 0; }
+.authProfileMenu hr { border: 0; border-top: 1px solid var(--border); margin: 8px 0; }
+.authProfileMenu button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border-color: transparent; padding: 9px; }
+.authProfileMenu button:hover { background: var(--surface-hover); }
+#authLogout { color: #ef7777; }
+#authProfileDetails { padding: 4px 9px; }
