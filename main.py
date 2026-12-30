@@ -2,7 +2,7 @@
 
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from threading import Thread
+from threading import Thread, RLock
 from pathlib import Path
 
 import webview
@@ -26,6 +26,10 @@ class HubAPI:
 
     def __init__(self):
         self._auth = MicrosoftAuth()
+        self._onvio = None
+        self._onvio_owner = None
+        self._onvio_lock = RLock()
+        self._window = None
 
     def login(self):
         return self._auth.login()
@@ -34,7 +38,61 @@ class HubAPI:
         return self._auth.restore()
 
     def logout(self):
-        return self._auth.logout()
+        with self._onvio_lock:
+            if not self._can_close():
+                return {"success": False, "message": "Aguarde a conclusão do Onvio."}
+            self._reset_onvio()
+            return self._auth.logout()
+
+    def _reset_onvio(self):
+        if self._onvio:
+            self._onvio.cleanup()
+        self._onvio = None
+        self._onvio_owner = None
+
+    def _can_close(self):
+        with self._onvio_lock:
+            return not self._onvio or self._onvio._can_close()
+
+    def _onvio_call(self, method, *args):
+        """Isola os dados do robô por sessão corporativa."""
+        with self._onvio_lock:
+            identity = self._auth.session.current()
+            if not identity:
+                raise PermissionError("Sessão indisponível.")
+            if self._onvio_owner != identity["id"]:
+                if not self._can_close():
+                    raise RuntimeError("Execução anterior em andamento.")
+                self._reset_onvio()
+                from applications.rpas.onvio_solicitacoes_gerais.api import OnvioAPI
+                self._onvio = OnvioAPI(self._window)
+                self._onvio_owner = identity["id"]
+            return getattr(self._onvio, method)(*args)
+
+    def onvio_metadata(self):
+        return self._onvio_call("metadata")
+
+    def onvio_clients(self):
+        return self._onvio_call("clients")
+
+    def onvio_import_clients(self):
+        return self._onvio_call("import_clients")
+
+    def onvio_attachments(self):
+        return self._onvio_call("attachments")
+
+    def onvio_clear_files(self):
+        return self._onvio_call("clear_files")
+
+    def onvio_start(self, data):
+        return self._onvio_call("start", data)
+
+    def onvio_status(self):
+        return self._onvio_call("status")
+
+    def onvio_report(self):
+        return self._onvio_call("report")
+
 
     def profile_photo(self):
         return self._auth.profile_photo()
@@ -114,17 +172,21 @@ def main():
     """Carrega a interface local em uma janela desktop."""
     server = ThreadingHTTPServer(("127.0.0.1", 0), HubHandler)
     Thread(target=server.serve_forever, daemon=True).start()
-    webview.create_window(
+    api = HubAPI()
+    window = webview.create_window(
         "Hub EFE",
         f"http://127.0.0.1:{server.server_port}/interface/index.html?desktop=1",
-        js_api=HubAPI(),
+        js_api=api,
         width=1200,
         height=800,
         min_size=(800, 600),
     )
+    api._window = window
+    window.events.closing += api._can_close
     try:
         webview.start(gui="edgechromium")
     finally:
+        api._reset_onvio()
         server.shutdown()
         server.server_close()
 
