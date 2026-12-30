@@ -4,7 +4,7 @@
 2. Inadimplentes
 3. Limpeza de Pastas na Rede
 4. Ferramentas da Miura
-5. Movimentação de pastas - DAS PGDAS
+5. Movimentação de pastas - DAS PGDAS (Pode retirar)
 6. Conversor de OFX
 7. Onvio Alerta de Pendências
 8. Organização de XMLs Tomados do Cleinte de Prestados da EFE
