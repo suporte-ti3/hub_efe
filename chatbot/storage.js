@@ -75,6 +75,10 @@ function tulioEncode() {
 }
 
 async function tulioLoadKnowledge() {
+    if (hubDesktop) {
+        const data = await hubRead("load_knowledge");
+        return {nodes: tulioDecode(data), bot: data.bot, migrated: false};
+    }
 let saved = null;
     let legacy = null;
 
@@ -105,7 +109,8 @@ let saved = null;
     return {nodes, bot, migrated};
 }
 
-function tulioPersistKnowledge() {
+async function tulioPersistKnowledge() {
+    if (hubDesktop) return hubWrite("save_knowledge", tulioEncode());
     localStorage.setItem(tulioStorageKey, JSON.stringify(tulioEncode()));
 }
 

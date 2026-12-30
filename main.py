@@ -6,6 +6,7 @@ from threading import Thread
 from pathlib import Path
 
 import webview
+from core import persistence
 
 
 # 1. Configurações da aplicação
@@ -21,6 +22,32 @@ SUPPORT_URL = (
 # 2. Comunicação entre interface e Windows
 class HubAPI:
     """Expõe somente operações autorizadas à interface."""
+
+    def load_preferences(self):
+        return self._read(persistence.PREFERENCES, {})
+
+    def save_preferences(self, data):
+        return self._write(persistence.PREFERENCES, data, persistence.validate_preferences)
+
+    def load_knowledge(self):
+        return self._read(persistence.KNOWLEDGE)
+
+    def save_knowledge(self, data):
+        return self._write(persistence.KNOWLEDGE, data, persistence.validate_knowledge)
+
+    def _read(self, path, default=None):
+        try:
+            return {"success": True, "data": persistence.read_json(path, default)}
+        except Exception as error:
+            return {"success": False, "message": str(error)}
+
+    def _write(self, path, data, validator):
+        try:
+            validator(data)
+            persistence.write_json(path, data)
+            return {"success": True}
+        except Exception as error:
+            return {"success": False, "message": str(error)}
 
     def open_support(self):
         """Solicita ao Windows a abertura do suporte no Teams."""
@@ -60,7 +87,7 @@ def main():
     Thread(target=server.serve_forever, daemon=True).start()
     webview.create_window(
         "Hub EFE",
-        f"http://127.0.0.1:{server.server_port}/interface/index.html",
+        f"http://127.0.0.1:{server.server_port}/interface/index.html?desktop=1",
         js_api=HubAPI(),
         width=1200,
         height=800,

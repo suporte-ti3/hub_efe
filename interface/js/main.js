@@ -4,7 +4,8 @@
 // 1. INICIALIZAÇÃO
 // ==================================================
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    await restoreDesktopPreferences();
     const content = document.getElementById("sectionContent");
 
     // Menu principal.

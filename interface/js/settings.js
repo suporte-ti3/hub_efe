@@ -59,9 +59,12 @@ function applyPreferences() {
 }
 
 /** Persiste apenas preferências não sensíveis; mantém a sessão se falhar. */
-function savePreferences() {
+async function savePreferences() {
+    applyPreferences();
+    syncSettingsControls();
     try {
-        localStorage.setItem(preferenceStorageKey, JSON.stringify(preferences));
+        if (hubDesktop) await hubWrite("save_preferences", preferences);
+        else localStorage.setItem(preferenceStorageKey, JSON.stringify(preferences));
         preferencesPersisted = true;
     } catch (error) {
         preferencesPersisted = false;
@@ -140,3 +143,20 @@ function handleSettingsChange(event) {
 
 // Restaura o tema antes da montagem do corpo da página.
 loadPreferences();
+
+/** Restaura as preferências do disco antes de iniciar a navegação desktop. */
+async function restoreDesktopPreferences() {
+    if (!hubDesktop) return;
+    try {
+        const saved = await hubRead("load_preferences");
+        preferences = {...preferenceDefaults};
+        for (const key of Object.keys(preferenceDefaults)) {
+            if (preferenceOptions[key].includes(saved[key])) preferences[key] = saved[key];
+        }
+        applyPreferences();
+    } catch (error) {
+        preferencesPersisted = false;
+        console.error(error);
+        alert("Não foi possível restaurar as preferências: " + error.message);
+    }
+}

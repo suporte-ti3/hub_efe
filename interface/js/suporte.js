@@ -22,7 +22,7 @@ async function initTulio() {
 
         if (migrated) {
             try {
-                tulioPersistKnowledge();
+                await tulioPersistKnowledge();
             } catch (error) {
                 console.warn("Migração não persistida; base anterior preservada.", error);
             }
@@ -39,20 +39,22 @@ async function initTulio() {
     }
 }
 
-function saveTulio() {
-    let message = "Conhecimento salvo neste navegador.";
+async function saveTulio() {
+    const page = tulioElement("tulioPage");
+    let message = hubDesktop ? "Conhecimento salvo em chatbot/knowledge.json." : "Conhecimento salvo neste navegador.";
+    tulioResetConversation();
+    renderTulioChat();
+    renderTulioEditor();
+    tulioElement("tulioStatus").textContent = "Salvando...";
 
     try {
-        tulioPersistKnowledge();
+        await tulioPersistKnowledge();
     } catch (error) {
         message = "Alteração disponível nesta sessão; não foi possível persistir.";
         console.warn(error);
     }
 
-    tulioResetConversation();
-    renderTulioChat();
-    renderTulioEditor();
-    tulioElement("tulioStatus").textContent = message;
+    if (tulioElement("tulioPage") === page) tulioElement("tulioStatus").textContent = message;
 }
 
 function tulioBubble(text, user = false) {
