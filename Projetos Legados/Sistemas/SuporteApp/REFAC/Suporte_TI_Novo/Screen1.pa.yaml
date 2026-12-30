@@ -1,0 +1,5 @@
+Screens:
+  Screen1:
+    Properties:
+      Fill: =varTemaEFE.Fundo
+      LoadingSpinnerColor: =varTemaEFE.Primaria

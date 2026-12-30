@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load efe %}
+{% block title %}Diagnóstico | {{ empresa.razao_social }}{% endblock %}
+{% block conteudo %}
+<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+  <div><h1>Diagnóstico — {{ empresa.razao_social }}</h1>
+  <p class="muted">RBT12 {{ rbt12_fmt }} · Modelo recomendado: <b>{{ s.modelo }}</b> · Risco <span class="badge risco-{{ s.classificacao }}">{{ s.classificacao }}</span></p></div>
+  <a class="btn" style="margin-left:auto" href="{% url 'relatorio_pdf' empresa.id %}">Gerar relatório PDF</a>
+  <a class="btn ghost" href="{% url 'questionario' empresa.id %}">Editar respostas</a>
+</div>
+
+<div class="panel" style="margin-top:1.2rem">
+  <h2>Radar Reforma Tributária</h2>
+  <div class="gauge-wrap">
+    {% include "core/_gauge.html" with titulo="Preparação" valor=s.preparacao %}
+    {% include "core/_gauge.html" with titulo="Risco" valor=s.risco cor="#C0392B" %}
+    {% include "core/_gauge.html" with titulo="Potencial de crédito" valor=s.credito cor="#4F81BD" %}
+    {% include "core/_gauge.html" with titulo="Potencial de economia" valor=s.economia cor="#128C5A" %}
+    {% include "core/_gauge.html" with titulo="Modelo híbrido" valor=s.hibrido cor="#C77700" %}
+    {% include "core/_gauge.html" with titulo="Score geral" valor=s.geral %}
+  </div>
+  <p class="muted">Nível de preparação: <b>{{ s.nivel_preparacao }}</b> · Dependência B2B {{ s.dependencia_b2b }}% · Maturidade digital {{ s.maturidade_digital }}/100 · Risco de desenquadramento {{ s.risco_desenquadramento }}/100</p>
+</div>
+
+<div class="grid g2" style="margin-top:1.2rem">
+  <div class="panel"><h2>Carteira de clientes</h2>
+    {% for lbl, v in vendas %}<div style="margin-bottom:.5rem"><span class="muted">{{ lbl }} — {{ v }}%</span><div class="bar"><i style="width:{{ v }}%"></i></div></div>{% endfor %}
+  </div>
+  <div class="panel"><h2>Composição de compras</h2>
+    {% for lbl, v in compras %}<div style="margin-bottom:.5rem"><span class="muted">{{ lbl }} — {{ v }}%</span><div class="bar"><i style="width:{{ v }}%"></i></div></div>{% endfor %}
+  </div>
+</div>
+
+<div class="panel" style="margin-top:1.2rem">
+  <h2>Recomendações da EFE</h2>
+  <ul class="muted">
+    {% if s.hibrido >= 60 %}<li>Simular o modelo <b>Híbrido</b>: sua carteira B2B e o volume de créditos indicam vantagem competitiva ao transferir crédito integral.</li>
+    {% elif s.hibrido <= 35 %}<li>Manter o modelo <b>Unificado</b> do Simples Nacional: predominância B2C reduz a relevância da transferência de crédito.</li>
+    {% else %}<li>Realizar <b>simulação detalhada</b>: os indicadores não apontam vantagem clara entre Unificado e Híbrido.</li>{% endif %}
+    {% if s.risco_desenquadramento >= 70 %}<li>Atenção ao limite de R$ 4,8 milhões: risco elevado de desenquadramento nos próximos 12 meses.</li>{% endif %}
+    {% if s.maturidade_digital < 50 %}<li>Priorizar a adequação do sistema fiscal e a preparação para a NFS-e nacional (obrigatória em 01/09/2026).</li>{% endif %}
+    {% if s.preparacao < 60 %}<li>Executar o plano de ação e treinar a equipe antes da janela de opção de setembro/2026.</li>{% endif %}
+  </ul>
+</div>
+
+<div class="panel" style="margin-top:1.2rem">
+  <h2>Plano de ação</h2>
+  <table><tr><th>Ação</th><th>Prioridade</th><th>Responsável</th><th>Prazo</th><th>Status</th></tr>
+  {% for p in plano %}<tr><td>{{ p.acao }}</td><td>{{ p.prioridade }}</td><td>{{ p.responsavel|default:"—" }}</td><td>{{ p.prazo|default:"—" }}</td><td>{{ p.status }}</td></tr>{% endfor %}
+  </table>
+</div>
+
+<div class="panel" style="margin-top:1.2rem">
+  <h2>Prazos críticos</h2>
+  <table><tr><th>Data</th><th>Evento</th></tr>{% for d, t in prazos %}<tr><td>{{ d }}</td><td>{{ t }}</td></tr>{% endfor %}</table>
+</div>
+
+<div class="panel" style="margin-top:1.2rem">
+  <h2>Área do consultor</h2>
+  {% if is_equipe %}
+  <form method="post" novalidate>{% csrf_token %}
+    {% for f in nota_form %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% if f.errors %}<p class="muted" style="color:#C0392B">{{ f.errors|striptags }}</p>{% endif %}{% endfor %}
+    <p style="margin-top:.8rem"><button class="btn" type="submit">Registrar</button></p>
+  </form>
+  {% endif %}
+  <h3 style="margin-top:1rem">Histórico</h3>
+  <ul class="muted historico-notas">{% for n in notas %}<li><b>{{ n.tipo }}</b> — {{ n.texto }} — {% if n.autor %}{{ n.autor.profile.nome|default:n.autor.get_username }}{% else %}Usuário removido{% endif %} <i>({{ n.created_at|date:"d/m/Y H:i" }})</i></li>{% empty %}<li>Sem registros.</li>{% endfor %}</ul>
+</div>
+
+<p class="muted" style="margin-top:1.2rem">Este relatório tem caráter consultivo e foi elaborado pela EFE Contabilidade.</p>
+{% endblock %}

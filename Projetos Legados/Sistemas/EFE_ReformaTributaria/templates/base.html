@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}EFE Reforma Tributária | Diagnóstico Simples Nacional 2027{% endblock %}</title>
+<meta name="description" content="{% block description %}Diagnóstico da Reforma Tributária para optantes do Simples Nacional, com scores, plano de ação e relatório consultivo da EFE Contabilidade.{% endblock %}">
+{% load static %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/efe.css' %}">
+</head>
+<body>
+<header class="topo">
+  <div class="container topo-inner">
+    <a class="marca" href="{% url 'home' %}">EFE Reforma Tributária</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'painel' %}">Painel</a>
+      {% if is_equipe %}<a href="{% url 'dashboard_admin' %}">Dashboard</a><a href="{% url 'crm' %}">CRM</a>{% endif %}
+      {% if is_admin_efe %}<a href="{% url 'equipe_efe' %}">Equipe EFE</a>{% endif %}
+      <span class="dir"></span>
+      <span class="usuario-topo">{{ nome_usuario }} · {{ tipo_acesso }}</span>
+      <a href="{% url 'logout' %}" onclick="event.preventDefault();document.getElementById('sair').submit();">Sair</a>
+      <form id="sair" method="post" action="{% url 'logout' %}" hidden>{% csrf_token %}</form>
+    {% else %}
+      <span class="dir"></span>
+      <a href="{% url 'login' %}">Entrar</a>
+      <a href="{% url 'registro' %}">Criar conta</a>
+    {% endif %}
+  </div>
+</header>
+<main class="container">
+  {% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}
+  {% block conteudo %}{% endblock %}
+</main>
+</body>
+</html>

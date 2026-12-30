@@ -1,0 +1,154 @@
+Screens:
+  Tela_BI:
+    Properties:
+      Fill: =RGBA(234, 234, 234, 1)
+      LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+    Children:
+      - ctRoot_6:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =If(App.Width < 600, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+            RadiusBottomLeft: =0
+            Width: =Parent.Width
+          Children:
+            - cmpMenuLateral_6:
+                Control: CanvasComponent
+                ComponentName: cmpMenuLateral
+                Properties:
+                  Height: =If(App.Width < 600, 72, Parent.Height)
+                  LayoutMinHeight: =If(App.Width < 600, 72, 0)
+                  LayoutMinWidth: =If(App.Width < 600, 72, 76)
+                  MenuAtivo: ="BI"
+                  OnSelectCentral: =Navigate(Tela_Central, ScreenTransition.Fade)
+                  OnSelectComunicados: =Navigate(Tela_Radar, ScreenTransition.Fade)
+                  OnSelectDocumentos: =Navigate(Tela_BI, ScreenTransition.Fade)
+                  OnSelectFerramentas: =Navigate(Tela_Ferramentas, ScreenTransition.Fade)
+                  OnSelectInicio: =Navigate(Tela_Inicial, ScreenTransition.Fade)
+                  OnSelectOnboarding: =Navigate(Tela_Onboarding, ScreenTransition.Fade)
+                  Width: =If(App.Width < 600, Parent.Width, If(App.Width < 900, 76, If(App.Width < 1200, 220, 280)))
+            - ctOptions_11:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Height: =
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =If(App.Width < 600, 12, If(App.Width < 900, 16, 20))
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingLeft: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingRight: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingTop: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  Width: =
+                Children:
+                  - cmpTlHeader_3:
+                      Control: CanvasComponent
+                      ComponentName: cmpTlHeader
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =If(App.Width < 600, 96, If(App.Height < 700, 96, 120))
+                        LayoutMinWidth: =0
+                        Subtitulo: ="Seus indicadores em um só lugar"
+                        Titulo: ="Business Intelligence"
+                  - cmpButton_1:
+                      Control: CanvasComponent
+                      ComponentName: cmpButton
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AlturaBotao: =98
+                        Height: =200
+                        ItemsBotoes: |-
+                          =Table(
+                              {
+                                  Ordem: 1,
+                                  Chave: "Suporte",
+                                  Texto: "Indicadores suporte",
+                                  Subtexto: "Métricas de tickets ao TI",
+                                  Icone: Icon.Support,
+                                  TipoAcao: "Popup",
+                                  Destino: "Dashboard suporte",
+                                  Visivel: true
+                              }
+                              ,
+                              {
+                                  Ordem: 2,
+                                  Chave: "Apontamento",
+                                  Texto: "Indicadores operação",
+                                  Subtexto: "Métricas da operação",
+                                  Icone: Icon.People,
+                                  TipoAcao: "Popup",
+                                  Destino: "Dashboard operação",
+                                  Visivel: true
+                              }
+                              ,
+                                  {
+                                  Ordem: 3,
+                                  Chave: "Onvio",
+                                  Texto: "Indicadores onvio",
+                                  Subtexto: "Métricas de solicitaçoes abertas",
+                                  Icone: Icon.Help,
+                                  TipoAcao: "Popup",
+                                  Destino: "Dashboard onvio",
+                                  Visivel: true
+                              }
+                              )
+                        Lacunas: =10
+                        LayoutMinWidth: =0
+                        MostrarTitulo: =true
+                        OnSelecionar: "=With(\r\n    {\r\n        item: cmpButton_1.ItemSelecionado\r\n    },\r\n    \r\n    Set(\r\n        varDashboardSelecionado,\r\n        item\r\n    );\r\n    \r\n    Set(\r\n        varMostrarPopupDashboard,\r\n        true\r\n    )\r\n)"
+                        QtdColunas: =3
+                        Titulo: ="|Serviços Rápidos:"
+                        Width: =700
+                  - Container1:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        FillPortions: =0
+                        Height: =600
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =0
+                        Visible: =varMostrarPopupDashboard
+                      Children:
+                        - IFrameControl1:
+                            Control: CodeComponent
+                            ComponentName: sample_SampleNamespace.IFrameControl
+                            Properties:
+                              Height: =Parent.Height+35
+                              Width: =Parent.Width
+                              url: |-
+                                =If(isGestorDash,
+
+                                Switch(
+                                    varDashboardSelecionado.Chave,
+
+                                    "Suporte",
+                                    "https://app.powerbi.com/view?r=eyJrIjoiMDZkODA4MjUtZmMyZS00YzA2LWJkMDktY2Y5OTllMDM5YjU2IiwidCI6Ijk2NjBjOTU0LTgxZmEtNGEyZi05NjkzLTUxYWNlYjI2NDk0NSJ9",
+
+                                    "Apontamento",
+                                    "https://app.powerbi.com/view?r=eyJrIjoiODkxN2ViMjItYmYxYS00NjI0LTg1MTQtMmQ1NTU2YTRkMDRjIiwidCI6Ijk2NjBjOTU0LTgxZmEtNGEyZi05NjkzLTUxYWNlYjI2NDk0NSJ9",
+
+                                    "Onvio",
+                                    "https://app.powerbi.com/view?r=eyJrIjoiN2IyYWI3NDAtN2VlMS00YzE2LWI0MDctNmZjNDE2NTM4MTgwIiwidCI6Ijk2NjBjOTU0LTgxZmEtNGEyZi05NjkzLTUxYWNlYjI2NDk0NSJ9",
+
+                                    ""
+                                ),
+
+                                Switch(
+                                    varDashboardSelecionado.Chave,
+
+                                    "Suporte",
+                                    "https://app.powerbi.com/view?r=eyJrIjoiMDZkODA4MjUtZmMyZS00YzA2LWJkMDktY2Y5OTllMDM5YjU2IiwidCI6Ijk2NjBjOTU0LTgxZmEtNGEyZi05NjkzLTUxYWNlYjI2NDk0NSJ9",
+
+                                    "Apontamento",
+                                    "https://app.powerbi.com/view?r=eyJrIjoiZTEwMzE0MGQtZmQ0ZC00YzY1LWFkZjYtMWMyNjg0ZTJlOTkxIiwidCI6Ijk2NjBjOTU0LTgxZmEtNGEyZi05NjkzLTUxYWNlYjI2NDk0NSJ9",
+
+                                    "Onvio",
+                                    "https://app.powerbi.com/view?r=eyJrIjoiN2IyYWI3NDAtN2VlMS00YzE2LWI0MDctNmZjNDE2NTM4MTgwIiwidCI6Ijk2NjBjOTU0LTgxZmEtNGEyZi05NjkzLTUxYWNlYjI2NDk0NSJ9",
+
+                                    ""
+                                ))

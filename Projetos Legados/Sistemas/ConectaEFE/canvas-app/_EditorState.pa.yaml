@@ -1,0 +1,12 @@
+EditorState:
+  ScreensOrder:
+    - Tela_Inicial
+    - Tela_Ferramentas
+    - Tela_Onboarding
+    - Tela_Central
+    - Tela_Radar
+    - Tela_BI
+  ComponentDefinitionsOrder:
+    - cmpMenuLateral
+    - cmpTlHeader
+    - cmpButton

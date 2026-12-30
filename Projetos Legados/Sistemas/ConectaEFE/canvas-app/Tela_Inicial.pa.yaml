@@ -1,0 +1,459 @@
+Screens:
+  Tela_Inicial:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+    Children:
+      - ctRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =If(App.Width < 600, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+            RadiusBottomLeft: =0
+            Width: =Parent.Width
+          Children:
+            - cmpMenuLateral_2:
+                Control: CanvasComponent
+                ComponentName: cmpMenuLateral
+                Properties:
+                  Height: =If(App.Width < 600, 72, Parent.Height)
+                  LayoutMinHeight: =If(App.Width < 600, 72, 0)
+                  LayoutMinWidth: =If(App.Width < 600, 72, 76)
+                  MenuAtivo: ="Inicio"
+                  OnSelectCentral: =Navigate(Tela_Central, ScreenTransition.Fade)
+                  OnSelectComunicados: =Navigate(Tela_Radar, ScreenTransition.Fade)
+                  OnSelectDocumentos: =Navigate(Tela_BI, ScreenTransition.Fade)
+                  OnSelectFerramentas: =Navigate(Tela_Ferramentas, ScreenTransition.Fade)
+                  OnSelectInicio: =false
+                  OnSelectOnboarding: =Navigate(Tela_Onboarding, ScreenTransition.Fade)
+                  Width: =If(App.Width < 600, Parent.Width, If(App.Width < 900, 76, If(App.Width < 1200, 220, 280)))
+            - ctOptions:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Height: =If(App.Width < 600, Parent.Height - cmpMenuLateral_2.Height, Parent.Height)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =If(App.Width < 600, 12, If(App.Width < 900, 16, 20))
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingLeft: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingRight: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingTop: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  Width: =If(App.Width < 600, Parent.Width, Parent.Width - cmpMenuLateral_2.Width)
+                Children:
+                  - cmpTlHeader_6:
+                      Control: CanvasComponent
+                      ComponentName: cmpTlHeader
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =If(App.Width < 600, 96, If(App.Height < 700, 96, 120))
+                        LayoutMinWidth: =200
+                        Subtitulo: ="Sistemas e ultilidades gerais usados no dia a dia!"
+                        Titulo: ="Bem vindo ao hub, " & UsuáriosdoOffice365.MyProfile().DisplayName
+                        Width: =Parent.Width
+                  - ctExplorar:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.ExtraBold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =56 + RoundUp(CountIf(cmpButton_6.ItemsBotoes, Visivel) / Max(1, cmpButton_6.QtdColunas), 0) * (cmpButton_6.AlturaBotao + cmpButton_6.Lacunas) + 14
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =Min(1280, Parent.Width)
+                      Children:
+                        - cmpButton_6:
+                            Control: CanvasComponent
+                            ComponentName: cmpButton
+                            Properties:
+                              AlturaBotao: =If(Parent.Width < 420, 112, If(Parent.Width < 600, 108, If(Parent.Width < 900, 102, 98)))
+                              Height: =Parent.Height
+                              ItemsBotoes: |-
+                                =Table(
+                                    {
+                                        Ordem: 1,
+                                        Chave: "Ferramentas",
+                                        Texto: "Ferramentas",
+                                        Subtexto: "Acesse sistemas, links e utilidades do dia a dia.",
+                                        Icone: Icon.Tools,
+                                        TipoAcao: "Tela",
+                                        Destino: "Ferramentas",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 2,
+                                        Chave: "Informacoes",
+                                        Texto: "Radar",
+                                        Subtexto: "Datas importantes, agendamentos e tarefas!",
+                                        Icone: Icon.Information,
+                                        TipoAcao: "Tela",
+                                        Destino: "Comunicados",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 3,
+                                        Chave: "Onboarding",
+                                        Texto: "Onboarding",
+                                        Subtexto: "Acesse conteúdos de integração e boas práticas.",
+                                        Icone: Icon.People,
+                                        TipoAcao: "Tela",
+                                        Destino: "Onboarding",
+                                        Visivel: true
+                                    }
+                                )
+                              Lacunas: =If(Parent.Width < 600, 8, 10)
+                              MostrarTitulo: =true
+                              OnSelecionar: |-
+                                =Switch(
+                                    cmpButton_6.ItemSelecionado.TipoAcao,
+
+                                    "Tela",
+                                    Switch(
+                                        cmpButton_6.ItemSelecionado.Destino,
+
+                                        "Ferramentas",
+                                        Navigate(Tela_Ferramentas),
+
+                                        "Comunicados",
+                                        Navigate(Tela_Radar),
+
+                                        "Onboarding",
+                                        Navigate(Tela_Onboarding),
+
+                                        Notify(
+                                            "Tela não configurada: " & cmpButton_6.ItemSelecionado.Destino,
+                                            NotificationType.Warning
+                                        )
+                                    ),
+
+                                    Notify(
+                                        "Tipo de ação não configurado: " & cmpButton_6.ItemSelecionado.TipoAcao,
+                                        NotificationType.Warning
+                                    )
+                                )
+                              QtdColunas: =If(Parent.Width < 520, 1, If(Parent.Width < 820, 2, 3))
+                              Titulo: ="|Explorar:"
+                              Width: =Parent.Width
+                  - ctComunicados:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.ExtraBold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 600, 500, If(App.Height < 700, 470, 550))
+                        RadiusBottomLeft: =18
+                        RadiusBottomRight: =18
+                        RadiusTopLeft: =18
+                        RadiusTopRight: =18
+                        Width: =Min(1280, Parent.Width)
+                        X: =
+                        Y: =
+                      Children:
+                        - Gallery2:
+                            Control: Gallery
+                            Variant: BrowseLayout_Horizontal_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Height: =Parent.Height - Self.Y - If(Parent.Width < 600, 12, 20)
+                              Items: |-
+                                =With(
+                                    {
+                                        mensagens:
+                                            MicrosoftTeams.GetMessagesFromChannel(
+                                                "f8e78aab-6cbc-471f-a69f-ffa74101e541",
+                                                "19%3A20ff405aaeb54ac19ab05f2ab0c05b2f%40thread.tacv2"
+                                            ).value
+                                    },
+                                    With(
+                                        {
+                                            mensagensPreparadas:
+                                                AddColumns(
+                                                    mensagens,
+
+                                                    ConteudoHTML,
+                                                    Coalesce(body.content, ""),
+
+                                                    TextoLimpo,
+                                                    Trim(
+                                                        Substitute(
+                                                            Substitute(
+                                                                Substitute(
+                                                                    PlainText(Coalesce(body.content, "")),
+                                                                    Char(10),
+                                                                    " "
+                                                                ),
+                                                                Char(13),
+                                                                " "
+                                                            ),
+                                                            Char(160),
+                                                            " "
+                                                        )
+                                                    )
+                                                )
+                                        },
+                                        SortByColumns(
+                                            Filter(
+                                                AddColumns(
+                                                    mensagensPreparadas,
+
+                                                    TituloAviso,
+                                                    If(
+                                                        !IsBlank(subject),
+                                                        subject,
+                                                        If(
+                                                            Len(TextoLimpo) > 55,
+                                                            Left(TextoLimpo, 55) & "...",
+                                                            TextoLimpo
+                                                        )
+                                                    )
+                                                ),
+
+                                                messageType = "message" &&
+                                                !deleted &&
+                                                Len(TextoLimpo) > 0 &&
+                                                !IsBlank(from.user.id)
+                                            ),
+                                            "createdDateTime",
+                                            SortOrder.Descending
+                                        )
+                                    )
+                                )
+                              ShowNavigation: =true
+                              ShowScrollbar: =false
+                              TemplatePadding: =If(Self.Width < 600, 4, 8)
+                              TemplateSize: =If(Self.Width < 600, Self.Width - 8, If(Self.Width < 1000, (Self.Width / 2) - 12, (Self.Width / 3) - 12))
+                              Transition: =Transition.Push
+                              Width: =Parent.Width - 2 * Self.X
+                              X: =If(Parent.Width < 600, 12, 24)
+                              Y: =If(Parent.Width < 600, 96, 104)
+                            Children:
+                              - HtmlText1:
+                                  Control: HtmlViewer
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(0, 0, 0, 0)
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    Font: =Font.'Open Sans'
+                                    Height: =Parent.TemplateHeight
+                                    HtmlText: |-
+                                      =With(
+                                          {
+                                              conteudoAviso: Coalesce(ThisItem.ConteudoHTML, ""),
+                                              tituloAviso: Coalesce(ThisItem.TituloAviso, "Comunicado interno"),
+                                              nomeAutor: Coalesce(ThisItem.from.user.displayName, "Grupo EFE"),
+                                              dataAviso: If(
+                                                  IsBlank(ThisItem.createdDateTime),
+                                                  Text(Today(), "dd/mm/yyyy"),
+                                                  Text(DateTimeValue(ThisItem.createdDateTime), "dd/mm/yyyy")
+                                              )
+                                          },
+                                          "<div style='
+                                              box-sizing:border-box;
+                                              width:100%;
+                                              height:" & RoundDown(Parent.TemplateHeight, 0)-1 & "px;
+                                              padding:22px 20px 92px 20px;
+                                              font-family:Open Sans, Arial, sans-serif;
+                                              background:linear-gradient(145deg,#ffffff 0%,#fff8f6 100%);
+                                              border:1px solid rgba(89,0,0,0.10);
+                                              border-radius:18px;
+                                              box-shadow:0 8px 18px rgba(89,0,0,0.13);
+                                              position:relative;
+                                              overflow:hidden;
+                                          '>
+
+                                              <div style='
+                                                  position:absolute;
+                                                  top:0;
+                                                  left:0;
+                                                  width:100%;
+                                                  height:6px;
+                                                  background:linear-gradient(90deg,#590000 0%,#A4262C 50%,#590000 100%);
+                                              '></div>
+
+                                              <div style='
+                                                  position:absolute;
+                                                  top:0px;
+                                                  right:14px;
+                                                  width:24px;
+                                                  height:24px;
+                                                  border-radius:50%;
+                                                  background:linear-gradient(145deg,#A4262C,#6F0000);
+                                                  box-shadow:0 5px 10px rgba(89,0,0,0.35);
+                                              '></div>
+
+                                              <div style='
+                                                  display:inline-block;
+                                                  margin-top:6px;
+                                                  padding:5px 9px;
+                                                  border-radius:4px;
+                                                  background:#8F1E1E;
+                                                  color:#ffffff;
+                                                  font-size:10px;
+                                                  font-weight:700;
+                                                  letter-spacing:.4px;
+                                              '>
+                                                  AVISO INTERNO
+                                              </div>
+
+                                              <div style='
+                                                  margin-top:16px;
+                                                  color:#1f1f1f;
+                                                  font-size:17px;
+                                                  font-weight:800;
+                                                  line-height:1.25;
+                                                  min-height:44px;
+                                                  max-height:48px;
+                                                  overflow:hidden;
+                                              '>"
+                                                  & If(
+                                                      Len(tituloAviso) > 65,
+                                                      Left(tituloAviso, 65) & "...",
+                                                      tituloAviso
+                                                  )
+                                              & "</div>
+
+                                              <div style='
+                                                  margin-top:12px;
+                                                  color:#333333;
+                                                  font-size:13px;
+                                                  line-height:1.48;
+                                                  height:" & Max(
+                                                      100,
+                                                      RoundDown(Parent.TemplateHeight, 0) - 205
+                                                  ) & "px;
+                                                  overflow-y:auto;
+                                                  overflow-x:hidden;
+                                                  padding-right:8px;
+                                                  box-sizing:border-box;
+                                                  overflow-wrap:anywhere;
+                                              '>"
+                                                  & conteudoAviso
+                                              & "</div>
+
+                                              <div style='
+                                                  position:absolute;
+                                                  left:20px;
+                                                  right:20px;
+                                                  bottom:18px;
+                                                  padding-top:12px;
+                                                  border-top:1px solid rgba(89,0,0,0.12);
+                                                  color:#333333;
+                                                  font-size:12px;
+                                                  line-height:1.75;
+                                                  background:linear-gradient(145deg,#fffdfc 0%,#fff8f6 100%);
+                                              '>
+                                                  <div>
+                                                      <span style='color:#8F1E1E; font-weight:800; font-size:12px;'>▣</span>
+                                                      <span style='margin-left:7px; font-size:12px; font-weight:600;'>"
+                                                          & dataAviso &
+                                                      "</span>
+                                                  </div>
+
+                                                  <div>
+                                                      <span style='color:#8F1E1E; font-weight:800; font-size:12px;'>◉</span>
+                                                      <span style='margin-left:7px; font-size:12px; font-weight:600;'>"
+                                                          & nomeAutor &
+                                                      "</span>
+                                                  </div>
+                                              </div>
+
+                                          </div>"
+                                      )
+                                    OnSelect: =Select(Parent)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Width: =Parent.TemplateWidth
+                              - Avatar1:
+                                  Control: ModernAvatar
+                                  Properties:
+                                    Badge: =PresenceBadge.None
+                                    BasePaletteColor: =RGBA(164, 38, 44, 1)
+                                    FontWeight: =""
+                                    Height: =Self.Width
+                                    Image: |-
+                                      =If(
+                                          IsBlank(ThisItem.from.user.id),
+                                          Blank(),
+                                          IfError(
+                                              UsuáriosdoOffice365.UserPhoto(ThisItem.from.user.id),
+                                              Blank()
+                                          )
+                                      )
+                                    Name: |-
+                                      =Coalesce(
+                                          ThisItem.from.user.displayName,
+                                          "Grupo EFE"
+                                      )
+                                    OnSelect: =Select(Parent)
+                                    Width: =If(Parent.TemplateWidth < 360, 42, 50)
+                                    X: =Parent.TemplateWidth - Self.Width - 24
+                                    Y: =Parent.TemplateHeight - Self.Height -15
+                        - Rectangle1:
+                            Control: Rectangle
+                            Properties:
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Fill: =RGBA(164, 38, 44, 1)
+                              Height: =1
+                              Width: =Parent.Width - 2 * Self.X
+                              X: =If(Parent.Width < 600, 16, 32)
+                              Y: =If(Parent.Width < 600, 86, 82)
+                        - lblSubComunicados:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =RGBA(90, 90, 90, 1)
+                              FontWeight: =FontWeight.Semibold
+                              Height: =If(Parent.Width < 600, 42, 28)
+                              PaddingBottom: =0
+                              PaddingLeft: =
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =If(Parent.Width < 600, 11, 13)
+                              Text: ="Comunicados internos, atualizações e recados importantes do Grupo EFE"
+                              Width: =Parent.Width - Self.X - 18
+                              X: =lblComunicados.X
+                              Y: =lblComunicados.Y + lblComunicados.Height - 1
+                        - lblComunicados:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =RGBA(25, 25, 25, 1)
+                              FontWeight: =FontWeight.Bold
+                              PaddingBottom: =0
+                              PaddingLeft: =
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =If(Parent.Width < 600, 16, 18)
+                              Text: ="Quadro de avisos"
+                              Width: =Parent.Width - Self.X - 18
+                              X: =icoPinQuadroAvisos.X + icoPinQuadroAvisos.Width + 10
+                              Y: =If(Parent.Width < 600, 18, 24)
+                        - icoPinQuadroAvisos:
+                            Control: Classic/Icon
+                            Properties:
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Color: =RGBA(89, 0, 0, 1)
+                              Height: =Self.Width
+                              Icon: =Icon.Pin
+                              Width: =If(Parent.Width < 600, 26, 30)
+                              X: =If(Parent.Width < 600, 18, 36)
+                              Y: =If(Parent.Width < 600, 22, 28)
+                  - ctGapTelaInicial:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Height: =8
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16

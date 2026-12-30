@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% load efe %}
+{% block title %}Questionário | {{ empresa.razao_social }}{% endblock %}
+{% block conteudo %}
+<h1>Diagnóstico — {{ empresa.razao_social }}</h1>
+<p class="muted">Etapa {{ etapa }} de {{ total_etapas }}. Você pode salvar e continuar depois.</p>
+<div class="progress"><i style="width:{{ progresso }}%"></i></div>
+<div class="steps">
+  {% for n in "123456" %}<span class="{% if forloop.counter == etapa %}on{% endif %}">{{ forloop.counter }}</span>{% endfor %}
+</div>
+
+<form method="post" class="panel">{% csrf_token %}
+<input type="hidden" name="etapa" value="{{ etapa }}">
+
+{% if etapa == 1 %}
+  <h2>1. Carteira de clientes</h2>
+  <p class="muted">Distribua 100% do seu faturamento entre os perfis abaixo.</p>
+  <div class="grid g2">
+    {% for k, lbl in label_vendas %}
+      <div><label>{{ lbl }} (%)</label>
+        <input type="number" step="0.01" min="0" max="100" name="vendas_{{ k }}" value="{{ q.vendas|get:k|default:0 }}"></div>
+    {% endfor %}
+  </div>
+  <label>Descrição de "Outros"</label>
+  <input type="text" name="vendas_outros_desc" value="{{ q.vendas|get:'outros_desc' }}">
+  <p class="muted">Soma atual salva: {{ soma_vendas }}%</p>
+
+  <h3 style="margin-top:1.4rem">Principais clientes (até 10)</h3>
+  <table>
+    <tr><th>#</th><th>Nome</th><th>PF/PJ</th><th>Regime</th><th>% faturamento</th></tr>
+    {% for i in linhas %}
+      {% with c=clientes|item:forloop.counter0 %}
+      <tr>
+        <td>{{ i }}</td>
+        <td><input type="text" name="cli_nome_{{ i }}" value="{{ c.nome|default:'' }}"></td>
+        <td><select name="cli_tipo_{{ i }}">
+              <option value="">—</option>
+              <option value="PF" {% if c.tipo == "PF" %}selected{% endif %}>PF</option>
+              <option value="PJ" {% if c.tipo == "PJ" %}selected{% endif %}>PJ</option>
+            </select></td>
+        <td><select name="cli_regime_{{ i }}"><option value="">—</option>
+              {% for r in regimes %}<option value="{{ r }}" {% if c.regime == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+            </select></td>
+        <td><input type="number" step="0.01" name="cli_pct_{{ i }}" value="{{ c.percentual|default:'' }}"></td>
+      </tr>
+      {% endwith %}
+    {% endfor %}
+  </table>
+
+  <h3 style="margin-top:1.4rem">Sensibilidade ao crédito</h3>
+  <label>Seus clientes PJ pedem crédito de impostos?</label>
+  <select name="credito_frequencia">
+    <option value="">Selecione</option>
+    {% for f in frequencias %}<option value="{{ f }}" {% if q.credito_clientes|get:'frequencia' == f %}selected{% endif %}>{{ f }}</option>{% endfor %}
+  </select>
+  <label>Já perdeu venda por não gerar crédito?</label>
+  <select name="credito_perdeu_venda">
+    <option value="">Selecione</option>
+    {% for o in "Sim,Não,Não sei"|slice:":" %}{% endfor %}
+    <option value="Sim" {% if q.credito_clientes|get:'perdeu_venda' == "Sim" %}selected{% endif %}>Sim</option>
+    <option value="Não" {% if q.credito_clientes|get:'perdeu_venda' == "Não" %}selected{% endif %}>Não</option>
+    <option value="Não sei" {% if q.credito_clientes|get:'perdeu_venda' == "Não sei" %}selected{% endif %}>Não sei</option>
+  </select>
+  <label>Comentários</label>
+  <textarea name="credito_comentario" rows="3">{{ q.credito_clientes|get:'comentario' }}</textarea>
+
+{% elif etapa == 2 %}
+  <h2>2. Fornecedores e compras</h2>
+  <div class="grid g2">
+    {% for k, lbl in label_compras %}
+      <div><label>{{ lbl }} (%)</label>
+        <input type="number" step="0.01" min="0" max="100" name="compras_{{ k }}" value="{{ q.compras|get:k|default:0 }}"></div>
+    {% endfor %}
+  </div>
+  <label>Descrição de "Outros"</label>
+  <input type="text" name="compras_outros_desc" value="{{ q.compras|get:'outros_desc' }}">
+  <p class="muted">Soma atual salva: {{ soma_compras }}%</p>
+
+  <div class="grid g2" style="margin-top:1rem">
+    <div><label>Compras mensais que gerariam crédito de IBS/CBS (R$)</label>
+      <input type="number" step="0.01" name="vol_compras" value="{{ q.volumes|get:'compras_com_credito_mensal'|default:0 }}"></div>
+    <div><label>Vendas mensais sujeitas a IBS/CBS (R$)</label>
+      <input type="number" step="0.01" name="vol_vendas" value="{{ q.volumes|get:'vendas_sujeitas_mensal'|default:0 }}"></div>
+  </div>
+
+  <h3 style="margin-top:1.4rem">Principais fornecedores (até 10)</h3>
+  <table>
+    <tr><th>#</th><th>Nome</th><th>Regime</th><th>Tipo de fornecimento</th><th>% compras</th></tr>
+    {% for i in linhas %}
+      {% with f=fornecedores|item:forloop.counter0 %}
+      <tr>
+        <td>{{ i }}</td>
+        <td><input type="text" name="forn_nome_{{ i }}" value="{{ f.nome|default:'' }}"></td>
+        <td><select name="forn_regime_{{ i }}"><option value="">—</option>
+              {% for r in regimes %}<option value="{{ r }}" {% if f.regime == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></td>
+        <td><input type="text" name="forn_tipo_{{ i }}" value="{{ f.tipo_fornecimento|default:'' }}"></td>
+        <td><input type="number" step="0.01" name="forn_pct_{{ i }}" value="{{ f.percentual|default:'' }}"></td>
+      </tr>
+      {% endwith %}
+    {% endfor %}
+  </table>
+
+{% elif etapa == 3 %}
+  <h2>3. Perfil operacional</h2>
+  <label>Atividade principal</label>
+  <select name="atividade"><option value="">Selecione</option>
+    {% for a in atividades %}<option value="{{ a }}" {% if q.operacional|get:'atividade' == a %}selected{% endif %}>{{ a }}</option>{% endfor %}
+  </select>
+  <label>A empresa possui ERP/sistema fiscal?</label>
+  <select name="estrutura"><option value="">Selecione</option>
+    {% for e in estruturas %}<option value="{{ e }}" {% if q.operacional|get:'estrutura' == e %}selected{% endif %}>{{ e }}</option>{% endfor %}
+  </select>
+
+{% elif etapa == 4 %}
+  <h2>4. Receitas</h2>
+  <div class="grid g2">
+    <div><label>Receita operacional mensal (R$)</label><input type="number" step="0.01" name="rec_operacional" value="{{ q.receitas|get:'receita_operacional_mensal'|default:0 }}"></div>
+    <div><label>Aluguéis (R$)</label><input type="number" step="0.01" name="rec_alugueis" value="{{ q.receitas|get:'alugueis'|default:0 }}"></div>
+    <div><label>Comissões (R$)</label><input type="number" step="0.01" name="rec_comissoes" value="{{ q.receitas|get:'comissoes'|default:0 }}"></div>
+    <div><label>Bonificações (R$)</label><input type="number" step="0.01" name="rec_bonificacoes" value="{{ q.receitas|get:'bonificacoes'|default:0 }}"></div>
+    <div><label>Receitas financeiras (R$)</label><input type="number" step="0.01" name="rec_financeiras" value="{{ q.receitas|get:'financeiras'|default:0 }}"></div>
+    <div><label>Outras receitas (R$)</label><input type="number" step="0.01" name="rec_outras" value="{{ q.receitas|get:'outras'|default:0 }}"></div>
+    <div><label>RBT12 — receita bruta dos últimos 12 meses (R$)</label><input type="number" step="0.01" name="rbt12" value="{{ q.receitas|get:'rbt12'|default:0 }}"><p class="muted">Se deixar em branco, calculamos como receita mensal x 12.</p></div>
+  </div>
+
+{% elif etapa == 5 %}
+  <h2>5. Preparação para a Reforma</h2>
+  <label>Nível de conhecimento da empresa</label>
+  <select name="conhecimento"><option value="">Selecione</option>
+    {% for c in conhecimento %}<option value="{{ c }}" {% if q.preparacao|get:'conhecimento' == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <label>Já iniciou análise de impacto?</label>
+  <select name="estagio"><option value="">Selecione</option>
+    {% for e in estagios %}<option value="{{ e }}" {% if q.preparacao|get:'estagio' == e %}selected{% endif %}>{{ e }}</option>{% endfor %}
+  </select>
+  <label>Ações já tomadas</label>
+  {% for a in acoes_tomadas %}
+    <label style="font-weight:400"><input type="checkbox" name="acoes_tomadas" value="{{ a }}" {% if q.preparacao|get:'acoes_tomadas'|contem:a %}checked{% endif %}> {{ a }}</label>
+  {% endfor %}
+  <label>Principais dúvidas</label>
+  <textarea name="duvidas" rows="3">{{ q.preparacao|get:'duvidas' }}</textarea>
+  <label>Observações gerais</label>
+  <textarea name="observacoes" rows="3">{{ q.observacoes }}</textarea>
+
+{% else %}
+  <h2>6. Plano de ação</h2>
+  <p class="muted">Defina prioridade, responsável, prazo e os meses de execução (marco de decisão em setembro/2026).</p>
+  <table>
+    <tr><th>Ação</th><th>Prioridade</th><th>Responsável</th><th>Prazo</th><th>Status</th><th>Meses</th></tr>
+    {% for p in plano %}
+    <tr>
+      <td>{{ p.acao }}</td>
+      <td><select name="prio_{{ p.id }}">
+        {% for o in "Alta,Média,Baixa"|slice:":" %}{% endfor %}
+        <option {% if p.prioridade == "Alta" %}selected{% endif %}>Alta</option>
+        <option {% if p.prioridade == "Média" %}selected{% endif %}>Média</option>
+        <option {% if p.prioridade == "Baixa" %}selected{% endif %}>Baixa</option>
+      </select></td>
+      <td><input type="text" name="resp_{{ p.id }}" value="{{ p.responsavel }}"></td>
+      <td><input type="date" name="prazo_{{ p.id }}" value="{{ p.prazo|date:'Y-m-d' }}"></td>
+      <td><select name="status_{{ p.id }}">
+        <option value="pendente" {% if p.status == "pendente" %}selected{% endif %}>Pendente</option>
+        <option value="em_andamento" {% if p.status == "em_andamento" %}selected{% endif %}>Em andamento</option>
+        <option value="concluido" {% if p.status == "concluido" %}selected{% endif %}>Concluído</option>
+      </select></td>
+      <td>{% for m in meses %}<label style="font-weight:400;display:inline-block;margin-right:.5rem"><input type="checkbox" name="meses_{{ p.id }}" value="{{ m }}" {% if p.meses|contem:m %}checked{% endif %}> {{ m }}</label>{% endfor %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endif %}
+
+<p style="margin-top:1.4rem;display:flex;gap:.6rem;flex-wrap:wrap">
+  {% if etapa > 1 %}<button class="btn ghost" name="acao" value="voltar" type="submit">Voltar</button>{% endif %}
+  <button class="btn sec" name="acao" value="salvar" type="submit">Salvar</button>
+  {% if etapa < total_etapas %}
+    <button class="btn" name="acao" value="avancar" type="submit">Avançar</button>
+  {% else %}
+    <button class="btn" name="acao" value="concluir" type="submit">Concluir diagnóstico</button>
+  {% endif %}
+</p>
+</form>
+{% endblock %}

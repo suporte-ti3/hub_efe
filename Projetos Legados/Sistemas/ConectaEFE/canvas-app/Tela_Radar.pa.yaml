@@ -1,0 +1,1261 @@
+Screens:
+  Tela_Radar:
+    Properties:
+      Fill: =RGBA(234, 234, 234, 1)
+      LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+      OnVisible: |-
+        =Set(varPopupAgenda, false);
+        Set(varTipoAgenda, "Salas");
+        Set(varPeriodoAgenda, "Hoje");
+        Set(varFiltroSala, "Todas");
+
+
+        //========MONTANDO AGENDA DAS SALAS =============
+        Set(
+            varRetornoAgenda,
+            GET_AgendaSalas.Run()
+        );
+
+        ClearCollect(
+            colEventosSalas,
+            ForAll(
+                Table(ParseJSON(varRetornoAgenda.eventos)),
+                {
+                    TipoAgenda: Text(Value.TipoAgenda),
+                    Categoria: Text(Value.Categoria),
+                    Titulo: Text(Value.Titulo),
+                    Responsavel: Text(Value.Responsavel),
+                    Inicio: DateTimeValue(Text(Value.Inicio)),
+                    Fim: DateTimeValue(Text(Value.Fim)),
+                    Sala: Text(Value.Sala),
+                    Descricao: Text(Value.Descricao),
+                    Local: Text(Value.Local)
+                }
+            )
+        );
+        //=====================
+    Children:
+      - ctRoot_TlComunicados:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =If(App.Width < 600, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+            RadiusBottomLeft: =0
+            Width: =Parent.Width
+          Children:
+            - cmpMenuLateral_5:
+                Control: CanvasComponent
+                ComponentName: cmpMenuLateral
+                Properties:
+                  Height: =If(App.Width < 600, 72, Parent.Height)
+                  LayoutMinHeight: =If(App.Width < 600, 72, 0)
+                  LayoutMinWidth: =If(App.Width < 600, 72, 76)
+                  MenuAtivo: ="Comunicados"
+                  OnSelectCentral: =Navigate(Tela_Central, ScreenTransition.Fade)
+                  OnSelectComunicados: =Navigate(Tela_Radar, ScreenTransition.Fade)
+                  OnSelectDocumentos: =Navigate(Tela_BI, ScreenTransition.Fade)
+                  OnSelectFerramentas: =Navigate(Tela_Ferramentas, ScreenTransition.Fade)
+                  OnSelectInicio: =Navigate(Tela_Inicial, ScreenTransition.Fade)
+                  OnSelectOnboarding: =Navigate(Tela_Onboarding, ScreenTransition.Fade)
+                  Width: =If(App.Width < 600, Parent.Width, If(App.Width < 900, 76, If(App.Width < 1200, 220, 280)))
+            - ctOptionsTlComunicados:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Height: =If(App.Width < 600, Parent.Height - cmpMenuLateral_5.Height, Parent.Height)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =If(App.Width < 600, 12, If(App.Width < 900, 16, 20))
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingLeft: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingRight: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingTop: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  Width: =If(App.Width < 600, Parent.Width, Parent.Width - cmpMenuLateral_5.Width)
+                Children:
+                  - cmpTlHeader_5:
+                      Control: CanvasComponent
+                      ComponentName: cmpTlHeader
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =If(App.Width < 600, 96, If(App.Height < 700, 96, 120))
+                        LayoutMinWidth: =200
+                        Subtitulo: ="Saiba quais são as próximas datas importantes!"
+                        Titulo: ="Radar EFE"
+                        Width: =Parent.Width
+                  - timerCarregarRadar:
+                      Control: Timer
+                      Properties:
+                        AutoPause: =false
+                        AutoStart: =true
+                        Duration: =100
+                        Height: =0
+                        OnTimerEnd: |-
+                          =Refresh(Aniversariantes);
+                          ClearCollect(colRadarAniversariantes, Aniversariantes);
+                          Refresh(TabelaFerias);
+                          ClearCollect(colRadarFerias, TabelaFerias)
+                        Visible: =false
+                        Width: =0
+                  - ctCentralAgendas:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 780, 520, 300)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Width: =Min(1280, Max(0, Parent.Width - 16))
+                      Children:
+                        - htmlFundoCentralAgendas:
+                            Control: HtmlViewer
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              DisplayMode: =DisplayMode.View
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Lato Black'
+                              Height: =Parent.Height
+                              HoverBorderColor: =
+                              HtmlText: |-
+                                =With(
+                                    {
+                                        largura: Text(
+                                            Self.Width,
+                                            "[$-en-US]0"
+                                        ),
+                                        altura: Text(
+                                            Self.Height-1,
+                                            "[$-en-US]0"
+                                        )
+                                    },
+                                    "<div style='width:" & largura & "px;height:" & altura & "px;box-sizing:border-box;overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#ffffff 0%,#fff8f7 100%);border:1px solid rgba(89,0,0,.10);box-shadow:0 10px 28px rgba(89,0,0,.10);font-family:Open Sans,Arial,sans-serif;position:relative;'>" & "<div style='position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#590000,#A4262C,#590000);'></div>" & "<div style='padding:19px 20px 0 20px;'>" & "<div style='font-size:20px;font-weight:900;color:#292929;line-height:1.15;'>Central de agendas</div>" & "<div style='margin-top:6px;font-size:12px;font-weight:600;color:#716363;line-height:1.45;'>Escolha uma visão para consultar salas, eventos corporativos ou seus compromissos e tarefas.</div>" & "</div>" & "<div style='position:absolute;right:-46px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(164,38,44,.045);'></div>" & "</div>"
+                                )
+                              OnSelect: =
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Width: =Parent.Width
+                        - ctCardsAgenda:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Height: =Parent.Height - 104
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =If(Parent.Width < 780, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                              LayoutGap: =20
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              PaddingBottom: =10
+                              PaddingLeft: =10
+                              PaddingRight: =10
+                              PaddingTop: =10
+                              Width: =Parent.Width - 32
+                              X: =16
+                              Y: =90
+                            Children:
+                              - ctCardAgendaSalas:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =RGBA(252, 246, 246, 1)
+                                    Height: =If(Parent.Width < 780, (Parent.Height - 24) / 3, Parent.Height-10)
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    RadiusBottomLeft: =16
+                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =16
+                                    RadiusTopRight: =16
+                                    Width: =If(Parent.Width < 780, Parent.Width-10, (Parent.Width - 24) / 3)
+                                  Children:
+                                    - ctIcoAgendaSalas:
+                                        Control: GroupContainer
+                                        Variant: ManualLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =54
+                                          Width: =54
+                                          X: =16
+                                          Y: =(Parent.Height - Self.Height) / 2
+                                        Children:
+                                          - bgIcoAgendaSalas:
+                                              Control: Circle
+                                              Properties:
+                                                BorderColor: =RGBA(89, 0, 0, 1)
+                                                Fill: =RGBA(164, 38, 44, 0.12)
+                                                Height: =Parent.Height
+                                                OnSelect: =
+                                                Width: =Parent.Width
+                                          - icoAgendaSalas:
+                                              Control: Classic/Icon
+                                              Properties:
+                                                BorderColor: =RGBA(89, 0, 0, 1)
+                                                Color: =RGBA(143, 30, 30, 1)
+                                                Height: =30
+                                                Icon: =Icon.ListWatchlistRemind
+                                                OnSelect: =
+                                                Width: =30
+                                                X: =(Parent.Width - Self.Width) / 2
+                                                Y: =(Parent.Height - Self.Height) / 2
+                                    - ctTextoAgendaSalas:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.Height - 26
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =5
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          Width: =Parent.Width - 104
+                                          X: =84
+                                          Y: =13
+                                        Children:
+                                          - lblTituloAgendaSalas:
+                                              Control: Label
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(89, 0, 0, 1)
+                                                Font: =Font.'Open Sans'
+                                                FontWeight: =FontWeight.Bold
+                                                Height: =23
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =If(App.Width < 600, 13, 15)
+                                                Text: ="Salas de reunião"
+                                                Width: =Parent.Width
+                                          - lblDescAgendaSalas:
+                                              Control: Label
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(89, 0, 0, 1)
+                                                Color: =RGBA(105, 80, 80, 1)
+                                                Font: =Font.'Open Sans'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =26
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =If(App.Width < 600, 9.5, 11)
+                                                Text: ="Argos, Fepasa e Treinamento"
+                                                Width: =Parent.Width
+                                    - btnAbrirAgendaEmpresa_1:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderThickness: =0
+                                          Color: =RGBA(0, 0, 0, 0)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          Fill: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderColor: =RGBA(0,0,0,1)
+                                          FocusedBorderThickness: =2
+                                          Font: =Font.'Open Sans'
+                                          FontWeight: =
+                                          Height: =Parent.Height
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(0, 0, 0, 0)
+                                          HoverFill: =RGBA(111, 74, 142, 0.06)
+                                          OnSelect: |-
+                                            =Set(varTipoAgenda, "Salas");
+                                            Set(varPeriodoAgenda, "Sempre");
+                                            Set(varFiltroSala, "Todas");
+                                            Set(varPopupAgenda, true)
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                          PressedColor: =RGBA(0, 0, 0, 0)
+                                          PressedFill: =RGBA(111, 74, 142, 0.12)
+                                          RadiusBottomLeft: =16
+                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =16
+                                          RadiusTopRight: =16
+                                          Size: =If(Parent.Width < 250, 9, 10)
+                                          Text: =""
+                                          Width: =Parent.Width
+                              - ctCardAgendaEmpresa:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.Semilight
+                                    Fill: =RGBA(247, 248, 253, 1)
+                                    Height: =If(Parent.Width < 780, (Parent.Height - 24) / 3, Parent.Height-10)
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    RadiusBottomLeft: =16
+                                    RadiusBottomRight: =16
+                                    RadiusTopLeft: =16
+                                    RadiusTopRight: =16
+                                    Width: =If(Parent.Width < 780, Parent.Width-10, (Parent.Width - 24) / 3)
+                                  Children:
+                                    - ctIcoAgendaEmpresa:
+                                        Control: GroupContainer
+                                        Variant: ManualLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =54
+                                          Width: =54
+                                          X: =16
+                                          Y: =(Parent.Height - Self.Height) / 2
+                                        Children:
+                                          - bgIcoAgendaEmpresa:
+                                              Control: Circle
+                                              Properties:
+                                                BorderColor: =RGBA(89, 0, 0, 1)
+                                                Fill: =RGBA(111, 74, 142, 0.12)
+                                                Height: =Parent.Height
+                                                OnSelect: =
+                                                Width: =Parent.Width
+                                          - icoAgendaEmpresa:
+                                              Control: Classic/Icon
+                                              Properties:
+                                                BorderColor: =RGBA(89, 0, 0, 1)
+                                                Color: =RGBA(111, 74, 142, 1)
+                                                Height: =30
+                                                Icon: =Icon.Newspaper
+                                                OnSelect: =
+                                                Width: =30
+                                                X: =(Parent.Width - Self.Width) / 2
+                                                Y: =(Parent.Height - Self.Height) / 2
+                                    - ctTextoAgendaEmpresa:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.Height - 26
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =5
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          Width: =Parent.Width - 104
+                                          X: =84
+                                          Y: =13
+                                        Children:
+                                          - lblTituloAgendaEmpresa:
+                                              Control: Label
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(89, 0, 0, 1)
+                                                Font: =Font.'Open Sans'
+                                                FontWeight: =FontWeight.Bold
+                                                Height: =15
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =If(App.Width < 600, 13, 15)
+                                                Text: ="Eventos EFE"
+                                                Width: =Parent.Width
+                                          - lblDescAgendaEmpresa:
+                                              Control: Label
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(89, 0, 0, 1)
+                                                Color: =RGBA(91, 83, 105, 1)
+                                                Font: =Font.'Open Sans'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =20
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =If(App.Width < 600, 9.5, 11)
+                                                Text: ="Em breve"
+                                                Width: =Parent.Width
+                                    - btnAbrirAgendaEmpresa:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderThickness: =0
+                                          Color: =RGBA(0, 0, 0, 0)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          Fill: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderColor: =RGBA(0,0,0,1)
+                                          FocusedBorderThickness: =2
+                                          Font: =Font.'Open Sans'
+                                          FontWeight: =
+                                          Height: =Parent.Height
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(0, 0, 0, 0)
+                                          HoverFill: =RGBA(111, 74, 142, 0.06)
+                                          OnSelect: |-
+                                            =Set(varTipoAgenda, "Empresa");
+                                            Set(varPeriodoAgenda, "6 meses");
+                                            Set(varFiltroSala, "Todas");
+                                            Set(varPopupAgenda, true)
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                          PressedColor: =RGBA(0, 0, 0, 0)
+                                          PressedFill: =RGBA(111, 74, 142, 0.12)
+                                          RadiusBottomLeft: =16
+                                          RadiusBottomRight: =16
+                                          RadiusTopLeft: =16
+                                          RadiusTopRight: =16
+                                          Size: =If(Parent.Width < 250, 9, 10)
+                                          Text: =""
+                                          Width: =Parent.Width
+                  - ctDestaquesColaboradores:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 850, 816, 500)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =If(Parent.Width < 850, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                        LayoutGap: =16
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        RadiusBottomLeft: =18
+                        RadiusBottomRight: =18
+                        RadiusTopLeft: =18
+                        RadiusTopRight: =18
+                        Width: =Min(1280, Max(0, Parent.Width - 16))
+                      Children:
+                        - ctPainelAniversarios:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(255, 255, 255, 0)
+                              Height: =If(Parent.Width < 850, (Parent.Height - Parent.LayoutGap) / 2, Parent.Height)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              RadiusBottomLeft: =20
+                              RadiusBottomRight: =20
+                              RadiusTopLeft: =20
+                              RadiusTopRight: =20
+                              Width: =If(Parent.Width < 850, Parent.Width, (Parent.Width - Parent.LayoutGap) / 2)
+                            Children:
+                              - htmlFundoAniversarios:
+                                  Control: HtmlViewer
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Font: =Font.'Open Sans'
+                                    Height: =Parent.Height
+                                    HtmlText: |-
+                                      =With(
+                                          {
+                                              largura: Text(Self.Width, "[$-en-US]0"),
+                                              altura: Text(Self.Height-1, "[$-en-US]0"),
+                                              total: CountRows(galAniversariosMes.AllItems)
+                                          },
+                                          "<div style='width:" & largura & "px;height:" & altura & "px;box-sizing:border-box;overflow:hidden;border-radius:20px;background:#ffffff;border:1px solid rgba(89,0,0,.10);box-shadow:0 10px 28px rgba(89,0,0,.10);font-family:Open Sans,Arial,sans-serif;position:relative;'>" &
+                                              "<div style='position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#590000,#A4262C,#590000);'></div>" &
+                                              "<div style='height:78px;box-sizing:border-box;padding:16px 18px 12px 18px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ffffff 0%,#fff7f6 100%);border-bottom:1px solid rgba(89,0,0,.08);'>" &
+                                                  "<div style='width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#F6E7E7;color:#8F1E1E;font-size:23px;'>🎂</div>" &
+                                                  "<div style='min-width:0;flex:1;'>" &
+                                                      "<div style='font-size:18px;font-weight:850;color:#292929;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>Aniversariantes do mês</div>" &
+                                                      "<div style='margin-top:5px;font-size:11px;font-weight:600;color:#7A6B6B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>Celebre quem faz aniversário neste mês</div>" &
+                                                  "</div>" &
+                                                  "<div style='min-width:38px;height:30px;padding:0 10px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#8F1E1E;color:white;font-size:13px;font-weight:900;'>" & total & "</div>" &
+                                              "</div>" &
+                                              "<div style='position:absolute;right:-52px;top:38px;width:155px;height:155px;border-radius:50%;background:rgba(164,38,44,.035);'></div>" &
+                                          "</div>"
+                                      )
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Width: =Parent.Width
+                              - galAniversariosMes:
+                                  Control: Gallery
+                                  Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Height: =Max(0, Parent.Height - 90)
+                                    Items: |-
+                                      =SortByColumns(
+                                          AddColumns(
+                                              Filter(
+                                                  colRadarAniversariantes,
+                                                  !IsBlank(DataNascimento) &&
+                                                  Month(DataNascimento) = Month(Today())
+                                              ),
+                                              OrdemAniversario,
+                                              If(
+                                                  Day(DataNascimento) >= Day(Today()),
+                                                  0,
+                                                  1
+                                              ),
+                                              DiaAniversario,
+                                              Day(DataNascimento)
+                                          ),
+                                          "OrdemAniversario",
+                                          SortOrder.Ascending,
+                                          "DiaAniversario",
+                                          SortOrder.Ascending
+                                      )
+                                    LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+                                    Selectable: =false
+                                    ShowScrollbar: =false
+                                    TemplateSize: =90
+                                    Width: =Max(0, Parent.Width - 20)
+                                    X: =10
+                                    Y: =80
+                                  Children:
+                                    - htmlCardAniversario:
+                                        Control: HtmlViewer
+                                        Properties:
+                                          DisplayMode: =DisplayMode.View
+                                          Font: =Font.'Open Sans'
+                                          Height: =Parent.TemplateHeight
+                                          HtmlText: |-
+                                            =With(
+                                                {
+                                                    nome: Coalesce(Text(ThisItem.Nome), "Colaborador"),
+
+                                                    dataAniversario: If(
+                                                      IsBlank(ThisItem.DataNascimento),
+                                                      Blank(),
+                                                      DateAdd(
+                                                        ThisItem.DataNascimento,
+                                                        TimeZoneOffset(ThisItem.DataNascimento),
+                                                        TimeUnit.Minutes
+                                                      )
+                                                    ),
+
+                                                    ehHoje: 
+                                                        If(
+                                                          IsBlank(ThisItem.DataNascimento),
+                                                          false,
+                                                          Day(
+                                                            DateAdd(
+                                                              ThisItem.DataNascimento,
+                                                              TimeZoneOffset(ThisItem.DataNascimento),
+                                                              TimeUnit.Minutes
+                                                            )
+                                                          ) = Day(Today())
+                                                        ),
+
+                                                    faltamDias: 
+                                                        If(
+                                                          IsBlank(ThisItem.DataNascimento),
+                                                          0,
+                                                          Day(
+                                                            DateAdd(
+                                                              ThisItem.DataNascimento,
+                                                              TimeZoneOffset(ThisItem.DataNascimento),
+                                                              TimeUnit.Minutes
+                                                            )
+                                                          ) - Day(Today())
+                                                        ),
+
+                                                    largura: Text(Self.Width, "[$-en-US]0"),
+                                                    altura: Text(Self.Height-2, "[$-en-US]0")
+                                                },
+                                                "<div style='width:" & largura & "px;height:" & altura & "px;box-sizing:border-box;padding:5px 2px;font-family:Open Sans,Arial,sans-serif;'>" &
+                                                    "<div style='height:100%;box-sizing:border-box;padding:10px 12px;display:flex;align-items:center;gap:11px;border-radius:15px;background:linear-gradient(135deg,#ffffff 0%,#fffafa 100%);border:1px solid rgba(89,0,0,.09);box-shadow:0 4px 12px rgba(89,0,0,.07);overflow:hidden;position:relative;'>" &
+                                                        "<div style='position:absolute;left:0;top:0;bottom:0;width:4px;background:" & If(ehHoje, "#D69B00", "#A4262C") & ";'></div>" &
+                                                        "<div style='width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#590000,#A4262C);color:#fff;font-size:18px;font-weight:900;box-shadow:0 4px 10px rgba(89,0,0,.20);'>" & Upper(Left(Trim(nome), 1)) & "</div>" &
+                                                        "<div style='min-width:0;flex:1;'>" &
+                                                            "<div style='font-size:14px;font-weight:850;color:#262626;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & nome & "</div>" &
+                                                            "<div style='margin-top:5px;font-size:11px;font-weight:700;color:" & If(ehHoje, "#956A00", "#7A5151") & ";white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" &
+                                                                If(ehHoje, "Hoje 🎉", If(faltamDias = 1, "Amanhã", If(faltamDias > 1, "Em " & faltamDias & " dias", "Fez este mês"))) &
+                                                            "</div>" &
+                                                        "</div>" &
+                                                        "<div style='width:54px;height:50px;flex:0 0 54px;border-radius:12px;background:#F7EAEA;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8F1E1E;'>" &
+                                                            "<div style='font-size:19px;font-weight:900;line-height:1;'>" & Text(dataAniversario, "dd") & "</div>" &
+                                                            "<div style='margin-top:4px;font-size:9px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;'>" & Upper(Text(dataAniversario, "[$-pt-BR]mmm")) & "</div>" &
+                                                        "</div>" &
+                                                    "</div>" &
+                                                "</div>"
+                                            )
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Width: =Parent.TemplateWidth
+                              - htmlSemAniversarios:
+                                  Control: HtmlViewer
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Font: =Font.'Open Sans'
+                                    Height: =Max(0, Parent.Height - 90)
+                                    HtmlText: |-
+                                      ="<div style='width:100%;height:100%;box-sizing:border-box;padding:24px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Open Sans,Arial,sans-serif;'>
+                                      <div>
+                                      <div style='width:58px;height:58px;margin:0 auto 12px auto;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#F6E7E7;color:#8F1E1E;font-size:27px;'>🎂</div>
+                                      <div style='font-size:15px;font-weight:850;color:#333;'>Nenhum aniversário neste mês</div>
+                                      <div style='max-width:290px;margin:7px auto 0 auto;font-size:11.5px;line-height:1.45;color:#777;'>Os colaboradores cadastrados no Excel aparecerão aqui automaticamente.</div>
+                                      </div>
+                                      </div>"
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Visible: =CountRows(galAniversariosMes.AllItems) = 0
+                                    Width: =Max(0, Parent.Width - 20)
+                                    X: =10
+                                    Y: =80
+                        - ctPainelFerias:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(255, 255, 255, 0)
+                              Height: =If(Parent.Width < 850, (Parent.Height - Parent.LayoutGap) / 2, Parent.Height)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              RadiusBottomLeft: =20
+                              RadiusBottomRight: =20
+                              RadiusTopLeft: =20
+                              RadiusTopRight: =20
+                              Width: =If(Parent.Width < 850, Parent.Width, (Parent.Width - Parent.LayoutGap) / 2)
+                            Children:
+                              - htmlFundoFerias:
+                                  Control: HtmlViewer
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Font: =Font.'Open Sans'
+                                    Height: =Parent.Height
+                                    HtmlText: |-
+                                      =With(
+                                          {
+                                              largura: Text(Self.Width, "[$-en-US]0"),
+                                              altura: Text(Self.Height-1, "[$-en-US]0"),
+                                              total: CountRows(galFerias30Dias.AllItems)
+                                          },
+                                          "<div style='width:" & largura & "px;height:" & altura & "px;box-sizing:border-box;overflow:hidden;border-radius:20px;background:#ffffff;border:1px solid rgba(38,74,99,.11);box-shadow:0 10px 28px rgba(38,74,99,.10);font-family:Open Sans,Arial,sans-serif;position:relative;'>" &
+                                              "<div style='position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#264A63,#4A7C9D,#264A63);'></div>" &
+                                              "<div style='height:78px;box-sizing:border-box;padding:16px 18px 12px 18px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ffffff 0%,#f4f9fc 100%);border-bottom:1px solid rgba(38,74,99,.08);'>" &
+                                                  "<div style='width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#E5EFF5;color:#315E7D;font-size:23px;'>✈</div>" &
+                                                  "<div style='min-width:0;flex:1;'>" &
+                                                      "<div style='font-size:18px;font-weight:850;color:#292929;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>Férias próximas</div>" &
+                                                      "<div style='margin-top:5px;font-size:11px;font-weight:600;color:#667681;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>Inícios previstos para os próximos 30 dias</div>" &
+                                                  "</div>" &
+                                                  "<div style='min-width:38px;height:30px;padding:0 10px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#315E7D;color:white;font-size:13px;font-weight:900;'>" & total & "</div>" &
+                                              "</div>" &
+                                              "<div style='position:absolute;right:-52px;top:38px;width:155px;height:155px;border-radius:50%;background:rgba(74,124,157,.04);'></div>" &
+                                          "</div>"
+                                      )
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Width: =Parent.Width
+                              - galFerias30Dias:
+                                  Control: Gallery
+                                  Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Height: =Max(0, Parent.Height - 90)
+                                    Items: |
+                                      =Sort(
+                                          Filter(
+                                              colRadarFerias,
+                                            'Início Gozo Férias' <= DateAdd(
+                                              Today(),
+                                              30,
+                                              TimeUnit.Days
+                                            ) &&
+                                            'Fim Gozo Férias' >= Today()
+                                          ),
+                                          'Início Gozo Férias',
+                                          SortOrder.Ascending
+                                      )
+                                    LoadingSpinnerColor: =RGBA(74, 124, 157, 1)
+                                    Selectable: =false
+                                    ShowScrollbar: =false
+                                    TemplateSize: =88
+                                    Width: =Max(0, Parent.Width - 20)
+                                    X: =10
+                                    Y: =80
+                                  Children:
+                                    - htmlCardFeriasProximas:
+                                        Control: HtmlViewer
+                                        Properties:
+                                          DisplayMode: =DisplayMode.View
+                                          Font: =Font.'Open Sans'
+                                          Height: =Parent.TemplateHeight
+                                          HtmlText: |-
+                                            =With(
+                                                {
+                                                    nome: Coalesce(Text(ThisItem.Nome), "Colaborador"),
+                                                    inicio: ThisItem.'Início Gozo Férias',
+                                                    fim: ThisItem.'Fim Gozo Férias',
+                                                    faltamDias: DateDiff(Today(), ThisItem.'Início Gozo Férias', TimeUnit.Days),
+                                                    duracao: DateDiff(ThisItem.'Início Gozo Férias', ThisItem.'Fim Gozo Férias', TimeUnit.Days) + 1,
+                                                    emFerias: Today() >= ThisItem.'Início Gozo Férias' && Today() <= ThisItem.'Fim Gozo Férias',
+                                                    largura: Text(Self.Width, "[$-en-US]0"),
+                                                    altura: Text(Self.Height-1, "[$-en-US]0")
+                                                },
+                                                "<div style='width:" & largura & "px;height:" & altura & "px;box-sizing:border-box;padding:5px 2px;font-family:Open Sans,Arial,sans-serif;'>" &
+                                                    "<div style='height:100%;box-sizing:border-box;padding:10px 12px;display:flex;align-items:center;gap:11px;border-radius:15px;background:linear-gradient(135deg,#ffffff 0%,#f9fcfe 100%);border:1px solid rgba(38,74,99,.10);box-shadow:0 4px 12px rgba(38,74,99,.07);overflow:hidden;position:relative;'>" &
+                                                        "<div style='position:absolute;left:0;top:0;bottom:0;width:4px;background:" & If(emFerias, "#25875A", "#4A7C9D") & ";'></div>" &
+                                                        "<div style='width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#264A63,#4A7C9D);color:#fff;font-size:18px;font-weight:900;box-shadow:0 4px 10px rgba(38,74,99,.18);'>" & Upper(Left(Trim(nome), 1)) & "</div>" &
+                                                        "<div style='min-width:0;flex:1;'>" &
+                                                            "<div style='font-size:14px;font-weight:850;color:#262626;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & nome & "</div>" &
+                                                            "<div style='margin-top:4px;font-size:10.5px;font-weight:650;color:#60717C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & Text(inicio, "dd/mm") & " até " & Text(fim, "dd/mm/yyyy") & " • " & duracao & " dias</div>" &
+                                                            "<div style='margin-top:4px;font-size:10px;font-weight:850;color:" & If(emFerias, "#17613F", "#315E7D") & ";white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" &
+                                                                If(emFerias, "Em férias", If(faltamDias = 0, "Começa hoje", If(faltamDias = 1, "Começa amanhã", "Começa em " & faltamDias & " dias"))) &
+                                                            "</div>" &
+                                                        "</div>" &
+                                                        "<div style='width:54px;height:50px;flex:0 0 54px;border-radius:12px;background:#E8F1F6;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#315E7D;'>" &
+                                                            "<div style='font-size:19px;font-weight:900;line-height:1;'>" & Text(inicio, "dd") & "</div>" &
+                                                            "<div style='margin-top:4px;font-size:9px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;'>" & Upper(Text(inicio, "[$-pt-BR]mmm")) & "</div>" &
+                                                        "</div>" &
+                                                    "</div>" &
+                                                "</div>"
+                                            )
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Width: =Parent.TemplateWidth
+                              - htmlSemFerias:
+                                  Control: HtmlViewer
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Font: =Font.'Open Sans'
+                                    Height: =Max(0, Parent.Height - 90)
+                                    HtmlText: |-
+                                      ="<div style='width:100%;height:100%;box-sizing:border-box;padding:24px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Open Sans,Arial,sans-serif;'>
+                                      <div>
+                                      <div style='width:58px;height:58px;margin:0 auto 12px auto;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#E5EFF5;color:#315E7D;font-size:27px;'>✈</div>
+                                      <div style='font-size:15px;font-weight:850;color:#333;'>Nenhuma férias próxima</div>
+                                      <div style='max-width:290px;margin:7px auto 0 auto;font-size:11.5px;line-height:1.45;color:#777;'>Não há períodos iniciando nos próximos 30 dias.</div>
+                                      </div>
+                                      </div>"
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Visible: =CountRows(galFerias30Dias.AllItems) = 0
+                                    Width: =Max(0, Parent.Width - 20)
+                                    X: =10
+                                    Y: =80
+                  - Rectangle5:
+                      Control: Rectangle
+                      Properties:
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Fill: =RGBA(0, 0, 0, 0)
+                        Height: =20
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+      - ctPopupAgendaOverlay:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(20, 20, 20, 0.52)
+            Height: =Parent.Height
+            Visible: =varPopupAgenda
+            Width: =Parent.Width
+          Children:
+            - ctPopupAgendaCard:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.ExtraBold
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =If(Parent.Width < 600, Parent.Height - 12, Min(760, Parent.Height - 40))
+                  RadiusBottomLeft: =22
+                  RadiusBottomRight: =22
+                  RadiusTopLeft: =22
+                  RadiusTopRight: =22
+                  Width: =If(Parent.Width < 600, Parent.Width - 12, Min(1180, Parent.Width - 40))
+                  X: =(Parent.Width - Self.Width) / 2
+                  Y: =(Parent.Height - Self.Height) / 2
+                Children:
+                  - ctListaAgenda:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Height: =Parent.Height - Self.Y - 16
+                        Width: =Parent.Width - 32
+                        X: =16
+                        Y: =If(varTipoAgenda = "Salas", ctFiltrosPopupAgenda.Y + ctFiltrosPopupAgenda.Height + 8, ctTabsAgenda.Y + ctTabsAgenda.Height + 8)
+                      Children:
+                        - galAgendaMock:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Height: =Parent.Height
+                              Items: |-
+                                =Sort(
+                                    Filter(
+                                        colEventosSalas,
+                                        (varFiltroSala = "Todas" || Sala = varFiltroSala) &&
+                                        Inicio >= dtPickPeriodoDE.SelectedDate &&
+                                        Fim < DateAdd(dtPickPeriodoATE.SelectedDate, 1, TimeUnit.Days)
+                                    ),
+                                    Inicio,
+                                    SortOrder.Ascending
+                                )
+                              LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+                              Selectable: =false
+                              ShowScrollbar: =false
+                              TemplateSize: =If(Parent.Width < 600, 134, 114)
+                              Visible: =varTipoAgenda = "Salas"
+                              Width: =Parent.Width
+                            Children:
+                              - Image4:
+                                  Control: Image
+                                  Properties:
+                                    BorderColor: =RGBA(89, 0, 0, 1)
+                                    Height: =72
+                                    OnSelect: =Select(Parent)
+                                    RadiusBottomLeft: =8
+                                    RadiusBottomRight: =8
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =8
+                                    Visible: =false
+                                    Width: =72
+                                    Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+                              - Title2:
+                                  Control: Label
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Open Sans'
+                                    FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                    Height: =24
+                                    OnSelect: =Select(Parent)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =If(Parent.TemplateWidth < 500, 13, 14)
+                                    Text: =
+                                    VerticalAlign: =VerticalAlign.Top
+                                    Visible: =false
+                                    Width: =Parent.TemplateWidth - 88
+                                    X: =16
+                                    Y: =14
+                              - Subtitle2:
+                                  Control: Label
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 1)
+                                    Font: =Font.'Open Sans'
+                                    FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                    Height: =20
+                                    OnSelect: =Select(Parent)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =If(Parent.TemplateWidth < 500, 10.5, 12)
+                                    Text: =
+                                    VerticalAlign: =VerticalAlign.Top
+                                    Visible: =false
+                                    Width: =Parent.TemplateWidth - 88
+                                    X: =16
+                                    Y: =42
+                              - Separator2:
+                                  Control: Rectangle
+                                  Properties:
+                                    BorderColor: =RGBA(89, 0, 0, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Height: =1
+                                    OnSelect: =Select(Parent)
+                                    Visible: =false
+                                    Width: =Parent.TemplateWidth
+                                    Y: =Parent.TemplateHeight - Self.Height
+                              - Rectangle4:
+                                  Control: Rectangle
+                                  Properties:
+                                    BorderColor: =RGBA(89, 0, 0, 1)
+                                    Fill: =RGBA(89, 0, 0, 1)
+                                    Height: =Parent.TemplateHeight - Separator2.Height
+                                    OnSelect: =Select(Parent)
+                                    Visible: =false
+                                    Width: =4
+                              - htmlCardAgenda:
+                                  Control: HtmlViewer
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Font: =Font.'Open Sans'
+                                    Height: =Parent.TemplateHeight
+                                    HtmlText: |-
+                                      =With(
+                                          {
+                                              cor: Switch(
+                                                  ThisItem.Categoria,
+                                                  "Treinamento", "#8F5C18",
+                                                  "Reunião", "#2F6F5E",
+                                                  "#2F6F5E"
+                                              ),
+                                              icone: Switch(
+                                                  ThisItem.Categoria,
+                                                  "Treinamento", "▲",
+                                                  "Reunião", "■",
+                                                  "■"
+                                              ),
+                                              periodo: If(
+                                                  DateValue(ThisItem.Inicio) = DateValue(ThisItem.Fim),
+                                                  Text(DateAdd(ThisItem.Inicio,-3,TimeUnit.Hours), "[$-pt-BR]ddd, dd mmm · HH:mm") & " até " & Text(DateAdd(ThisItem.Fim,-3,TimeUnit.Hours), "HH:mm"),
+                                                  Text(DateAdd(ThisItem.Inicio,-3,TimeUnit.Hours), "[$-pt-BR]ddd, dd mmm · HH:mm") & " até " & Text(DateAdd(ThisItem.Fim,-3,TimeUnit.Hours), "[$-pt-BR]ddd, dd mmm · HH:mm")
+                                              ),
+                                              localEvento: If(
+                                                  Len(Text(ThisItem.Sala)) > 0,
+                                                  Text(ThisItem.Sala) & If(Len(Text(ThisItem.Local)) > 0, " · " & Text(ThisItem.Local), ""),
+                                                  Text(ThisItem.Local)
+                                              ),
+                                              responsavelEvento: If(
+                                                  Len(Text(ThisItem.Responsavel)) > 0,
+                                                  "Responsável: " & Text(ThisItem.Responsavel),
+                                                  ""
+                                              ),
+                                              largura: Text(Self.Width, "[$-en-US]0"),
+                                              altura: Text(Self.Height-2, "[$-en-US]0")
+                                          },
+                                          "<div style='width:" & largura & "px;height:" & altura & "px;box-sizing:border-box;padding:5px 3px;font-family:Open Sans,Arial,sans-serif;'>" &
+                                              "<div style='height:100%;box-sizing:border-box;border-radius:16px;background:linear-gradient(135deg,#ffffff 0%,#fbfbfb 100%);border:1px solid rgba(30,30,30,.08);box-shadow:0 5px 14px rgba(0,0,0,.07);overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 13px;position:relative;'>" &
+                                                  "<div style='position:absolute;left:0;top:0;bottom:0;width:5px;background:" & cor & ";'></div>" &
+                                                  "<div style='width:58px;height:58px;flex:0 0 58px;border-radius:14px;background:" & cor & "12;display:flex;flex-direction:column;align-items:center;justify-content:center;color:" & cor & ";'>" &
+                                                      "<div style='font-size:20px;font-weight:900;line-height:1;'>" & Text(ThisItem.Inicio, "dd") & "</div>" &
+                                                      "<div style='margin-top:4px;font-size:9px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;'>" & Upper(Text(ThisItem.Inicio, "[$-pt-BR]mmm")) & "</div>" &
+                                                  "</div>" &
+                                                  "<div style='min-width:0;flex:1;'>" &
+                                                      "<div style='display:flex;align-items:flex-start;gap:8px;'>" &
+                                                          "<div style='min-width:0;flex:1;font-size:14px;font-weight:850;color:#252525;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & Text(ThisItem.Titulo) & "</div>" &
+                                                          "<div style='flex:0 0 auto;padding:4px 8px;border-radius:999px;background:" & cor & "14;color:" & cor & ";font-size:9px;font-weight:900;white-space:nowrap;'>" & icone & " " & Text(ThisItem.Categoria) & "</div>" &
+                                                      "</div>" &
+                                                      "<div style='margin-top:6px;font-size:10.5px;font-weight:700;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & periodo & "</div>" &
+                                                      "<div style='margin-top:5px;font-size:10px;font-weight:750;color:" & cor & ";white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & localEvento & "</div>" &
+                                                      "<div style='margin-top:4px;font-size:9.5px;font-weight:700;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & responsavelEvento & "</div>" &
+                                                      "<div style='margin-top:3px;font-size:9.5px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & Text(ThisItem.Descricao) & "</div>" &
+                                                  "</div>" &
+                                              "</div>" &
+                                          "</div>"
+                                      )
+                                    OnSelect: =Select(Parent)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Width: =Parent.TemplateWidth
+                        - lblAgendaSemItens:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(0, 0, 0, 1)
+                              Color: =RGBA(105, 105, 105, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =160
+                              OnSelect: =
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =If(varTipoAgenda = "Salas", 12, 22)
+                              Text: |-
+                                =If(
+                                    varTipoAgenda = "Salas",
+                                    "Nenhum agendamento de sala encontrado para os filtros selecionados.",
+                                    "EM BREVE" & Char(10) &
+                                    If(
+                                        varTipoAgenda = "Pessoal",
+                                        "A área Minha agenda ainda está sendo preparada.",
+                                        "A área Eventos EFE ainda está sendo preparada."
+                                    )
+                                )
+                              Visible: =varTipoAgenda <> "Salas" || CountRows(galAgendaMock.AllItems) = 0
+                              Width: =Parent.Width - 40
+                              X: =20
+                              Y: =(Parent.Height - Self.Height) / 2
+                  - lblDescPopupAgenda:
+                      Control: ModernText
+                      Properties:
+                        Color: =RGBA(105, 105, 105, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =If(Parent.Width < 600, 10, 12)
+                        Text: |-
+                          =Switch(
+                              varTipoAgenda,
+                              "Salas", "Consulte a ocupação das salas Argos, Fepasa e Treinamento.",
+                              "Empresa", "Em breve: os eventos gerais do Grupo EFE serão disponibilizados aqui.",
+                              "Em breve: seus compromissos e tarefas serão exibidos aqui."
+                          )
+                        Width: =Parent.Width - 92
+                        X: =20
+                        Y: =49
+                  - ctTabsAgenda:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        PaddingLeft: =5
+                        PaddingRight: =5
+                        Width: =Parent.Width - 32
+                        X: =16
+                        Y: =84
+                      Children:
+                        - btnTabAgendaSalas:
+                            Control: Classic/Button
+                            Properties:
+                              BorderColor: =If(varTipoAgenda = "Salas", RGBA(164, 38, 44, 1), RGBA(220, 220, 220, 1))
+                              Color: =If(varTipoAgenda = "Salas", RGBA(255, 255, 255, 1), RGBA(70, 70, 70, 1))
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              Fill: =If(varTipoAgenda = "Salas", RGBA(164, 38, 44, 1), RGBA(247, 247, 247, 1))
+                              FillPortions: =1
+                              FocusedBorderColor: =RGBA(0,0,0,1)
+                              FocusedBorderThickness: =2
+                              Font: =Font.'Open Sans'
+                              Height: =Parent.Height
+                              HoverBorderColor: =RGBA(0,0,0,1)
+                              HoverColor: =RGBA(255, 255, 255, 1)
+                              HoverFill: =ColorFade(RGBA(164, 38, 44, 1), -15%)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |+
+                                =Set(varTipoAgenda, "Salas"); Set(varPeriodoAgenda, "Hoje"); Set(varFiltroSala, "Todas")
+
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              PressedBorderColor: =Self.BorderColor
+                              PressedFill: =Self.Fill
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              Size: =If(App.Width < 600, 10, 11)
+                              Text: ="Salas"
+                        - btnTabAgendaEmpresa:
+                            Control: Classic/Button
+                            Properties:
+                              BorderColor: =If(varTipoAgenda = "Empresa", RGBA(111, 74, 142, 1), RGBA(220, 220, 220, 1))
+                              Color: =If(varTipoAgenda = "Empresa", RGBA(255, 255, 255, 1), RGBA(70, 70, 70, 1))
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              Fill: =If(varTipoAgenda = "Empresa", RGBA(111, 74, 142, 1), RGBA(247, 247, 247, 1))
+                              FillPortions: =1
+                              FocusedBorderColor: =RGBA(0,0,0,1)
+                              FocusedBorderThickness: =2
+                              Font: =Font.'Open Sans'
+                              Height: =Parent.Height
+                              HoverBorderColor: =RGBA(0,0,0,1)
+                              HoverColor: =RGBA(255, 255, 255, 1)
+                              HoverFill: =ColorFade(RGBA(111, 74, 142, 1), -15%)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: =Set(varTipoAgenda, "Empresa"); Set(varPeriodoAgenda, "6 meses"); Set(varFiltroSala, "Todas")
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              PressedBorderColor: =Self.BorderColor
+                              PressedFill: =Self.Fill
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              Size: =If(App.Width < 600, 10, 11)
+                              Text: ="Eventos EFE"
+                  - ctFiltrosPopupAgenda:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(249, 249, 249, 1)
+                        Height: =If(App.Width <= 900, 245, 58)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =If(App.Width <= 900, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                        LayoutGap: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        PaddingTop: =8
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        Visible: =varTipoAgenda = "Salas"
+                        Width: =Parent.Width - 32
+                        X: =16
+                        Y: =136
+                      Children:
+                        - lblResumoAgenda:
+                            Control: Label
+                            Properties:
+                              Align: =If(Parent.Width < 640, Align.Left, Align.Right)
+                              AlignInContainer: =AlignInContainer.Start
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Color: =RGBA(105, 105, 105, 1)
+                              FillPortions: =1
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =28
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Overflow: =Overflow.Scroll
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =9.5
+                              Text: =CountRows(galAgendaMock.AllItems) & If(CountRows(galAgendaMock.AllItems) = 1, " item", " itens") & " encontrados"
+                              Width: =If(Parent.Width < 640, Parent.Width - 20, 150)
+                        - lblFiltroSalaAgenda:
+                            Control: Label
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              FillPortions: =1
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =If(Parent.Width < 640, 18, 28)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =10
+                              Text: ="Sala:"
+                              Visible: =varTipoAgenda = "Salas"
+                              Width: =If(Parent.Width < 640, Parent.Width - 20, 42)
+                        - btnSalaAgenda:
+                            Control: ModernButton
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              BasePaletteColor: =RGBA(74, 124, 157, 1)
+                              BorderColor: =RGBA(79, 29, 26, 1)
+                              Color: =RGBA(255, 255, 255, 1)
+                              FillPortions: =If(App.Width < 640,0,1)
+                              Height: =If(Parent.LayoutDirection = LayoutDirection.Vertical,40,Parent.Height)
+                              Icon: ="ArrowSync"
+                              LayoutMaxWidth: =175
+                              OnSelect: |-
+                                =Set(
+                                    varFiltroSala,
+                                    Switch(
+                                        varFiltroSala,
+                                        "Todas", "Argos - Sala de Reuniões",
+                                        "Argos - Sala de Reuniões", "Fepasa - Sala de Reuniões",
+                                        "Fepasa - Sala de Reuniões", "Sala de Treinamentos",
+                                        "Sala de Treinamentos", "Todas",
+                                        "Todas"
+                                    )
+                                )
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              Text: |-
+                                ="Sala: " & varFiltroSala
+                              Width: =175
+                              X: =If(Parent.Width < 600, 16, Parent.Width - Self.Width - 24)
+                              Y: =If(Parent.Width < 600, 76, 18)
+                        - lblFiltroPeriodoAgendaDE:
+                            Control: Label
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              FillPortions: =1
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =If(Parent.Width < 640, 18, 28)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =10
+                              Text: ="Período, de:"
+                              Width: =If(Parent.Width < 640, Parent.Width - 20, 80)
+                        - dtPickPeriodoDE:
+                            Control: ModernDatePicker
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              DefaultDate: =Today()
+                              FillPortions: =1
+                              Format: =DatePickerFormat.Short
+                              Width: =150
+                        - lblFiltroPeriodoAgendeATE:
+                            Control: Label
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              FillPortions: =1
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =If(Parent.Width < 640, 18, 28)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =10
+                              Text: ="Período, até:"
+                              Width: =If(Parent.Width < 640, Parent.Width - 20, 90)
+                        - dtPickPeriodoATE:
+                            Control: ModernDatePicker
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              DefaultDate: =Today()
+                              FillPortions: =1
+                              Format: =DatePickerFormat.Short
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =150
+                  - lblTituloPopupAgenda:
+                      Control: ModernText
+                      Properties:
+                        Color: =RGBA(38, 38, 38, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =If(Parent.Width < 600, 17, 21)
+                        Text: =Switch(varTipoAgenda, "Salas", "Agenda das salas", "Empresa", "Eventos e feriados EFE", "Minha agenda")
+                        Width: =Parent.Width - 92
+                        X: =20
+                        Y: =16
+                  - icoFecharPopupAgenda:
+                      Control: Classic/Icon
+                      Properties:
+                        AccessibleLabel: ="Fechar agenda"
+                        BorderColor: =RGBA(0, 0, 0, 1)
+                        Color: =RGBA(89, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(56, 56, 56, 1)
+                        DisabledColor: =RGBA(119, 119, 119, 1)
+                        Height: =42
+                        Icon: =Icon.Cancel
+                        OnSelect: =Set(varPopupAgenda, false)
+                        PaddingBottom: =10
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        PaddingTop: =10
+                        Tooltip: ="Fechar"
+                        Width: =42
+                        X: =Parent.Width - Self.Width - 14
+                        Y: =14

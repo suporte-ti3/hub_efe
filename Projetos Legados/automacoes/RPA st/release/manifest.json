@@ -1,0 +1,13 @@
+{
+  "app_name": "RPA Tributario - Econet",
+  "version": "0.1.1",
+  "zip_path": "Z:\\Comum\\TI\\Apps Instalação\\RPA_ST\\releases\\RPA_ST_0.1.1.zip",
+  "sha256": "8CABF5F2C7264209FB69E71591541D65505725A69F3DE792C62043F17FEA297D",
+  "mandatory": false,
+  "changelog": [
+    "Interface para usuarios",
+    "Consulta de ICMS-ST, IPI, PIS e COFINS.",
+    "Atualizacao automatica pelo launcher da rede.",
+    "Retry com f5 em caso de não carregamento da página"
+  ]
+}

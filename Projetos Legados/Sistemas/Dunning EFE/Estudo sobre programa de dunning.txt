@@ -1,0 +1,309 @@
+Estudo sobre programa de dunning ( é o processo automatizado de cobrança e recuperação de pagamentos que falharam ou estão em atraso)
+
+SISTEMAS PARA BUSCAR O FUNCIONAMENTO:
+ - Oracle Advanced Collections
+ - SAP Collections Management
+ - Pega Collections
+ - Soluções da Experian
+
+Conceitos chave da Oracle e SAP
+ - Promisse to Pay
+ - Broken Promisse
+ - Disputas
+ - Worklist
+ - Aging da divida
+ - Histórico de contato ( Conclusão do contato)
+ - Estratégias de cobrança
+ - Filas priorizadas para os cobradores
+
+POSSIVEL ARQUITETURA CONCEITUAL:
+                        ┌─────────────────────┐
+                        │        OMIE         │
+                        │ títulos / pagamentos│
+                        │ clientes / boletos  │
+                        └──────────┬──────────┘
+                                   │
+                                   ▼
+                       ┌──────────────────────┐
+                       │ ESPELHO FINANCEIRO   │
+                       │                      │
+                       │ títulos              │
+                       │ vencimentos          │
+                       │ pagamentos           │
+                       │ valores              │
+                       └──────────┬───────────┘
+                                  │
+                                  ▼
+                   ┌────────────────────────────┐
+                   │    COLLECTIONS ENGINE      │
+                   │                            │
+                   │ cliente                    │
+                   │ histórico                  │
+                   │ promessa de pagamento      │
+                   │ negociação                 │
+                   │ disputa                    │
+                   │ bloqueios                  │
+                   │ estratégia                 │
+                   │ próxima ação               │
+                   └─────────────┬──────────────┘
+                                 │
+                     ┌───────────┴───────────┐
+                     ▼                       ▼
+             AUTOMAÇÃO                 FILA HUMANA
+             mensagem                  financeiro
+             lembrete                  negociação
+             follow-up                 exceções
+                     │                       │
+                     └───────────┬───────────┘
+                                 ▼
+                          CLIENTE / CANAIS
+                                 │
+                                 ▼
+                     histórico da interação
+                                 │
+                                 ▼
+                      Collections Engine
+
+CONCEITO DE PROMISSE TO PAY:
+
+PROMESSA DE PAGAMENTO
+
+Cliente: ABC Ltda
+Data da promessa: 16/09/2026
+Data prometida: 18/09/2026
+Valor: R$ 1.400
+Títulos envolvidos:
+    #123
+    #456
+
+Status:
+    ABERTA
+
+Nessa situição COBRANÇA AUTOMÁTICA = BLOQUEADA
+
+No dia seguinte ao vencimento da promessa, o sistema consulta o Omie.
+
+Se encontrou pagamento:
+
+PROMESSA → CUMPRIDA
+CASO → RESOLVIDO
+
+Se não encontrou:
+
+PROMESSA → QUEBRADA
+CASO → REAVALIADO
+
+*ocorrência de Broken Promise*
+
+Um cliente com 65 dias de atraso pode estar:
+
+EM COBRANÇA | PROMESSA DE PAGAMENTO | EM NEGOCIAÇÃO | DÍVIDA CONTESTADA | COBRANÇA SUSPENSA MANUALMENTE | ACORDO ATIVO
+
+POSSIVEIS DIMENSOES:
+
+IDADE DA DÍVIDA
+
+7 dias
+30 dias
+60 dias
+90 dias
+
+e
+
+ESTADO DO CASO
+
+Normal
+Lembrete
+Cobrança
+Promessa
+Promessa quebrada
+Negociação
+Acordo
+Contestação
+Suspenso
+Encerrado
+
+
+
+COBRANÇA INTELIGENTE:
+
+Exemplos:
+
+Cliente A sempre paga corretamente e está cinco dias atrasado em um único honorário.
+
+Histórico:
+24 mensalidades
+23 pagas no prazo
+1 atraso atual
+
+Dívida:
+R$ 700
+5 dias
+
+Tratamento de LEMBRETE:
+
+"Olá, João. Identificamos que o honorário com vencimento em 10/09 continua em aberto. Pode ter passado despercebido. Segue novamente o boleto..."
+
+Cliente B - Poucos títulos pagos corretamente, há boletos vencidos a tempos e quebrou promessas.
+
+3 títulos abertos
+R$ 4.800
+título mais antigo: 94 dias
+4 cobranças anteriores
+2 promessas quebradas
+
+Tratamento de COBRANÇA: 
+ - Conversa direta com humano ou cobrança de robô especializado.
+
+E o Cliente C:
+
+3 títulos abertos
+
+mas
+
+ACORDO ATIVO
+próxima parcela: 25/09
+
+Tratamento de ESPERAR:
+ - NÃO COBRAR
+
+conceito de “Next Best Action”:
+ Qual a melhor próxima ação??
+A documentação da Pega descreve explicitamente decisões sobre canal, ação e tratamento, além de políticas específicas de cobrança.
+
+
+Exemplo de regra de cobrança
+
+Estratégia: COBRANCA_30_60
+
+porque:
+dias_atraso = 43
+titulos_abertos = 2
+promessa_aberta = false
+negociacao = false
+ultimo_contato > 7 dias
+
+Isso explica porque o cliente x recebeu a cobrança de forma y
+
+
+Possibilidades para IA:
+ 
+Cliente responde:
+
+Bom dia, vou conseguir pagar isso só na sexta. Pode ser?
+
+A IA poderia gerar:
+
+{
+  "intencao": "promessa_pagamento",
+  "data_prometida": "2026-09-18",
+  "confianca": 0.96
+}
+
+Outro cliente:
+
+Esse boleto está errado. Já falei com a Camila porque esse mês não deveria ter sido cobrado.
+
+IA:
+
+INTENÇÃO:
+contestação
+
+AÇÃO:
+suspender automação
+
+PRÓXIMA ETAPA:
+financeiro analisar
+
+Outro:
+
+Tem como parcelar esses três que estão atrasados?
+
+IA:
+
+INTENÇÃO:
+negociação
+
+AÇÃO:
+encaminhar financeiro
+
+CONTEXTO:
+3 títulos
+R$ 4.800
+
+--------------------------------------------------------------
+
+
+POSSIVEL VISAO GERAL DO OPERADOR FINANCEIRO:
+
+CLIENTE ABC LTDA
+
+Saldo vencido ........ R$ 6.400
+Título mais antigo ... 112 dias
+Títulos .............. 4
+
+Último pagamento ..... 19/05
+Último contato ....... 10/09
+
+Promessas:
+✓ 13/06 cumprida
+✗ 18/07 quebrada
+✗ 15/08 quebrada
+
+Resumo das conversas:
+
+"Cliente relatou dificuldades de caixa em agosto.
+Prometeu regularização em 15/08, não cumprida.
+Perguntou sobre parcelamento em 10/09."
+
+AÇÃO SUGERIDA
+
+Avaliar negociação.
+
+CONCEITO DE WORKLIST
+
+
+
+Prioridade	Cliente	  Vencido	       Mais antigo	Estado	             Próxima ação
+Alta	          ABC	  R$ 8.400		121 dias	promessa quebrada	ligar
+Alta	          XYZ	  R$ 6.200		87 dias	        negociação	        revisar
+Média	          KLM	  R$ 2.100		33 dias	        cobrança	        mensagem
+Baixa	          DEF	  R$ 700	        5 dias	        lembrete	        automático
+
+
+Esse conceito de worklist priorizada aparece tanto no SAP quanto no Oracle.
+SAP inclusive reavalia os itens da fila quando mudam promessas, disputas ou tarefas e pode reorganizá-los por prioridade.
+
+TRANSFORMANDO HISTORICO EM ATIVO
+
+
+Com alguns meses, vocês começam a descobrir coisas muito interessantes:
+
+Clientes que pagam depois do primeiro lembrete
+Clientes que normalmente atrasam 5 dias
+Clientes que sempre precisam de duas cobranças
+Clientes que prometem e cumprem
+Clientes que prometem e não cumprem
+Clientes que só respondem quando alguém liga
+Clientes que acumulam múltiplos honorários
+
+
+
+
+DEFINIR PERFIL DE RISCO COM GRANULARIDADE
+O sistema deveria trabalhar com: priorização, segmentação e tratamentos diferentes conforme comportamento e propensão.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

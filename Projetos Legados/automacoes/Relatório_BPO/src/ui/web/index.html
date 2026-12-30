@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório BPO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand-mark">▥</div>
+    <div class="brand-text"><strong>GRUPO EFE</strong><span>Automações</span></div>
+    <nav><div class="nav-item active"><span>▦</span><span>Dashboard</span></div></nav>
+    <div class="side-note">Fechamento BPO<br>Interface operacional local</div>
+  </aside>
+
+  <main>
+    <header>
+      <div><h1>Relatório BPO</h1><p>Fechamento financeiro mensal</p></div>
+      <div class="competencia-chip" id="periodoChip">Competência: —</div>
+    </header>
+
+    <section class="workflow">
+      <article class="panel">
+        <div class="panel-head"><b>1</b><span>Tipo de período</span></div>
+        <div class="panel-body mode-options">
+          <label class="mode"><input type="radio" name="modo" value="competencia" checked><span><strong>Por competência</strong><small>Seleciona um mês completo.</small></span></label>
+          <label class="mode"><input type="radio" name="modo" value="periodo"><span><strong>Por período</strong><small>Define data inicial e final.</small></span></label>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><b>2</b><span id="periodTitle">Competência</span></div>
+        <div class="panel-body">
+          <div id="competenceBlock">
+            <label class="field">Mês de competência<input id="competencia" type="month"></label>
+            <div class="hint">O sistema considera automaticamente o primeiro e o último dia do mês selecionado.</div>
+          </div>
+          <div id="periodBlock" hidden>
+            <div class="date-grid">
+              <label class="field">Data inicial<input id="dataInicial" type="date"></label>
+              <label class="field">Data final<input id="dataFinal" type="date"></label>
+            </div>
+            <div class="hint">Use esta opção quando o fechamento não corresponder a um mês completo.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><b>3</b><span>Diretório de saída</span></div>
+        <div class="panel-body directory-box">
+          <label class="field">Salvar relatório em
+            <span class="directory-row">
+              <input id="outputDirectory" type="text" readonly>
+              <button class="btn-select" id="btnDirectory">Selecionar</button>
+            </span>
+          </label>
+          <div class="hint">O arquivo Excel final será salvo nesta pasta.</div>
+        </div>
+      </article>
+
+      <article class="panel execute-panel">
+        <div class="panel-head"><b>4</b><span>Executar</span></div>
+        <div class="panel-body">
+          <button class="execute-btn" id="btnExecutar"><i>➤</i><span>Executar fechamento</span></button>
+          <div class="hint">O Excel será gerado automaticamente usando o template padrão.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi"><i>♟</i><span><small>Clientes</small><strong data-kpi="clientes">—</strong></span></div>
+      <div class="kpi"><i>◆</i><span><small>Categorias</small><strong data-kpi="categorias">—</strong></span></div>
+      <div class="kpi"><i>▥</i><span><small>Contas Correntes</small><strong data-kpi="contas_correntes">—</strong></span></div>
+      <div class="kpi"><i>⇩</i><span><small>Recebimentos</small><strong data-kpi="recebimentos">—</strong></span></div>
+      <div class="kpi"><i>⇧</i><span><small>Pagamentos</small><strong data-kpi="pagamentos">—</strong></span></div>
+      <div class="kpi"><i>⇄</i><span><small>Movimentos</small><strong data-kpi="movimentos">—</strong></span></div>
+      <div class="kpi saldo"><i>R$</i><span><small>Saldo</small><strong data-kpi="saldo">—</strong></span></div>
+    </section>
+
+    <section class="lower">
+      <article class="panel progress-card">
+        <div class="panel-head"><span>◈</span><span>Progresso da execução</span></div>
+        <div class="panel-body">
+          <div class="progress-top">
+            <span class="progress-label">Andamento geral</span>
+            <strong class="progress-percent" id="progressPercent">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="current-process">
+            <small>Processo atual</small>
+            <strong id="currentProcess">Aguardando início</strong>
+          </div>
+          <div class="progress-status">
+            <span class="status-light" id="statusLight"></span>
+            <span id="statusText">Pronto para executar</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel preview">
+        <div class="panel-head"><span>◉</span><span>Prévia do relatório</span></div>
+        <div class="panel-body">
+          <div class="tabs">
+            <button class="tab active" data-tab="recebimentos">Recebimentos</button>
+            <button class="tab" data-tab="pagamentos">Pagamentos</button>
+            <button class="tab" data-tab="faturamento">Faturamento</button>
+            <button class="tab" data-tab="boletos">Boletos</button>
+          </div>
+          <div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+          <div class="empty" id="emptyPreview">Os dados aparecerão aqui durante a execução.</div>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<dialog id="errorDialog">
+  <h2>Erro no fechamento</h2><p id="errorMessage"></p>
+  <details><summary>Detalhes técnicos</summary><pre id="errorDetails"></pre></details>
+  <button onclick="this.closest('dialog').close()">Fechar</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

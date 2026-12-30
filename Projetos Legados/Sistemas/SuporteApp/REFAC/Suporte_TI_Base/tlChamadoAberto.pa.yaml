@@ -1,0 +1,128 @@
+Screens:
+  tlChamadoAberto:
+    Properties:
+      Fill: =RGBA(204, 228, 246, 0.28)
+      Height: |-
+        =App.Height
+
+        // Max(App.Height; App.MinScreenHeight)
+      ImagePosition: =ImagePosition.Center
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - ctExito(Antigo):
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.ExtraBold
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =494
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Visible: =false
+            Width: =372
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =124
+          Children:
+            - Circle1:
+                Control: Circle
+                Properties:
+                  BorderColor: =RGBA(245, 245, 245, 1)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledFill: =RGBA(54, 176, 75, 1)
+                  Fill: =RGBA(54, 176, 75, 1)
+                  Height: =132
+                  HoverFill: =RGBA(54, 176, 75, 1)
+                  PressedFill: =RGBA(54, 176, 75, 1)
+                  Visible: =false
+                  Width: =136
+                  X: =124
+                  Y: =67
+            - Icon4:
+                Control: Classic/Icon
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                  DisabledColor: =RGBA(255, 255, 255, 1)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =0
+                  Height: =88
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Icon: =Icon.Check
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(16, 110, 190, 1)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  Visible: =false
+                  Width: =116
+                  X: =134
+                  Y: =89
+            - Label3:
+                Control: Label
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Bold
+                  Height: =46
+                  Size: =15
+                  Text: ="Chamado enviado com sucesso!"
+                  Visible: =false
+                  Width: =318
+                  X: =33
+                  Y: =227
+      - TimerChamadoAbertoSucesso:
+          Control: Timer
+          Properties:
+            AutoStart: =true
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Duration: =3000
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: =Navigate(tlBoaVindas, ScreenTransition.Fade)
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Visible: =false
+            X: =165
+            Y: =45
+      - imgChamadoAberto:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Height: |-
+              =
+              Parent.Height
+              // 768
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverFill: =RGBA(0, 0, 0, 0)
+            Image: =imgChamadoAberto_1
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Width: |-
+              =
+              Parent.Width
+              // 1366
+            X: =(Parent.Width - Self.Width) / 2

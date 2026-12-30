@@ -1,0 +1,37 @@
+App:
+  Properties:
+    OnStart: |
+      =Set(varUsuarioAtual, User().Email);
+
+      Set(
+          isAdmin,
+          varUsuarioAtual in [
+              "felipe@grupoefe.com.br",
+              "michele@grupoefe.com.br",
+              "rodolfo@grupoefe.com.br",
+              "suporte.ti@grupoefe.com.br",
+              "suporte.ti1@grupoefe.com.br",
+              "suporte.ti2@grupoefe.com.br",
+              "suporte.ti3@grupoefe.com.br"
+          ]
+      );
+
+      Set(
+          varTemaEFE,
+          {
+              Vinho: RGBA(89, 0, 0, 1),
+              Primaria: RGBA(164, 38, 44, 1),
+              Bordo: RGBA(143, 30, 30, 1),
+              Fundo: RGBA(234, 234, 234, 1),
+              Card: RGBA(255, 255, 255, 1),
+              FundoSuave: RGBA(250, 244, 244, 1),
+              Titulo: RGBA(25, 25, 25, 1),
+              Texto: RGBA(51, 51, 51, 1),
+              TextoSecundario: RGBA(119, 119, 119, 1),
+              Borda: RGBA(232, 215, 215, 1)
+          }
+      )
+
+    SizeBreakpoints: =[600, 900, 1200]
+    StartScreen: =tlBoaVindas
+    Theme: =PowerAppsTheme

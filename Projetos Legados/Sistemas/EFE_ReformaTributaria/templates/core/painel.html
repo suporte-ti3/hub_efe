@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Painel | EFE Reforma Tributária{% endblock %}
+{% block conteudo %}
+<div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+  <div><h1>Painel</h1><p class="muted">Suas empresas e o andamento de cada diagnóstico.</p></div>
+  <a class="btn" style="margin-left:auto" href="{% url 'empresa_nova' %}">Nova empresa</a>
+</div>
+
+<div class="grid g2" style="margin-top:1.2rem">
+  {% for e in empresas %}
+  <article class="panel">
+    <h3>{{ e.razao_social }}</h3>
+    <p class="muted">{{ e.cnpj|default:"CNPJ não informado" }} · {{ e.cidade }}{% if e.estado %}/{{ e.estado }}{% endif %}</p>
+    <span class="badge">{{ e.get_status_display }}</span>
+    {% if e.questionario %}
+      <div class="progress" style="margin-top:.7rem"><i style="width:{% widthratio e.questionario.etapa_atual 6 100 %}%"></i></div>
+      <p class="muted">Etapa {{ e.questionario.etapa_atual }} de 6{% if e.questionario.concluido %} · concluído{% endif %}</p>
+    {% endif %}
+    <p style="margin-top:.6rem">
+      <a class="btn" href="{% url 'questionario' e.id %}">{% if e.questionario.concluido %}Revisar{% else %}Continuar{% endif %} questionário</a>
+      {% if e.questionario.concluido %}<a class="btn sec" href="{% url 'diagnostico' e.id %}">Ver diagnóstico</a>{% endif %}
+      <a class="btn ghost" href="{% url 'empresa_editar' e.id %}">Editar empresa</a>
+    </p>
+  </article>
+  {% empty %}
+  <div class="panel"><h3>Nenhuma empresa cadastrada</h3><p class="muted">Cadastre sua empresa para iniciar o diagnóstico.</p><a class="btn" href="{% url 'empresa_nova' %}">Cadastrar empresa</a></div>
+  {% endfor %}
+</div>
+{% endblock %}

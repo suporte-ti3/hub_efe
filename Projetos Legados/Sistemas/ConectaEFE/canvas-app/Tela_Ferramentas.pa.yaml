@@ -1,0 +1,264 @@
+Screens:
+  Tela_Ferramentas:
+    Properties:
+      Fill: =RGBA(234, 234, 234, 1)
+      LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+    Children:
+      - ctRoot_1:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =If(App.Width < 600, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+            RadiusBottomLeft: =0
+            Width: =Parent.Width
+          Children:
+            - cmpMenuLateral_3:
+                Control: CanvasComponent
+                ComponentName: cmpMenuLateral
+                Properties:
+                  Height: =If(App.Width < 600, 72, Parent.Height)
+                  LayoutMinHeight: =If(App.Width < 600, 72, 0)
+                  LayoutMinWidth: =If(App.Width < 600, 72, 76)
+                  MenuAtivo: ="Ferramentas"
+                  OnSelectCentral: =Navigate(Tela_Central, ScreenTransition.Fade)
+                  OnSelectComunicados: =Navigate(Tela_Radar, ScreenTransition.Fade)
+                  OnSelectDocumentos: =Navigate(Tela_BI, ScreenTransition.Fade)
+                  OnSelectFerramentas: =Navigate(Tela_Ferramentas, ScreenTransition.Fade)
+                  OnSelectInicio: =Navigate(Tela_Inicial, ScreenTransition.Fade)
+                  OnSelectOnboarding: =Navigate(Tela_Onboarding, ScreenTransition.Fade)
+                  Width: =If(App.Width < 600, Parent.Width, If(App.Width < 900, 76, If(App.Width < 1200, 220, 280)))
+            - ctOptions_1:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Height: =If(App.Width < 600, Parent.Height - cmpMenuLateral_3.Height, Parent.Height)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =If(App.Width < 600, 12, If(App.Width < 900, 16, 20))
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingLeft: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingRight: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingTop: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  Width: =If(App.Width < 600, Parent.Width, Parent.Width - cmpMenuLateral_3.Width)
+                Children:
+                  - cmpTlHeader_1:
+                      Control: CanvasComponent
+                      ComponentName: cmpTlHeader
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =If(App.Width < 600, 96, If(App.Height < 700, 96, 120))
+                        LayoutMinWidth: =200
+                        Subtitulo: ="Sistemas e ultilidades gerais usados no dia a dia!"
+                        Titulo: ="Ferramentas"
+                        Width: =Parent.Width
+                  - ctExplorar_1:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.ExtraBold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =56 + RoundUp(CountIf(cmpButton_2.ItemsBotoes, Visivel) / Max(1, cmpButton_2.QtdColunas), 0) * (cmpButton_2.AlturaBotao + cmpButton_2.Lacunas) + 14
+                        LayoutMinHeight: =310
+                        LayoutMinWidth: =100
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =Min(1280, Parent.Width)
+                      Children:
+                        - cmpButton_2:
+                            Control: CanvasComponent
+                            ComponentName: cmpButton
+                            Properties:
+                              AlturaBotao: =If(Parent.Width < 420, 112, If(Parent.Width < 600, 108, If(Parent.Width < 900, 102, 98)))
+                              Height: =Parent.Height
+                              ItemsBotoes: |-
+                                =Table(
+                                    {
+                                        Ordem: 1,
+                                        Chave: "Dominio",
+                                        Texto: "Domínio",
+                                        Subtexto: "Solução contábil e financeira.",
+                                        Icone: Icon.ComputerDesktop,
+                                        TipoAcao: "Link",
+                                        Destino: "https://www.dominioweb.com.br/",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 2,
+                                        Chave: "TOTVS",
+                                        Texto: "TOTVS",
+                                        Subtexto: "Sistema de gestão ERP TOTVS.",
+                                        Icone: Icon.Items,
+                                        TipoAcao: "Link",
+                                        Destino: "https://totvs.rac.totvs.app/totvs.rac/Account/Login?ReturnUrl=%2Ftotvs.rac%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Drac_oidc%26redirect_uri%3Dhttps%253A%252F%252Ftotvs.rac.totvs.app%252Ftotvs.rac%252Fauth-callback%26response_type%3Dcode%2520id_token%2520token%26scope%3Dopenid%2520profile%2520email%2520authorization_api%2520offline_access%26state%3De66eb517bc1c4bb194d94001fb90ff95%26nonce%3De3a664ee88ce4e4f97d8271683777f50",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 3,
+                                        Chave: "Omie",
+                                        Texto: "Omie",
+                                        Subtexto: "Sistema de gestão ERP OMIE.",
+                                        Icone: Icon.AddLibrary,
+                                        TipoAcao: "Link",
+                                        Destino: "https://app.omie.com.br/login/",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 4,
+                                        Chave: "Onvio",
+                                        Texto: "Onvio",
+                                        Subtexto: "Conexão com o cliente e envio de arquivos.",
+                                        Icone: Icon.Laptop,
+                                        TipoAcao: "Link",
+                                        Destino: "https://onvio.com.br/login/#/",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 5,
+                                        Chave: "Sieg",
+                                        Texto: "Sieg",
+                                        Subtexto: "Automação e gestão de documentos fiscais.",
+                                        Icone: Icon.Currency,
+                                        TipoAcao: "Link",
+                                        Destino: "https://auth.sieg.com/login?ReturnUrl=https%3a%2f%2fhub.sieg.com%2fdefault.aspx",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 6,
+                                        Chave: "Gestta",
+                                        Texto: "Gestta",
+                                        Subtexto: "Gestão de tarefas onvio.",
+                                        Icone: Icon.Clock,
+                                        TipoAcao: "Link",
+                                        Destino: "https://app.gestta.com.br/dashboard-v2/",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 7,
+                                        Chave: "Startup",
+                                        Texto: "Startup",
+                                        Subtexto: "Gerenciamento de proposta de clientes.",
+                                        Icone: Icon.Waffle,
+                                        TipoAcao: "SemAcao",
+                                        Destino: "",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 8,
+                                        Chave: "SistemaNCs",
+                                        Texto: "Sistema de NCs",
+                                        Subtexto: "Acesse o sistema de não conformidades.",
+                                        Icone: Icon.Warning,
+                                        TipoAcao: "Link",
+                                        Destino: "https://qualidade.gravitec.com.br/usuarios/login/?next=/nao_conformidades/",
+                                        Visivel: true
+                                    }
+                                )
+                              Lacunas: =If(Parent.Width < 600, 8, 10)
+                              MostrarTitulo: =true
+                              OnSelecionar: |-
+                                =Switch(
+                                    cmpButton_2.ItemSelecionado.TipoAcao,
+
+                                    "Link",
+                                    Launch(cmpButton_2.ItemSelecionado.Destino),
+
+                                    "SemAcao",
+                                    Notify(
+                                        "Ação ainda não configurada para: " & cmpButton_2.ItemSelecionado.Texto,
+                                        NotificationType.Information
+                                    ),
+
+                                    Notify(
+                                        "Tipo de ação não configurado: " & cmpButton_2.ItemSelecionado.TipoAcao,
+                                        NotificationType.Warning
+                                    )
+                                )
+                              QtdColunas: =If(Parent.Width < 520, 1, If(Parent.Width < 820, 2, If(Parent.Width < 1120, 3, 4)))
+                              Titulo: ="|Ferramentas:"
+                              Width: =Parent.Width
+                  - ctBtnsConsultoria:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.ExtraBold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =56 + RoundUp(CountIf(cmpBtnsConsultoria.ItemsBotoes, Visivel) / Max(1, cmpBtnsConsultoria.QtdColunas), 0) * (cmpBtnsConsultoria.AlturaBotao + cmpBtnsConsultoria.Lacunas) + 14
+                        LayoutMinHeight: =150
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =Min(1280, Parent.Width)
+                      Children:
+                        - cmpBtnsConsultoria:
+                            Control: CanvasComponent
+                            ComponentName: cmpButton
+                            Properties:
+                              AlturaBotao: =If(Parent.Width < 420, 112, If(Parent.Width < 600, 108, If(Parent.Width < 900, 102, 98)))
+                              Height: =Parent.Height
+                              ItemsBotoes: |-
+                                =Table(
+                                    {
+                                        Ordem: 1,
+                                        Chave: "Fiscodata",
+                                        Texto: "Fiscodata",
+                                        Subtexto: "Regimes tributários e previdenciários.",
+                                        Icone: Icon.Globe,
+                                        TipoAcao: "Link",
+                                        Destino: "https://www.fiscodata.com.br/produtos/index/pg/%2B",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 2,
+                                        Chave: "IOB",
+                                        Texto: "IOB",
+                                        Subtexto: "Consultoria contábil, tributária e trabalhista.",
+                                        Icone: Icon.Journal,
+                                        TipoAcao: "Link",
+                                        Destino: "https://www.iobonline.com.br/",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 4,
+                                        Chave: "Econet",
+                                        Texto: "Econet",
+                                        Subtexto: "Portal de consulta fiscal e contábil",
+                                        Icone: Icon.Edit,
+                                        TipoAcao: "Link",
+                                        Destino: "https://www.econeteditora.com.br/",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 4,
+                                        Chave: "CEFIS",
+                                        Texto: "CEFIS",
+                                        Subtexto: "Cursos disponibilizados pela EFE.",
+                                        Icone: Icon.Edit,
+                                        TipoAcao: "Link",
+                                        Destino: "https://cefis.com.br/",
+                                        Visivel: true
+                                    }
+                                )
+                              Lacunas: =If(Parent.Width < 600, 8, 10)
+                              MostrarTitulo: =true
+                              OnSelecionar: |-
+                                =If(
+                                    cmpBtnsConsultoria.ItemSelecionado.TipoAcao = "Link",
+                                    Launch(cmpBtnsConsultoria.ItemSelecionado.Destino),
+                                    Notify(
+                                        "Você clicou em: " & cmpBtnsConsultoria.ItemSelecionado.Texto,
+                                        NotificationType.Success
+                                    )
+                                )
+                              QtdColunas: =If(Parent.Width < 520, 1, If(Parent.Width < 820, 2, If(Parent.Width < 1120, 3, 4)))
+                              Titulo: ="|Consultorias:"
+                              Width: =Parent.Width

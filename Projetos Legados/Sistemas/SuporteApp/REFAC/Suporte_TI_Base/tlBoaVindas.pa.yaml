@@ -1,0 +1,1002 @@
+Screens:
+  tlBoaVindas:
+    Properties:
+      Fill: =RGBA(204, 228, 246, 0.28)
+      ImagePosition: =ImagePosition.Center
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: |-
+        =Set(
+            varResumoTickets,
+            GET_TicketsResumo.Run()
+        )
+    Children:
+      - ctBoasVindas:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.ExtraBold
+            Fill: =RGBA(225, 239, 250, 1)
+            Height: |
+              = Parent.Height * 0.85
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =7
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =15
+            PaddingTop: =15
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Width: =App.Width*0.27
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - imgPerfil:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0, 120, 212, 1)
+                  BorderThickness: =2
+                  DisabledBorderColor: =RGBA(0, 108, 191, 1)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =4
+                  Height: =Self.Width
+                  HoverBorderColor: =RGBA(0, 108, 191, 1)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Image: =User().Image
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  PressedBorderColor: =RGBA(0, 108, 191, 1)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  RadiusBottomLeft: =100
+                  RadiusBottomRight: =100
+                  RadiusTopLeft: =100
+                  RadiusTopRight: =100
+                  TabIndex: =23
+                  Y: =
+            - ctOla:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =45
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Width: |-
+                    =If(
+                        App.Height < 600,
+                        ctBoasVindas.Width * 0.50,
+                        ctBoasVindas.Width * 0.75
+                    )
+                Children:
+                  - labelSetor:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.Dotted
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =19
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =12
+                        Text: |-
+                          ="Setor: "& UsuáriosdoOffice365.MyProfile().Department
+                        VerticalAlign: =VerticalAlign.Top
+                        Width: =Parent.Width
+                        Y: =labelSetor.Height
+                  - labelSaudações:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.Dotted
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        Height: =22
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: =User().FullName
+                        VerticalAlign: =VerticalAlign.Top
+                        Width: =Parent.Width
+            - ctAbrirTicket:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.Semibold
+                  Fill: =RGBA(58, 134, 255, 1)
+                  FillPortions: =0
+                  Height: |
+                    =If(
+                        App.Height < 600,
+                        40,
+                        60
+                    )
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+                  Width: =ctBoasVindas.Width * 0.8
+                  X: =(ctBoasVindas.Width - Self.Width) / 2
+                  Y: =labelSetor.Y + labelSetor.Height + 24
+                Children:
+                  - Icon3:
+                      Control: Classic/Icon
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =Self.Width
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.AddLibrary
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: |+
+                          =If(
+                              App.Height < 600,
+                              20,
+                              30
+                          )
+
+                        X: =15
+                        Y: |+
+                          =If(
+                              App.Height < 600,
+                              btnAbrirTicket.Y + 10,
+                              15
+                          )
+
+                  - btnAbrirTicket:
+                      Control: Classic/Button
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(255, 255, 255, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        Fill: =RGBA(0, 0, 0, 0)
+                        Font: =Font.'Segoe UI'
+                        Height: =Parent.Height
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(230, 230, 230, 1)
+                        HoverFill: =RGBA(14, 99, 173, 0.2)
+                        OnSelect: =Navigate(tlEnviarTicket, ScreenTransition.Fade)
+                        PaddingLeft: =10
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(14, 99, 173, 0.25)
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Size: |+
+                          =If(
+                              App.Height < 600,
+                              12,
+                              15
+                          )
+
+                        Text: ="Abrir ticket"
+                        Width: =Parent.Width
+                        X: =
+                        Y: =
+            - ctTickets:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.Semibold
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =ctAbrirTicket.Height
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+                  Width: =ctAbrirTicket.Width
+                  X: =ctAbrirTicket.X
+                  Y: =ctAbrirTicket.Y + ctAbrirTicket.Height + 12
+                Children:
+                  - Icon5:
+                      Control: Classic/Icon
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 120, 212, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =Self.Width
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.ListScrollWatchlist
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =Icon3.Width
+                        X: =13
+                        Y: =Icon3.Y
+                  - btnTickets_1:
+                      Control: Classic/Button
+                      Properties:
+                        BorderColor: =RGBA(58, 134, 255, 0.4)
+                        BorderThickness: =1
+                        Color: =RGBA(58, 134, 255, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        Fill: =RGBA(0, 0, 0, 0)
+                        Font: =Font.'Segoe UI'
+                        Height: =Parent.Height
+                        HoverBorderColor: =RGBA(58, 134, 255, 0.4)
+                        HoverColor: =RGBA(58, 134, 255, 1)
+                        HoverFill: =RGBA(58, 134, 255, 0.06)
+                        OnSelect: |+
+                          =// Navega pra tela certa
+                          If(
+                              isAdmin,
+                              Navigate(tlTicketsAdmin, ScreenTransition.Fade),
+                              Navigate(tlTicketsUser, ScreenTransition.Fade)
+                          );
+
+
+                          // Define usuário atual
+
+                          Set(varFiltroStatus, "Abertos");
+
+                        PressedBorderColor: =RGBA(58, 134, 255, 0.4)
+                        PressedColor: =RGBA(58, 134, 255, 1)
+                        PressedFill: =RGBA(58, 134, 255, 0.07)
+                        Size: =btnAbrirTicket.Size
+                        Text: =If(isAdmin, "Tickets", "Meus tickets")
+                        Width: =ctAbrirTicket.Width
+            - ctDashboard:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.Semibold
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =ctAbrirTicket.Height
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+                  Width: =ctAbrirTicket.Width
+                  X: =ctAbrirTicket.X
+                  Y: =ctTickets.Y + ctTickets.Height + 12
+                Children:
+                  - Icon5_1:
+                      Control: Classic/Icon
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 120, 212, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =Self.Width
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.TrendingUpwards
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =Icon3.Width
+                        X: =13
+                        Y: =Icon3.Y
+                  - btnTickets_2:
+                      Control: Classic/Button
+                      Properties:
+                        BorderColor: =RGBA(58, 134, 255, 0.4)
+                        BorderThickness: =1
+                        Color: =RGBA(58, 134, 255, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        Fill: =RGBA(0, 0, 0, 0)
+                        Font: =Font.'Segoe UI'
+                        Height: =Parent.Height
+                        HoverBorderColor: =RGBA(58, 134, 255, 0.4)
+                        HoverColor: =RGBA(58, 134, 255, 1)
+                        HoverFill: =RGBA(58, 134, 255, 0.06)
+                        OnSelect: |
+                          =Navigate(tlDashboard, ScreenTransition.CoverRight);
+                        PressedBorderColor: =RGBA(58, 134, 255, 0.4)
+                        PressedColor: =RGBA(58, 134, 255, 1)
+                        PressedFill: =RGBA(58, 134, 255, 0.07)
+                        Size: =btnAbrirTicket.Size
+                        Text: ="Dashboard"
+                        Width: =Parent.Width
+            - ctRootNmrTickets:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =RGBA(58, 134, 255, 0.4)
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.Semibold
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =ctAbrirTicket.Height*4
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+                  Width: =ctAbrirTicket.Width+(ctAbrirTicket.Width*0.08)
+                  X: =40
+                  Y: =40
+                Children:
+                  - ctOrgNmrTickets:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Height: =Parent.Height
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =5
+                        PaddingBottom: =11
+                        PaddingLeft: =11
+                        PaddingRight: =11
+                        PaddingTop: =11
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        Width: =Parent.Width
+                      Children:
+                        - ctTitNmrTickets:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =28
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =Parent.Width-Parent.PaddingLeft-Parent.PaddingRight
+                            Children:
+                              - ctLeftTitNmrTickets:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    DropShadow: =DropShadow.None
+                                    Height: =Parent.Height
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =5
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =50
+                                    X: =177
+                                  Children:
+                                    - icnNmrTickets:
+                                        Control: Classic/Icon
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          Color: =RGBA(0, 120, 212, 1)
+                                          DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                          DisabledColor: =RGBA(225, 223, 221, 1)
+                                          DisabledFill: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderThickness: =4
+                                          Height: =Self.Width
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(16, 110, 190, 1)
+                                          HoverFill: =RGBA(0, 0, 0, 0)
+                                          Icon: =Icon.Information
+                                          OnSelect: =
+                                          PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                          PressedColor: =RGBA(16, 110, 190, 1)
+                                          PressedFill: =RGBA(0, 0, 0, 0)
+                                          Width: =21
+                                          X: =40
+                                          Y: =(Parent.Height-Self.Height)/2
+                                    - ctLeftLblTitNmrTickets:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.SetByContainer
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =35
+                                        Children:
+                                          - lblChamadosNmrTickets:
+                                              Control: Label
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =15
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                LineHeight: =1
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =11
+                                                Text: ="Chamados"
+                                          - lclAcompanheNmrTickets:
+                                              Control: Label
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(145, 143, 141, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =8
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =7
+                                                Text: ="Acompanhe seus chamados"
+                                                X: =
+                                                Y: =Parent.Height-lblChamadosNmrTickets.Height
+                              - ctRightTitNmrTickets:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =Parent.Height
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =40
+                                  Children:
+                                    - ctTotalNmrTickets:
+                                        Control: GroupContainer
+                                        Variant: ManualLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          DropShadow: =DropShadow.None
+                                          Fill: =RGBA(204, 228, 246, 1)
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          RadiusBottomLeft: =22
+                                          RadiusBottomRight: =22
+                                          RadiusTopLeft: =22
+                                          RadiusTopRight: =22
+                                          Width: =Parent.Width*0.625
+                                        Children:
+                                          - lblTotalNmrTickets_INT:
+                                              Control: Label
+                                              Properties:
+                                                Align: =Align.Center
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(0, 108, 191, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =Parent.Height
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =12
+                                                Text: =varResumoTickets.abertos+varResumoTickets.pausados
+                                                Width: =Parent.Width
+                                    - lblTotalNmrTickets_TXT:
+                                        Control: Label
+                                        Properties:
+                                          Align: =Align.Center
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          FocusedBorderThickness: =4
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =8
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =7
+                                          Text: ="Total"
+                                          Width: =Parent.Width
+                              - Icon6:
+                                  Control: Classic/Icon
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(0, 120, 212, 1)
+                                    DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                    DisabledColor: =RGBA(225, 223, 221, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    Height: =25
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(16, 110, 190, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.Reload
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: =
+                                    PaddingLeft: =3
+                                    PaddingRight: =3
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(16, 110, 190, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =25
+                        - ctNmrTickets:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =Parent.Height-ctTitNmrTickets.Height-Parent.PaddingBottom-Parent.PaddingTop-Parent.LayoutGap
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =7
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMaxWidth: =Parent.Width-Parent.PaddingLeft-Parent.PaddingRight-70
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =16
+                              PaddingBottom: =3
+                              PaddingLeft: =3
+                              PaddingRight: =3
+                              PaddingTop: =3
+                              Width: =Parent.Width-Parent.PaddingLeft-Parent.PaddingRight
+                            Children:
+                              - ctRootNmrTicketsOpn:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    BorderColor: =RGBA(0, 108, 191, 1)
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    Fill: =RGBA(204, 228, 246, 0.64)
+                                    Height: =Parent.Height-5
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Width: =0
+                                  Children:
+                                    - ctTitNmrTicketsOpn:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.SetByContainer
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =19
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =5
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Width: =Parent.Width
+                                        Children:
+                                          - icnTitNmrTicketsOpn:
+                                              Control: Classic/Icon
+                                              Properties:
+                                                AutoDisableOnSelect: =false
+                                                BorderColor: =RGBA(102, 174, 229, 1)
+                                                Color: =RGBA(0, 120, 212, 1)
+                                                DisabledBorderColor: =RGBA(102, 174, 229, 1)
+                                                DisabledColor: =RGBA(102, 174, 229, 1)
+                                                DisabledFill: =RGBA(102, 174, 229, 1)
+                                                DisplayMode: =DisplayMode.View
+                                                FocusedBorderColor: =
+                                                FocusedBorderThickness: =0
+                                                Height: =15
+                                                HoverBorderColor: =RGBA(102, 174, 229, 1)
+                                                HoverColor: =RGBA(102, 174, 229, 1)
+                                                HoverFill: =RGBA(0, 0, 0, 0)
+                                                Icon: =Icon.ListScrollWatchlist
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                                PressedColor: =RGBA(16, 110, 190, 1)
+                                                PressedFill: =RGBA(0, 0, 0, 0)
+                                                Width: =Self.Height
+                                          - lblTitNmrTicketsOpn:
+                                              Control: Label
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(0, 108, 191, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Bold
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =8
+                                                Text: ="Abertos"
+                                                Width: =40
+                                    - DivisorNmrTicketsOpn:
+                                        Control: Rectangle
+                                        Properties:
+                                          BorderColor: =RGBA(102, 174, 229, 1)
+                                          BorderStyle: =BorderStyle.Dotted
+                                          BorderThickness: =1
+                                          DisabledFill: =RGBA(161, 159, 157, 1)
+                                          Fill: =RGBA(0, 120, 212, 1)
+                                          FocusedBorderThickness: =4
+                                          Height: =0.7
+                                          HoverFill: =RGBA(0, 120, 212, 1)
+                                          PressedFill: =RGBA(0, 120, 212, 1)
+                                          Width: =Parent.Width
+                                          X: =40
+                                          Y: =40
+                                    - ctNmrTickesOpn:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.SetByContainer
+                                          DropShadow: =DropShadow.None
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =16
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblNmrTickesOpn:
+                                              Control: Label
+                                              Properties:
+                                                Align: =Align.Center
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Color: =RGBA(5, 155, 255, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                DisplayMode: =DisplayMode.View
+                                                FillPortions: =1
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Bold
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =27
+                                                Text: =varResumoTickets.abertos
+                                                Width: =Parent.Width
+                                          - lblTickesOpn:
+                                              Control: Label
+                                              Properties:
+                                                Align: =Align.Center
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(5, 155, 255, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =25
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =10
+                                                Text: ="Tickets abertos"
+                                                VerticalAlign: =VerticalAlign.Top
+                                                Width: =Parent.Width
+                                                Wrap: =false
+                              - ctRootNmrTicketsPause:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.SetByContainer
+                                    BorderColor: =RGBA(246, 88, 16, 1)
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    Fill: =RGBA(253, 222, 207, 0.91)
+                                    Height: =Parent.Height-5
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Width: =0
+                                  Children:
+                                    - ctTitNmrTicketsPause:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.SetByContainer
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =19
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =5
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Width: =Parent.Width
+                                        Children:
+                                          - Icon2_1:
+                                              Control: Classic/Icon
+                                              Properties:
+                                                AutoDisableOnSelect: =false
+                                                BorderColor: =RGBA(102, 174, 229, 1)
+                                                Color: =RGBA(221, 79, 14, 1)
+                                                DisabledBorderColor: =RGBA(102, 174, 229, 1)
+                                                DisabledColor: =RGBA(102, 174, 229, 1)
+                                                DisabledFill: =RGBA(102, 174, 229, 1)
+                                                DisplayMode: =DisplayMode.View
+                                                FocusedBorderColor: =
+                                                FocusedBorderThickness: =0
+                                                Height: =15
+                                                HoverBorderColor: =RGBA(102, 174, 229, 1)
+                                                HoverColor: =RGBA(102, 174, 229, 1)
+                                                HoverFill: =RGBA(0, 0, 0, 0)
+                                                Icon: =Icon.Clock
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                                PressedColor: =RGBA(16, 110, 190, 1)
+                                                PressedFill: =RGBA(0, 0, 0, 0)
+                                                Width: =Self.Height
+                                          - Label1_1:
+                                              Control: Label
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(221, 79, 14, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Bold
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =8
+                                                Text: ="Pausados"
+                                                Width: =48
+                                    - DivisorNmrTicketsPause:
+                                        Control: Rectangle
+                                        Properties:
+                                          BorderColor: =RGBA(246, 88, 16, 1)
+                                          BorderStyle: =BorderStyle.Dotted
+                                          BorderThickness: =1
+                                          DisabledFill: =RGBA(161, 159, 157, 1)
+                                          Fill: =RGBA(0, 120, 212, 1)
+                                          FocusedBorderThickness: =4
+                                          Height: =0.7
+                                          HoverFill: =RGBA(0, 120, 212, 1)
+                                          PressedFill: =RGBA(0, 120, 212, 1)
+                                          Width: =Parent.Width
+                                          X: =40
+                                          Y: =40
+                                    - ctNmrTicketsPause:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.SetByContainer
+                                          DropShadow: =DropShadow.None
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =16
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblNmrTickesPause:
+                                              Control: Label
+                                              Properties:
+                                                Align: =Align.Center
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Color: =RGBA(221, 79, 14, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                DisplayMode: =DisplayMode.View
+                                                FillPortions: =1
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Bold
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =27
+                                                Text: =varResumoTickets.pausados
+                                                Width: =Parent.Width
+                                          - lblTickesPause:
+                                              Control: Label
+                                              Properties:
+                                                Align: =Align.Center
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(221, 79, 14, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =25
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =10
+                                                Text: ="Tickets pausados"
+                                                VerticalAlign: =VerticalAlign.Top
+                                                Width: =Parent.Width
+                                                Wrap: =false
+      - tlLoading:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =App.Height
+            Visible: =//If(timLoader.Value/1000 >5,5;false;true) true
+            Width: =App.Width
+          Children:
+            - timLoader:
+                Control: Timer
+                Properties:
+                  AutoStart: =true
+                  BorderColor: =RGBA(0, 120, 212, 1)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(242, 242, 241, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  DisplayMode: =DisplayMode.View
+                  Duration: =10000
+                  Fill: =RGBA(0, 120, 212, 1)
+                  Font: =Font.'Segoe UI'
+                  HoverBorderColor: =RGBA(16, 110, 190, 1)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(16, 110, 190, 1)
+                  PressedBorderColor: =RGBA(16, 110, 190, 1)
+                  PressedColor: =RGBA(255, 255, 255, 1)
+                  PressedFill: =RGBA(16, 110, 190, 1)
+                  Visible: =false
+            - gifLoading:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =4
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Image: ='loading-loader'
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  X: |
+                    =((tlBoaVindas.Width-Self.Width)/2)
+                  Y: |
+                    =((tlBoaVindas.Height-Self.Height)/2)
+            - Label2:
+                Control: Label
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Bold
+                  Height: =44
+                  Size: =20
+                  Text: ="Carregando..."
+                  Width: =319
+                  X: =(tlBoaVindas.Width-Self.Width)/2
+                  Y: =((tlBoaVindas.Height-Self.Height)/2)-50

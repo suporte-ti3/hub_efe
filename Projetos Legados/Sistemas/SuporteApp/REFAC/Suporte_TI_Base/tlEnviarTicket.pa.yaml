@@ -1,0 +1,785 @@
+Screens:
+  tlEnviarTicket:
+    Properties:
+      Fill: =RGBA(204, 228, 246, 0.28)
+      ImagePosition: =ImagePosition.Center
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - ctFormulario:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.ExtraBold
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: |
+              =Min(720, Parent.Height * 0.9)
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =20
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            PaddingBottom: =30
+            PaddingTop: =20
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Width: =Min(520, Parent.Width * If(App.Width < 600, 0.95, 0.6))
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - ctTitulo:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =50
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  X: =40
+                  Y: =40
+                Children:
+                  - IconSetaVoltar:
+                      Control: Classic/Icon
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 120, 212, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =Self.Width
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.ArrowLeft
+                        OnSelect: =Navigate(tlBoaVindas, ScreenTransition.UnCoverRight)
+                        PaddingLeft: =10
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =If(App.Width < 600, 50, 64)
+                        X: =228
+                        Y: =63
+                  - lblAbrirTicket:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(58, 134, 255, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        PaddingLeft: =0
+                        PaddingRight: =If(App.Height > 700, 20, 10)
+                        Size: =24
+                        Text: ="Abrir ticket"
+                        Width: =If(App.Width > 600, Parent.Width * 0.8, Parent.Width * 0.7)
+                        X: =(Parent.Width - Self.Width) / 2
+            - ctFormularioAbrirTicket:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  FillPortions: =1.5
+                  Height: =Parent.Height - Self.Y - ctEnviar.Height - 16
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: |
+                    =0
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =0
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingTop: |-
+                    =If(
+                        App.Height < 600,
+                        340,
+                        If(App.Height < 700,
+                        300,
+                        300
+                        )
+                    )
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Width: =Parent.Width * 0.9
+                  Y: =lblAbrirTicket.Y + lblAbrirTicket.Height + 12
+                Children:
+                  - Rectangle1:
+                      Control: Rectangle
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        Fill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =120
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                  - ctNomeEnviarTicket:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =Max(lblCriarNome.Height, IconCriarNome.Height) + ctBordaInputCriarNome.Height + 24
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Width: =Parent.Width
+                      Children:
+                        - lblCriarNome:
+                            Control: Label
+                            Properties:
+                              AutoHeight: =true
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =34
+                              PaddingLeft: =0
+                              Text: ="Nome"
+                              Width: =264
+                              Wrap: =false
+                              X: =62
+                              Y: =9
+                        - ctBordaInputCriarNome:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.Semilight
+                              Height: =45
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Width: =Parent.Width - 60
+                              X: =30
+                              Y: |
+                                =Max(lblCriarNome.Height, IconCriarNome.Height) + 8
+                            Children:
+                              - boxCriarNome:
+                                  Control: Classic/ComboBox
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =0
+                                    ChevronBackground: =RGBA(255, 255, 255, 1)
+                                    ChevronDisabledBackground: =RGBA(255, 255, 255, 1)
+                                    ChevronDisabledFill: =RGBA(255, 255, 255, 1)
+                                    ChevronFill: =RGBA(39, 113, 194, 1)
+                                    ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                    DefaultSelectedItems: =[UsuáriosdoOffice365.MyProfile()]
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(0, 0, 0, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    DisplayFields: =["DisplayName"]
+                                    DisplayMode: |-
+                                      =If(isAdmin, 
+                                          DisplayMode.Edit,
+                                          DisplayMode.View
+                                      )
+                                    Font: =Font.'Segoe UI'
+                                    Height: =35
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(255, 255, 255, 1)
+                                    InputTextPlaceholder: ="Buscar colaborador"
+                                    Items: |
+                                      =UsuáriosdoOffice365.SearchUser(
+                                          {
+                                              searchTerm: boxCriarNome.SearchText,
+                                              top: 100
+                                          }
+                                      )
+                                    PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 120, 212, 1)
+                                    SearchFields: =["DisplayName"]
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =RGBA(0, 120, 212, 1)
+                                    Width: =Parent.Width - 20
+                                    X: =Parent.X - 20
+                                    Y: =Parent.Y - 35
+                        - IconCriarNome:
+                            Control: Classic/Icon
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 120, 212, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              DisplayMode: =DisplayMode.View
+                              FocusedBorderThickness: =4
+                              Height: =21
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Person
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =22
+                              X: =35
+                              Y: =15
+                  - ctSetorEnviarTicket:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =ctNomeEnviarTicket.Height
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+                        - lblCriarSetor:
+                            Control: Label
+                            Properties:
+                              AutoHeight: =true
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =29
+                              PaddingLeft: =0
+                              Text: ="Setor"
+                              Width: =283
+                              Wrap: =false
+                              X: =65
+                              Y: =lblCriarNome.Y
+                        - ctBordaInputCriarSetor:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.Semilight
+                              Height: =ctBordaInputCriarNome.Height
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Width: =ctBordaInputCriarNome.Width
+                              X: =ctBordaInputCriarNome.X
+                              Y: =ctBordaInputCriarNome.Y
+                            Children:
+                              - lblSetor:
+                                  Control: Label
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =2
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    FocusedBorderThickness: =4
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    Text: "=If(\r\n    IsBlank(boxCriarNome.Selected),\r\n    Blank(),\r\n    UsuáriosdoOffice365.UserProfileV2(boxCriarNome.Selected.Mail).department\r\n    )\r\n    "
+                                    X: =16
+                        - IconCriarSetor:
+                            Control: Classic/Icon
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 120, 212, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              DisplayMode: =DisplayMode.View
+                              FocusedBorderThickness: =4
+                              Height: =21
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.OfficeBuilding
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =22
+                              X: =37
+                              Y: =IconCriarNome.Y
+                  - ctDescricaoEnviarTicket:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: |
+                          =Max(lblCriarDescricao.Height, IconCriarDescricao.Height) + BordaInputCriarDescricao.Height + 24
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Width: =ctNomeEnviarTicket.Width
+                      Children:
+                        - lblCriarDescricao:
+                            Control: Label
+                            Properties:
+                              AutoHeight: =true
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =34
+                              PaddingLeft: =0
+                              Text: ="Descrição"
+                              Width: =283
+                              Wrap: =false
+                              X: |
+                                =lblCriarNome.X
+                              Y: =4
+                        - BordaInputCriarDescricao:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.Semilight
+                              Height: =300
+                              RadiusBottomLeft: =20
+                              RadiusBottomRight: =20
+                              RadiusTopLeft: =20
+                              RadiusTopRight: =20
+                              Width: =Parent.Width - 60
+                              X: =ctBordaInputCriarNome.X
+                              Y: =ctBordaInputCriarNome.Y
+                            Children:
+                              - inputCriarDescricao:
+                                  Control: Classic/TextInput
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderThickness: =0
+                                    Default: =
+                                    DelayOutput: =true
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    DisplayMode: =Parent.DisplayMode
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =Parent.Height
+                                    HintText: ="Caso necessário, digite seu AnyDesk:"
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Mode: =TextMode.MultiLine
+                                    PaddingTop: =12
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(0, 0, 0, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    RadiusBottomLeft: =20
+                                    RadiusBottomRight: =20
+                                    RadiusTopLeft: =20
+                                    RadiusTopRight: =20
+                                    Size: =10
+                                    Tooltip: =
+                                    Width: =Parent.Width - 20
+                                    X: =8
+                        - IconCriarDescricao:
+                            Control: Classic/Icon
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 120, 212, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              DisplayMode: =DisplayMode.View
+                              FocusedBorderThickness: =4
+                              Height: =21
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Document
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =22
+                              X: =IconCriarNome.X
+                              Y: =IconCriarNome.Y - 5
+                  - ctUrgenciaEnviarTicket:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =110
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - lblCriarUrgencia:
+                            Control: Label
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =29
+                              PaddingLeft: =0
+                              Text: ="Urgência"
+                              Width: =315
+                              Wrap: =false
+                              X: =70
+                        - InputCriarUrgencia:
+                            Control: Classic/Radio
+                            Properties:
+                              BorderColor: =RGBA(50, 49, 48, 1)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(50, 49, 48, 1)
+                              Default: =
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              Height: =ctBordaInputCriarNome.Height + 10
+                              HoverColor: =RGBA(50, 49, 48, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Items: =["Baixa","Média","Alta"]
+                              Items.Value: =Value
+                              Layout: =Layout.Horizontal
+                              PaddingBottom: =5
+                              PaddingTop: =5
+                              PressedColor: =RGBA(50, 49, 48, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              RadioBorderColor: =RGBA(0, 0, 0, 1)
+                              RadioSelectionFill: =RGBA(0, 120, 212, 1)
+                              RadioSize: '=If(App.Width > 600, 40, 20) '
+                              Width: =If(App.Width > 600, ctBordaInputCriarNome.Width, 300)
+                              X: =ctBordaInputCriarNome.X
+                              Y: =ctBordaInputCriarNome.Y
+                        - IconCriarUrgencia:
+                            Control: Classic/Icon
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 120, 212, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              DisplayMode: =DisplayMode.View
+                              FocusedBorderThickness: =4
+                              Height: =21
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.LightningBolt
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =22
+                              X: =43
+                              Y: =8
+                  - ctAnexos:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =110
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Width: =456
+                        X: =40
+                        Y: =40
+                      Children:
+                        - lblAnexos:
+                            Control: Label
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =29
+                              PaddingLeft: =0
+                              Text: ="Deseja anexar arquivos?"
+                              Width: =315
+                              Wrap: =false
+                              X: =70
+                        - inputAnexos:
+                            Control: Classic/Radio
+                            Properties:
+                              BorderColor: =RGBA(50, 49, 48, 1)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(50, 49, 48, 1)
+                              Default: =" "
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              Height: =ctBordaInputCriarNome.Height + 10
+                              HoverColor: =RGBA(50, 49, 48, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Items: =["Sim","Não"]
+                              Items.Value: =Value
+                              Layout: =Layout.Horizontal
+                              PaddingBottom: =5
+                              PaddingTop: =5
+                              PressedColor: =RGBA(50, 49, 48, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              RadioBorderColor: =RGBA(0, 0, 0, 1)
+                              RadioSelectionFill: =RGBA(0, 120, 212, 1)
+                              RadioSize: '=If(App.Width > 600, 40, 20) '
+                              Width: =If(App.Width > 600, ctBordaInputCriarNome.Width, 300)
+                              X: =ctBordaInputCriarNome.X
+                              Y: =ctBordaInputCriarNome.Y
+                        - iconAnexos:
+                            Control: Classic/Icon
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 120, 212, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              DisplayMode: =DisplayMode.View
+                              FocusedBorderThickness: =4
+                              Height: =21
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.AddLibrary
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =22
+                              X: =43
+                              Y: =8
+                  - ctAnexar:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =120
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Visible: =If(inputAnexos.Selected.Value = "Sim",true,false)
+                        Width: =456
+                        X: =40
+                        Y: =40
+                      Children:
+                        - dataAnexos:
+                            Control: Attachments
+                            Properties:
+                              BorderColor: =
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(0, 84, 148, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              DisabledFill: =RGBA(242, 242, 241, 0)
+                              DisplayMode: =
+                              DropTargetTextColor: =RGBA(0, 108, 191, 1)
+                              Fill: =RGBA(204, 228, 246, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =Parent.Height
+                              HoverColor: =RGBA(50, 49, 48, 1)
+                              HoverFill: =RGBA(245, 245, 245, 1)
+                              ItemColor: =RGBA(0, 0, 0, 1)
+                              ItemFill: =RGBA(0, 120, 212, 1)
+                              ItemHoverColor: =RGBA(50, 49, 48, 1)
+                              ItemHoverFill: =RGBA(245, 245, 245, 1)
+                              ItemSpacing: =12
+                              NoAttachmentsColor: =RGBA(161, 159, 157, 1)
+                              PaddingBottom: =5
+                              PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                              PaddingRight: =5
+                              PaddingTop: =5
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =RGBA(0, 120, 212, 1)
+                              Tooltip: =
+                              Width: =Parent.Width
+                  - ctCategoriaTicket:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =100
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+                        - lblSelecionarCategoria2:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =26
+                              Text: ="Selecionar Categoria"
+                              Width: =Parent.Width
+                              Y: =8
+                        - dropSelecionarCaregoria:
+                            Control: Classic/DropDown
+                            Properties:
+                              BorderColor: =RGBA(245, 245, 245, 1)
+                              ChevronBackground: =RGBA(245, 245, 245, 1)
+                              ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                              ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                              ChevronFill: =RGBA(50, 49, 48, 1)
+                              ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                              ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                              Color: =RGBA(50, 49, 48, 1)
+                              Default: =
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              DisabledFill: =RGBA(242, 242, 241, 0)
+                              Font: =Font.'Segoe UI'
+                              Height: =35
+                              HoverBorderColor: =RGBA(16, 110, 190, 1)
+                              HoverColor: =RGBA(50, 49, 48, 1)
+                              HoverFill: =RGBA(245, 245, 245, 1)
+                              Items: =["", "Antivírus", "Instalação Certificado", "Instalação de Aplicativo", "Falha/Ajuda com Acessos", "Problema com Pasta/Arquivo da Rede",  "Ajuda com Excel", "Macro/Suplemento Excel", "Criação/Melhoria Automação","Desenvolvimento", "Falha/Ajuda com Máquina", "Troca de Equipamentos de Apoio", "Instalação/Manutenção Máquina", "Outros"]
+                              Items.Value: =Value
+                              PaddingBottom: =5
+                              PaddingLeft: =12
+                              PaddingRight: =5
+                              PaddingTop: =5
+                              PressedBorderColor: =RGBA(16, 110, 190, 1)
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =RGBA(0, 120, 212, 1)
+                              SelectionColor: =RGBA(50, 49, 48, 1)
+                              SelectionFill: =RGBA(0, 120, 212, 1)
+                              Width: =380
+                              X: =(Parent.Width-Self.Width)/2
+                              Y: =44
+                        - Icon1:
+                            Control: Classic/Icon
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 120, 212, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =26
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(16, 110, 190, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Bookmark
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =20
+                              X: =124
+                              Y: =11
+            - ctEnviar:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.Semilight
+                  Fill: =RGBA(58, 134, 255, 1)
+                  FillPortions: =0
+                  Height: =55
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  RadiusBottomLeft: =15
+                  RadiusBottomRight: =15
+                  RadiusTopLeft: =15
+                  RadiusTopRight: =15
+                  Width: =Parent.Width * 0.8
+                  Y: =ctFormularioAbrirTicket.Y + ctFormularioAbrirTicket.Height + 8
+                Children:
+                  - IconCriarEnviarTicket:
+                      Control: Classic/Icon
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =31
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.Send
+                        OnSelect: =
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =32
+                        X: =(btnCriarEnviarTicket.X + 40)
+                        Y: =Parent.Height * 0.25
+                  - btnCriarEnviarTicket:
+                      Control: Classic/Button
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(230, 230, 230, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        Fill: =RGBA(0, 0, 0, 0)
+                        Font: =Font.'Segoe UI'
+                        Height: =Parent.Height
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(230, 230, 230, 1)
+                        HoverFill: =RGBA(58, 134, 255, 0.21)
+                        OnSelect: "=If(\n    !IsBlank(inputCriarDescricao.Text) And dropSelecionarCaregoria.Selected.Value <> \"\" And InputCriarUrgencia.Selected.Value <> \"\" And inputAnexos.Selected.Value <> \"\",\n    Set(varChamadoIniciado, false);\n    UpdateContext({ btnClicado: true });\n    Set(varidchamado, 'POST_RegistrarTicket'.Run(\n    boxCriarNome.Selected.DisplayName,\n    lblSetor.Text,\n    inputCriarDescricao.Text,\n    InputCriarUrgencia.Selected.Value,\n    \"ON\",\n    Text(Now()),\n    \"Não\",\n    UsuáriosdoOffice365.UserProfileV2(boxCriarNome.Selected.Mail).mail,\n    dropSelecionarCaregoria.Selected.Value\n    ));\n\n    ForAll(\n        dataAnexos.Attachments,\n        POST_CriarPastaAnexo.Run(\n            {\n                file: {\n                    contentBytes: Value,\n                    name: Name\n                }\n            }\n        )\n    );\n        \n    Set(varItemID, Value(varidchamado.itemid));\n    Set(varTelaAbrirTicket,false);\n    Reset(inputCriarDescricao);\n    Reset(dropSelecionarCaregoria);\n    UpdateContext({ btnClicado: false });\n    Reset(inputAnexos);\n    Reset(dataAnexos);\n    Reset(InputCriarUrgencia);\n\n\n    Notify(\"Ticket criado, em breve você será atendido!\",NotificationType.Success);\n    Navigate(tlBoaVindas)\n    ,\n\n    Notify(\"Por favor, informe a descrição e selecione uma categoria!\",NotificationType.Error))\n    \n\n\n\n"
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(230, 230, 230, 1)
+                        PressedFill: =RGBA(58, 134, 255, 0.21)
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Text: =If(btnClicado, "Enviando...", "Enviar ticket")
+                        Width: =Parent.Width
+                        Y: =0.30400000000000205

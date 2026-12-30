@@ -1,0 +1,46 @@
+    Automações
+==================
+1. Download de Notas NSE
+2. Inadimplentes
+3. Limpeza de Pastas na Rede
+4. Ferramentas da Miura
+5. Movimentação de pastas - DAS PGDAS
+6. Conversor de OFX
+7. Onvio Alerta de Pendências
+8. Organização de XMLs Tomados do Cleinte de Prestados da EFE
+9. Relatório BPO
+10. Relatório Certificados
+11. Relatório de Status do CNPJ
+12. Relatório ST
+13. RPA Dashboard Onvio
+14. RPA de Recibos (SPED!EFD)
+15. RPA Balcão do Empreendedor
+
+
+
+    Módulos Úteis / Bibliotecas
+===================================
+1. Algoritmo de Similaridade
+2. Manipulação de Certificados
+3. Manipulação do KeePass
+4. Integração com a Microsoft
+5. VBA
+
+
+
+    Planilhas Automatizadas
+===============================
+1. Auditoria - Omie (Soul Good)
+2. Planilha sistema Cleinte
+3. Relatório Omie
+
+
+
+    Sistemas
+================
+1. Conecta EFE
+2. Dunning EFE
+3. EFE Reforma Tributária
+4. LoteFacil EFE
+5. Suporte App
+6. Whatsapp Bot

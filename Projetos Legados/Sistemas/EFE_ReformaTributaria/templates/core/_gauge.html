@@ -1,0 +1,10 @@
+{% load efe %}
+<div class="gauge">
+  <svg viewBox="0 0 120 70" width="140" height="82">
+    <path d="M6 62 A54 54 0 0 1 114 62" fill="none" stroke="#E5EBF3" stroke-width="10" stroke-linecap="round"/>
+    <path d="M6 62 A54 54 0 0 1 114 62" fill="none" stroke="{{ cor|default:'#0F4C81' }}" stroke-width="10"
+          stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="{{ valor|dash_offset }}"/>
+    <text x="60" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="#0F4C81">{{ valor }}</text>
+  </svg>
+  <div class="muted">{{ titulo }}</div>
+</div>

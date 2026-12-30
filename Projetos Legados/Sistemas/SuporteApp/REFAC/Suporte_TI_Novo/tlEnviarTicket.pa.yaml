@@ -1,0 +1,797 @@
+Screens:
+  tlEnviarTicket:
+    Children:
+      - conEnviarRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =12
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutWrap: =false
+            PaddingTop: =0
+            PaddingBottom: =20
+            PaddingLeft: =0
+            PaddingRight: =0
+            Fill: =varTemaEFE.Fundo
+          Children:
+            - conEnviarNav:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  Height: =If(App.Width < 1024, 372, 76)
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  LayoutMaxWidth: =1160
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Center
+                  LayoutDirection: =If(App.Width < 1024, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =8
+                  LayoutWrap: =false
+                  PaddingLeft: =If(App.Width < 760, 20, 40)
+                  PaddingRight: =If(App.Width < 760, 20, 40)
+                  PaddingTop: =16
+                  PaddingBottom: =16
+                  Fill: =varTemaEFE.Vinho
+                Children:
+                  - lblEnviarBrand:
+                      Control: Label
+                      Properties:
+                        Text: ="SUPORTE TI"
+                        Width: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 140)
+                        Height: =28
+                        LayoutMinWidth: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 140)
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =varTemaEFE.Card
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        Size: =20
+                        Wrap: =false
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                  - btnEnviarNavHome:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Início"
+                        OnSelect: =Navigate(tlBoaVindas, ScreenTransition.Fade)
+                        Width: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 90)
+                        Height: =44
+                        LayoutMinWidth: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 90)
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderThickness: =0
+                        BorderColor: =Self.Fill
+                        HoverFill: =ColorFade(varTemaEFE.FundoSuave, -0.12)
+                        PressedFill: =ColorFade(varTemaEFE.FundoSuave, -0.2)
+                        HoverColor: =varTemaEFE.Vinho
+                        PressedColor: =varTemaEFE.Vinho
+                        HoverBorderColor: =Self.HoverFill
+                        PressedBorderColor: =Self.PressedFill
+                        FocusedBorderColor: =varTemaEFE.Bordo
+                        FocusedBorderThickness: =2
+                        AutoDisableOnSelect: =false
+                        Color: =varTemaEFE.Vinho
+                        DisplayMode: =DisplayMode.Edit
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =14
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                  - btnEnviarNavNew:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Abrir chamado"
+                        OnSelect: =Navigate(tlEnviarTicket, ScreenTransition.Fade)
+                        Width: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 120)
+                        Height: =44
+                        LayoutMinWidth: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 120)
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =varTemaEFE.Vinho
+                        BorderThickness: =0
+                        BorderColor: =Self.Fill
+                        HoverFill: =ColorFade(varTemaEFE.Vinho, -0.12)
+                        PressedFill: =ColorFade(varTemaEFE.Vinho, -0.2)
+                        HoverColor: =varTemaEFE.Card
+                        PressedColor: =varTemaEFE.Card
+                        HoverBorderColor: =Self.HoverFill
+                        PressedBorderColor: =Self.PressedFill
+                        FocusedBorderColor: =varTemaEFE.Bordo
+                        FocusedBorderThickness: =2
+                        AutoDisableOnSelect: =false
+                        Color: =varTemaEFE.Card
+                        DisplayMode: =DisplayMode.Edit
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =14
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                  - btnEnviarNavAdmin:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Gerenciar chamados"
+                        OnSelect: =Navigate(tlTicketsAdmin, ScreenTransition.Fade)
+                        Width: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 145)
+                        Height: =44
+                        LayoutMinWidth: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 145)
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderThickness: =0
+                        BorderColor: =Self.Fill
+                        HoverFill: =ColorFade(varTemaEFE.FundoSuave, -0.12)
+                        PressedFill: =ColorFade(varTemaEFE.FundoSuave, -0.2)
+                        HoverColor: =varTemaEFE.Vinho
+                        PressedColor: =varTemaEFE.Vinho
+                        HoverBorderColor: =Self.HoverFill
+                        PressedBorderColor: =Self.PressedFill
+                        FocusedBorderColor: =varTemaEFE.Bordo
+                        FocusedBorderThickness: =2
+                        AutoDisableOnSelect: =false
+                        Color: =varTemaEFE.Vinho
+                        DisplayMode: =DisplayMode.Edit
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =14
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                  - btnEnviarNavUser:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Meus chamados"
+                        OnSelect: =Navigate(tlTicketsUser, ScreenTransition.Fade)
+                        Width: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 115)
+                        Height: =44
+                        LayoutMinWidth: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 115)
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderThickness: =0
+                        BorderColor: =Self.Fill
+                        HoverFill: =ColorFade(varTemaEFE.FundoSuave, -0.12)
+                        PressedFill: =ColorFade(varTemaEFE.FundoSuave, -0.2)
+                        HoverColor: =varTemaEFE.Vinho
+                        PressedColor: =varTemaEFE.Vinho
+                        HoverBorderColor: =Self.HoverFill
+                        PressedBorderColor: =Self.PressedFill
+                        FocusedBorderColor: =varTemaEFE.Bordo
+                        FocusedBorderThickness: =2
+                        AutoDisableOnSelect: =false
+                        Color: =varTemaEFE.Vinho
+                        DisplayMode: =DisplayMode.Edit
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =14
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                  - btnEnviarNavDashboard:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Dashboard"
+                        OnSelect: =Navigate(tlDashboard, ScreenTransition.Fade)
+                        Width: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 100)
+                        Height: =44
+                        LayoutMinWidth: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 100)
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderThickness: =0
+                        BorderColor: =Self.Fill
+                        HoverFill: =ColorFade(varTemaEFE.FundoSuave, -0.12)
+                        PressedFill: =ColorFade(varTemaEFE.FundoSuave, -0.2)
+                        HoverColor: =varTemaEFE.Vinho
+                        PressedColor: =varTemaEFE.Vinho
+                        HoverBorderColor: =Self.HoverFill
+                        PressedBorderColor: =Self.PressedFill
+                        FocusedBorderColor: =varTemaEFE.Bordo
+                        FocusedBorderThickness: =2
+                        AutoDisableOnSelect: =false
+                        Color: =varTemaEFE.Vinho
+                        DisplayMode: =DisplayMode.Edit
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =14
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                  - btnEnviarNavPreview:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Prévia estática"
+                        OnSelect: =Navigate(tlChamadoAberto, ScreenTransition.Fade)
+                        Width: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 120)
+                        Height: =44
+                        LayoutMinWidth: =If(App.Width < 1024, Parent.Width - Parent.PaddingLeft - Parent.PaddingRight, 120)
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderThickness: =0
+                        BorderColor: =Self.Fill
+                        HoverFill: =ColorFade(varTemaEFE.FundoSuave, -0.12)
+                        PressedFill: =ColorFade(varTemaEFE.FundoSuave, -0.2)
+                        HoverColor: =varTemaEFE.Vinho
+                        PressedColor: =varTemaEFE.Vinho
+                        HoverBorderColor: =Self.HoverFill
+                        PressedBorderColor: =Self.PressedFill
+                        FocusedBorderColor: =varTemaEFE.Bordo
+                        FocusedBorderThickness: =2
+                        AutoDisableOnSelect: =false
+                        Color: =varTemaEFE.Vinho
+                        DisplayMode: =DisplayMode.Edit
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =14
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+            - lblEnviarTitle:
+                Control: Label
+                Properties:
+                  Text: ="Abrir ticket"
+                  Width: =Parent.Width
+                  Height: =42
+                  LayoutMaxWidth: =1160
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Center
+                  Color: =varTemaEFE.Titulo
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Bold
+                  Size: =28
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+            - lblEnviarStaticNotice:
+                Control: Label
+                Properties:
+                  Text: ="Demonstração estática — nenhuma alteração será salva."
+                  Width: =Parent.Width
+                  Height: =40
+                  LayoutMaxWidth: =1160
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Center
+                  Color: =varTemaEFE.TextoSecundario
+                  Font: =Font.'Segoe UI'
+                  Size: =12
+                  Wrap: =true
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+            - conEnviarForm:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  Height: =If(App.Width < 640, 1320, 1240)
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  LayoutMaxWidth: =1160
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =12
+                  LayoutWrap: =false
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  Fill: =varTemaEFE.Card
+                  BorderColor: =varTemaEFE.Borda
+                  BorderThickness: =1
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                Children:
+                  - conEnviarFieldNome:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =80
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =4
+                        LayoutWrap: =false
+                        PaddingTop: =6
+                        PaddingBottom: =6
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderColor: =varTemaEFE.Borda
+                        BorderThickness: =1
+                      Children:
+                        - lblEnviarNome:
+                            Control: Label
+                            Properties:
+                              Text: ="Nome"
+                              Width: =Parent.Width
+                              Height: =20
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Titulo
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =16
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblEnviarNomeMock:
+                            Control: Label
+                            Properties:
+                              Text: '="Admin: Buscar colaborador (demonstração)" & Char(10) & "Solicitante: Pessoa Exemplo (demonstração)"'
+                              Width: =Parent.Width
+                              Height: =40
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Texto
+                              Font: =Font.'Segoe UI'
+                              Size: =14
+                              Wrap: =true
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                  - conEnviarFieldSetor:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =68
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =4
+                        LayoutWrap: =false
+                        PaddingTop: =6
+                        PaddingBottom: =6
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderColor: =varTemaEFE.Borda
+                        BorderThickness: =1
+                      Children:
+                        - lblEnviarSetor:
+                            Control: Label
+                            Properties:
+                              Text: ="Setor"
+                              Width: =Parent.Width
+                              Height: =20
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Titulo
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =16
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblEnviarSetorMock:
+                            Control: Label
+                            Properties:
+                              Text: ="Contabilidade (demonstração)"
+                              Width: =Parent.Width
+                              Height: =24
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Texto
+                              Font: =Font.'Segoe UI'
+                              Size: =14
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                  - conEnviarFieldCategory:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =If(App.Width < 640, 404, 344)
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =4
+                        LayoutWrap: =false
+                        PaddingTop: =6
+                        PaddingBottom: =6
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderColor: =varTemaEFE.Borda
+                        BorderThickness: =1
+                      Children:
+                        - lblEnviarCategory:
+                            Control: Label
+                            Properties:
+                              Text: ="Selecionar Categoria"
+                              Width: =Parent.Width
+                              Height: =20
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Titulo
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =16
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblEnviarCategoryOptions:
+                            Control: Label
+                            Properties:
+                              Text: '="(opção em branco — valor BASE vazio)" & Char(10) & "Antivírus" & Char(10) & "Instalação Certificado" & Char(10) & "Instalação de Aplicativo" & Char(10) & "Falha/Ajuda com Acessos" & Char(10) & "Problema com Pasta/Arquivo da Rede" & Char(10) & "Ajuda com Excel" & Char(10) & "Macro/Suplemento Excel" & Char(10) & "Criação/Melhoria Automação" & Char(10) & "Desenvolvimento" & Char(10) & "Falha/Ajuda com Máquina" & Char(10) & "Troca de Equipamentos de Apoio" & Char(10) & "Instalação/Manutenção Máquina" & Char(10) & "Outros"'
+                              Width: =Parent.Width
+                              Height: =If(App.Width < 640, 360, 300)
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Texto
+                              Font: =Font.'Segoe UI'
+                              Size: =14
+                              Wrap: =true
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                  - conEnviarFieldUrgency:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =80
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =4
+                        LayoutWrap: =false
+                        PaddingTop: =6
+                        PaddingBottom: =6
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderColor: =varTemaEFE.Borda
+                        BorderThickness: =1
+                      Children:
+                        - lblEnviarUrgency:
+                            Control: Label
+                            Properties:
+                              Text: ="Urgência"
+                              Width: =Parent.Width
+                              Height: =20
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Titulo
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =16
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblEnviarUrgencyOptions:
+                            Control: Label
+                            Properties:
+                              Text: ="Baixa   •   Média   •   Alta (opções estáticas)"
+                              Width: =Parent.Width
+                              Height: =32
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Texto
+                              Font: =Font.'Segoe UI'
+                              Size: =14
+                              Wrap: =true
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                  - conEnviarFieldDescription:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =84
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =4
+                        LayoutWrap: =false
+                        PaddingTop: =6
+                        PaddingBottom: =6
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderColor: =varTemaEFE.Borda
+                        BorderThickness: =1
+                      Children:
+                        - lblEnviarDescription:
+                            Control: Label
+                            Properties:
+                              Text: ="Descrição"
+                              Width: =Parent.Width
+                              Height: =20
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Titulo
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =16
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblEnviarDescriptionMock:
+                            Control: Label
+                            Properties:
+                              Text: '="Caso necessário, digite seu AnyDesk:" & Char(10) & "Demonstração somente; nenhum texto será digitado nem enviado."'
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Texto
+                              Font: =Font.'Segoe UI'
+                              Size: =14
+                              Wrap: =true
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                  - conEnviarAttachmentChoice:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =68
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =4
+                        LayoutWrap: =false
+                        PaddingTop: =6
+                        PaddingBottom: =6
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderColor: =varTemaEFE.Borda
+                        BorderThickness: =1
+                      Children:
+                        - lblEnviarAttachmentQuestion:
+                            Control: Label
+                            Properties:
+                              Text: ="Deseja anexar arquivos?"
+                              Width: =Parent.Width
+                              Height: =20
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Titulo
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =16
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblEnviarAttachmentChoices:
+                            Control: Label
+                            Properties:
+                              Text: ="Sim   •   Não (opções estáticas; nenhuma escolha será salva)"
+                              Width: =Parent.Width
+                              Height: =26
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Texto
+                              Font: =Font.'Segoe UI'
+                              Size: =14
+                              Wrap: =true
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                  - conEnviarAttachmentArea:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =112
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =8
+                        LayoutWrap: =false
+                        PaddingTop: =6
+                        PaddingBottom: =6
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderColor: =varTemaEFE.Borda
+                        BorderThickness: =1
+                      Children:
+                        - lblEnviarAttachmentCondition:
+                            Control: Label
+                            Properties:
+                              Text: ="Na BASE, a área aparece ao escolher “Sim”. Nesta prévia não há seleção de arquivos nem upload."
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =varTemaEFE.Texto
+                              Font: =Font.'Segoe UI'
+                              Size: =13
+                              Wrap: =true
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - btnEnviarAddFileMock:
+                            Control: Classic/Button
+                            Properties:
+                              Text: ="Adicionar arquivos (demonstração)"
+                              DisplayMode: =DisplayMode.Disabled
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =varTemaEFE.FundoSuave
+                              BorderThickness: =0
+                              BorderColor: =Self.Fill
+                              HoverFill: =ColorFade(varTemaEFE.FundoSuave, -0.12)
+                              PressedFill: =ColorFade(varTemaEFE.FundoSuave, -0.2)
+                              HoverColor: =varTemaEFE.Vinho
+                              PressedColor: =varTemaEFE.Vinho
+                              HoverBorderColor: =Self.HoverFill
+                              PressedBorderColor: =Self.PressedFill
+                              FocusedBorderColor: =varTemaEFE.Bordo
+                              FocusedBorderThickness: =2
+                              AutoDisableOnSelect: =false
+                              Color: =varTemaEFE.Vinho
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              PaddingTop: =8
+                              PaddingBottom: =8
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                  - lblEnviarStateExamples:
+                      Control: Label
+                      Properties:
+                        Text: '="Enviando... (demonstração; nenhum envio ocorre)" & Char(10) & "Por favor, informe a descrição e selecione uma categoria! (exemplo de validação; não é avaliada)"'
+                        Width: =Parent.Width
+                        Height: =72
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =varTemaEFE.TextoSecundario
+                        Font: =Font.'Segoe UI'
+                        Size: =13
+                        Wrap: =true
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                  - lblEnviarSubmitNotice:
+                      Control: Label
+                      Properties:
+                        Text: ="Demonstração estática — nenhuma alteração será salva."
+                        Width: =Parent.Width
+                        Height: =24
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =varTemaEFE.TextoSecundario
+                        Font: =Font.'Segoe UI'
+                        Size: =12
+                        Wrap: =true
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                  - btnEnviarSubmitMock:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Enviar ticket (demonstração)"
+                        DisplayMode: =DisplayMode.Disabled
+                        Width: =Parent.Width
+                        Height: =44
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =varTemaEFE.Primaria
+                        BorderThickness: =0
+                        BorderColor: =Self.Fill
+                        HoverFill: =ColorFade(varTemaEFE.Primaria, -0.12)
+                        PressedFill: =ColorFade(varTemaEFE.Primaria, -0.2)
+                        HoverColor: =varTemaEFE.Card
+                        PressedColor: =varTemaEFE.Card
+                        HoverBorderColor: =Self.HoverFill
+                        PressedBorderColor: =Self.PressedFill
+                        FocusedBorderColor: =varTemaEFE.Bordo
+                        FocusedBorderThickness: =2
+                        AutoDisableOnSelect: =false
+                        Color: =varTemaEFE.Card
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =14
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                  - btnEnviarBack:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Voltar ao início"
+                        OnSelect: =Navigate(tlBoaVindas, ScreenTransition.Fade)
+                        Width: =Parent.Width
+                        Height: =44
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =varTemaEFE.FundoSuave
+                        BorderThickness: =0
+                        BorderColor: =Self.Fill
+                        HoverFill: =ColorFade(varTemaEFE.FundoSuave, -0.12)
+                        PressedFill: =ColorFade(varTemaEFE.FundoSuave, -0.2)
+                        HoverColor: =varTemaEFE.Vinho
+                        PressedColor: =varTemaEFE.Vinho
+                        HoverBorderColor: =Self.HoverFill
+                        PressedBorderColor: =Self.PressedFill
+                        FocusedBorderColor: =varTemaEFE.Bordo
+                        FocusedBorderThickness: =2
+                        AutoDisableOnSelect: =false
+                        Color: =varTemaEFE.Vinho
+                        DisplayMode: =DisplayMode.Edit
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =14
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8

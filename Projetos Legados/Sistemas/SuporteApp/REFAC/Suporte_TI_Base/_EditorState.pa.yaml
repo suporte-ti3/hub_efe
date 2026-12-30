@@ -1,0 +1,9 @@
+EditorState:
+  ScreensOrder:
+    - tlBoaVindas
+    - tlEnviarTicket
+    - tlTicketsAdmin
+    - tlChamadoAberto
+    - tlTicketsUser
+    - tlDashboard
+    - Screen1

@@ -1,0 +1,13 @@
+Ver minhas solicitações botão visível
+
+
+TIPO
+
+If(isDiretor || isGestor || isRH || isSolicitanteContratacao;
+    ["Benefícios"; "Documentos"; "Atendimento";"Pessoal"];
+    ["Benefícios"; "Documentos"; "Atendimento"]
+)
+
+
+        Benefícios:
+                    ["Solicitação";"2ª Via / Bloqueio";"Agendamento de massagem";"Troca vale-transporte/ VR Auto";"Dúvida";"Inclusão ou exclusão no convênio médico";"TotalPass";"Curso de inglês";"Solicitar Day off"];

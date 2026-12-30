@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Equipe EFE{% endblock %}
+{% block conteudo %}
+<h1>Equipe EFE</h1>
+<p class="muted">Crie e gerencie acessos internos. Novas contas ficam disponíveis imediatamente.</p>
+
+<div class="panel" style="margin-top:1rem;max-width:760px">
+  <h2>Novo usuário interno</h2>
+  <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="acao" value="criar">
+    <div class="grid g2">
+      {% for f in form %}<div><label>{{ f.label }}</label>{{ f }}{% if f.errors %}<p class="muted" style="color:#C0392B">{{ f.errors|striptags }}</p>{% endif %}</div>{% endfor %}
+    </div>
+    <p style="margin-top:1rem"><button class="btn" type="submit">Criar acesso</button></p>
+  </form>
+</div>
+
+<div class="panel" style="margin-top:1rem">
+  <h2>Administradores</h2>
+  <table><tr><th>Nome</th><th>E-mail</th><th>Cadastro</th><th>Situação</th><th></th></tr>
+  {% for u in administradores %}<tr><td>{{ u.profile.nome|default:u.get_full_name|default:u.username }}</td><td>{{ u.email }}</td><td>{{ u.date_joined|date:"d/m/Y H:i" }}</td><td>{% if u.email|lower == master_email|lower %}Mestre{% elif u.is_active %}Ativo{% else %}Inativo{% endif %}</td><td>{% if u.email|lower != master_email|lower and u != user %}<form method="post">{% csrf_token %}<input type="hidden" name="acao" value="remover"><input type="hidden" name="usuario_id" value="{{ u.pk }}"><button class="btn ghost" type="submit">Remover acesso</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">Nenhum administrador.</td></tr>{% endfor %}
+  </table>
+</div>
+
+<div class="panel" style="margin-top:1rem">
+  <h2>Consultores</h2>
+  <table><tr><th>Nome</th><th>E-mail</th><th>Cadastro</th><th>Situação</th><th>Ações</th></tr>
+  {% for u in consultores %}<tr><td>{{ u.profile.nome|default:u.get_full_name|default:u.username }}</td><td>{{ u.email }}</td><td>{{ u.date_joined|date:"d/m/Y H:i" }}</td><td>{% if u.is_active %}Ativo{% else %}Inativo{% endif %}</td><td><div style="display:flex;gap:.4rem;flex-wrap:wrap"><form method="post">{% csrf_token %}<input type="hidden" name="acao" value="promover"><input type="hidden" name="usuario_id" value="{{ u.pk }}"><button class="btn sec" type="submit">Promover a administrador</button></form><form method="post">{% csrf_token %}<input type="hidden" name="acao" value="remover"><input type="hidden" name="usuario_id" value="{{ u.pk }}"><button class="btn ghost" type="submit">Remover acesso</button></form></div></td></tr>{% empty %}<tr><td colspan="5">Nenhum consultor.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

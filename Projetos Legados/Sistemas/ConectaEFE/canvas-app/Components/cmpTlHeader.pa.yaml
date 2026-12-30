@@ -1,0 +1,242 @@
+ComponentDefinitions:
+  cmpTlHeader:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    CustomProperties:
+      Subtitulo:
+        PropertyKind: Input
+        DisplayName: Subtitulo
+        Description: Uma propriedade personalizada
+        DataType: Text
+        Default: ="Texto"
+      Titulo:
+        PropertyKind: Input
+        DisplayName: Titulo
+        Description: Uma propriedade personalizada
+        DataType: Text
+        Default: |-
+          ="Titulo
+          "
+    Properties:
+      Height: =If(App.Width < 600, 96, If(App.Height < 700, 96, 120))
+    Children:
+      - Container6:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            Height: =Parent.Height
+            RadiusBottomLeft: =If(Parent.Width < 600, 14, 18)
+            RadiusBottomRight: =If(Parent.Width < 600, 14, 18)
+            RadiusTopLeft: =If(Parent.Width < 600, 14, 18)
+            RadiusTopRight: =If(Parent.Width < 600, 14, 18)
+            Width: =Parent.Width
+          Children:
+            - Image1:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(89, 0, 0, 1)
+                  Height: =Parent.Height
+                  Image: |-
+                    =
+                    "data:image/svg+xml;utf8," &
+                    EncodeUrl(
+                    "<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='160' viewBox='0 0 1200 160' preserveAspectRatio='none'>
+
+                    <defs>
+
+                        <linearGradient id='base' x1='0' y1='0' x2='1' y2='1'>
+                            <stop offset='0%' stop-color='#4C0111'/>
+                            <stop offset='25%' stop-color='#39010E'/>
+                            <stop offset='52%' stop-color='#25010B'/>
+                            <stop offset='78%' stop-color='#13010A'/>
+                            <stop offset='100%' stop-color='#090611'/>
+                        </linearGradient>
+
+                        <radialGradient id='redTopLeft' cx='0%' cy='0%' r='70%'>
+                            <stop offset='0%' stop-color='#E20A22' stop-opacity='0.92'/>
+                            <stop offset='30%' stop-color='#B40720' stop-opacity='0.70'/>
+                            <stop offset='62%' stop-color='#650317' stop-opacity='0.30'/>
+                            <stop offset='100%' stop-color='#17010A' stop-opacity='0'/>
+                        </radialGradient>
+
+                        <radialGradient id='softCenter' cx='44%' cy='48%' r='75%'>
+                            <stop offset='0%' stop-color='#520215' stop-opacity='0.34'/>
+                            <stop offset='58%' stop-color='#2B010C' stop-opacity='0.16'/>
+                            <stop offset='100%' stop-color='#090611' stop-opacity='0'/>
+                        </radialGradient>
+
+                        <radialGradient id='rightGlow' cx='100%' cy='50%' r='66%'>
+                            <stop offset='0%' stop-color='#B80720' stop-opacity='0.68'/>
+                            <stop offset='38%' stop-color='#7C0318' stop-opacity='0.40'/>
+                            <stop offset='100%' stop-color='#12010A' stop-opacity='0'/>
+                        </radialGradient>
+
+                        <radialGradient id='bottomDark' cx='50%' cy='100%' r='70%'>
+                            <stop offset='0%' stop-color='#000000' stop-opacity='0.34'/>
+                            <stop offset='100%' stop-color='#000000' stop-opacity='0'/>
+                        </radialGradient>
+
+                        <linearGradient id='waveRight' x1='0' y1='0' x2='1' y2='1'>
+                            <stop offset='0%' stop-color='#3A010F' stop-opacity='0.38'/>
+                            <stop offset='45%' stop-color='#8B031B' stop-opacity='0.72'/>
+                            <stop offset='100%' stop-color='#D60821' stop-opacity='0.82'/>
+                        </linearGradient>
+
+                        <linearGradient id='waveLeft' x1='0' y1='0' x2='1' y2='1'>
+                            <stop offset='0%' stop-color='#C90820' stop-opacity='0.38'/>
+                            <stop offset='50%' stop-color='#6B0318' stop-opacity='0.24'/>
+                            <stop offset='100%' stop-color='#15010B' stop-opacity='0'/>
+                        </linearGradient>
+
+                        <linearGradient id='iconGlow' x1='0' y1='0' x2='1' y2='1'>
+                            <stop offset='0%' stop-color='#D70823' stop-opacity='0.70'/>
+                            <stop offset='50%' stop-color='#8F0319' stop-opacity='0.54'/>
+                            <stop offset='100%' stop-color='#37010E' stop-opacity='0.36'/>
+                        </linearGradient>
+
+                        <pattern id='dotsStrong' x='0' y='0' width='18' height='18' patternUnits='userSpaceOnUse'>
+                            <circle cx='3' cy='3' r='1.25' fill='#B50720' opacity='0.55'/>
+                        </pattern>
+
+                        <pattern id='dotsSoft' x='0' y='0' width='18' height='18' patternUnits='userSpaceOnUse'>
+                            <circle cx='3' cy='3' r='1.1' fill='#C90820' opacity='0.34'/>
+                        </pattern>
+
+                    </defs>
+
+                    <rect width='1200' height='160' rx='18' ry='18' fill='url(#base)'/>
+                    <rect width='1200' height='160' rx='18' ry='18' fill='url(#redTopLeft)'/>
+                    <rect width='1200' height='160' rx='18' ry='18' fill='url(#softCenter)'/>
+                    <rect width='1200' height='160' rx='18' ry='18' fill='url(#rightGlow)'/>
+                    <rect width='1200' height='160' rx='18' ry='18' fill='url(#bottomDark)'/>
+
+                    <!-- Onda superior esquerda parecida com o menu -->
+                    <path d='M0 0 H260 C275 42 252 82 212 112 C170 143 91 130 0 154 Z' 
+                          fill='url(#waveLeft)'/>
+
+                    <path d='M0 0 H205 C218 44 190 83 145 109 C100 136 48 127 0 150 Z' 
+                          fill='#D80A22' 
+                          opacity='0.09'/>
+
+                    <path d='M0 0 H120 C135 45 106 91 66 118 C36 139 12 149 0 158 Z' 
+                          fill='#000000' 
+                          opacity='0.10'/>
+
+                    <path d='M245 -22 C268 38 238 78 196 108 C152 139 77 134 -10 160' 
+                          fill='none' 
+                          stroke='#D70823' 
+                          stroke-opacity='0.30' 
+                          stroke-width='1.4'/>
+
+                    <path d='M292 -28 C300 35 260 78 208 115 C150 156 75 148 -20 178' 
+                          fill='none' 
+                          stroke='#B50720' 
+                          stroke-opacity='0.22' 
+                          stroke-width='1.1'/>
+
+                    <!-- Onda grande direita -->
+                    <path d='M630 160 C720 118 760 55 850 31 C955 3 1046 42 1200 12 V160 Z' 
+                          fill='#2B010D' 
+                          opacity='0.62'/>
+
+                    <path d='M710 160 C790 104 828 47 925 25 C1030 1 1108 45 1200 30 V160 Z' 
+                          fill='url(#waveRight)'/>
+
+                    <path d='M805 160 C870 106 892 67 978 46 C1066 24 1123 53 1200 48 V160 Z' 
+                          fill='#D70823' 
+                          opacity='0.16'/>
+
+                    <path d='M672 160 C748 116 790 61 876 36 C980 7 1068 43 1210 18' 
+                          fill='none' 
+                          stroke='#E10A24' 
+                          stroke-opacity='0.36' 
+                          stroke-width='1.6'/>
+
+                    <path d='M777 160 C835 117 875 77 960 54 C1054 28 1128 59 1210 38' 
+                          fill='none' 
+                          stroke='#8F0319' 
+                          stroke-opacity='0.34' 
+                          stroke-width='1.2'/>
+
+                    <!-- Pontilhados próximos às bordas -->
+                    <rect x='1030' y='18' width='165' height='70' fill='url(#dotsSoft)' opacity='0.56'/>
+                    <rect x='32' y='106' width='150' height='52' fill='url(#dotsStrong)' opacity='0.38'/>
+                    <rect x='950' y='104' width='190' height='48' fill='url(#dotsSoft)' opacity='0.25'/>
+
+                    <!-- Círculo do ícone -->
+                    <circle cx='76' cy='80' r='44' fill='url(#iconGlow)' opacity='0.88'/>
+                    <circle cx='76' cy='80' r='44' fill='#000000' opacity='0.10'/>
+                    <circle cx='76' cy='80' r='43' fill='none' stroke='#D70823' stroke-opacity='0.18' stroke-width='1.2'/>
+
+                    <!-- Separador -->
+                    <path d='M152 38 V122' stroke='#FFFFFF' stroke-opacity='0.18' stroke-width='1.1' stroke-linecap='round'/>
+
+                    <!-- Detalhes soltos -->
+                    <circle cx='1088' cy='112' r='5.7' fill='none' stroke='#D70823' stroke-opacity='0.76' stroke-width='1.15'/>
+                    <circle cx='1142' cy='55' r='8.8' fill='none' stroke='#9A061D' stroke-opacity='0.44' stroke-width='1.05'/>
+                    <circle cx='244' cy='34' r='5.3' fill='none' stroke='#D70823' stroke-opacity='0.55' stroke-width='1.1'/>
+
+                    <path d='M1110 126 H1126 M1118 118 V134' stroke='#D70823' stroke-opacity='0.58' stroke-width='1.35' stroke-linecap='round'/>
+                    <path d='M250 124 H264 M257 117 V131' stroke='#D70823' stroke-opacity='0.52' stroke-width='1.25' stroke-linecap='round'/>
+
+                    <circle cx='1040' cy='31' r='1.15' fill='#D70823' opacity='0.46'/>
+                    <circle cx='1060' cy='31' r='1.15' fill='#D70823' opacity='0.42'/>
+                    <circle cx='1080' cy='31' r='1.15' fill='#D70823' opacity='0.38'/>
+
+                    <circle cx='64' cy='128' r='1.1' fill='#D70823' opacity='0.34'/>
+                    <circle cx='86' cy='136' r='1.1' fill='#D70823' opacity='0.30'/>
+                    <circle cx='108' cy='144' r='1.1' fill='#D70823' opacity='0.26'/>
+
+                    <!-- Acabamentos -->
+                    <path d='M18 157 H1182' stroke='#000000' stroke-opacity='0.22' stroke-width='2' stroke-linecap='round'/>
+                    <path d='M18 2 H1182' stroke='#FFFFFF' stroke-opacity='0.035' stroke-width='1' stroke-linecap='round'/>
+
+                    </svg>"
+                    )
+                  ImagePosition: =ImagePosition.Fill
+                  Width: =Parent.Width
+            - Container7:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  PaddingLeft: =If(Parent.Width < 600, 14, If(Parent.Width < 900, 18, 24))
+                  PaddingRight: =If(Parent.Width < 600, 14, If(Parent.Width < 900, 18, 24))
+                  Width: =Parent.Width
+                Children:
+                  - Label1:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =If(Parent.Width < 600, 42, 34)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =If(Parent.Width < 600, 17, If(Parent.Width < 900, 20, 22))
+                        Text: =cmpTlHeader.Titulo
+                        Width: =Parent.Width
+                  - Label2:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Color: =RGBA(166, 166, 166, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =If(Parent.Width < 600, 34, 22)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =If(Parent.Width < 600, 10.5, 12)
+                        Text: =cmpTlHeader.Subtitulo
+                        Width: =Parent.Width

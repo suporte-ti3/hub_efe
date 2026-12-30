@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="hero">
+  <h1>Diagnóstico Simples Nacional 2027</h1>
+  <p>Descubra em minutos o impacto da Reforma Tributária na sua empresa: score de preparação, risco de desenquadramento e recomendação entre o modelo Unificado e o Híbrido.</p>
+  <p style="margin-top:1.2rem">
+    {% if user.is_authenticated %}
+      <a class="btn" style="background:#fff;color:#0F4C81" href="{% url 'empresa_nova' %}">Iniciar novo diagnóstico</a>
+      <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="{% url 'painel' %}">Acessar painel</a>
+    {% else %}
+      <a class="btn" style="background:#fff;color:#0F4C81" href="{% url 'registro' %}">Iniciar diagnóstico</a>
+      <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="{% url 'login' %}">Já tenho conta</a>
+    {% endif %}
+  </p>
+</section>
+
+<div class="grid g3" style="margin-top:1.6rem">
+  <div class="panel"><h3>Carteira e crédito</h3><p class="muted">Analisamos o perfil dos seus clientes e a sensibilidade deles ao crédito de IBS/CBS.</p></div>
+  <div class="panel"><h3>Fornecedores</h3><p class="muted">Mapeamos a origem das compras e o potencial de crédito tributário.</p></div>
+  <div class="panel"><h3>Relatório consultivo</h3><p class="muted">PDF executivo com scores, plano de ação e prazos críticos.</p></div>
+</div>
+
+<div class="panel" style="margin-top:1.6rem">
+  <h2>Prazos críticos</h2>
+  <table>
+    <tr><th>Data</th><th>Evento</th></tr>
+    {% for data, texto in prazos %}<tr><td>{{ data }}</td><td>{{ texto }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

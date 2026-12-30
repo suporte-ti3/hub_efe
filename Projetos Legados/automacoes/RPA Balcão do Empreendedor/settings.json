@@ -1,0 +1,14 @@
+{
+  "client_template": "Prezado Cliente,\n\nSua solicitação na prefeitura com número {solicitacao} está em análise.\n\nDetalhes da Solicitação:\n- Interessado: {interessado}\n- Atividade: {atividade}\n- Assunto: {assunto}\n- Data de Cadastro: {data_cadastro}\n- Hora de Cadastro: {hora_cadastro}\n- Situação: {situacao}\nEstamos acompanhando o andamento da sua solicitação e manteremos você informado.\n\nAtenciosamente,\nGrupo EFE",
+  "sender": "suporte.ti3@grupoefe.com.br",
+  "recipients": [
+    "legalizacao@efecontabilidade.com.br",
+    "legalizacao2@efecontabilidade.com.br"
+  ],
+  "rules": {
+    "Análise aguardando avaliação do órgão analisador.": "cliente",
+    "Análise possui informativo(s) não atendido(s).": "legal",
+    "Análise indeferida.": "legal"
+  },
+  "simulation": false
+}

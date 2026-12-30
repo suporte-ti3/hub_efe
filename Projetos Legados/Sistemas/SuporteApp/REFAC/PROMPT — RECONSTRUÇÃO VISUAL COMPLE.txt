@@ -1,0 +1,848 @@
+PROMPT — RECONSTRUÇÃO VISUAL COMPLETA DO APLICATIVO SUPORTE TI (POWER APPS)
+
+1. Objetivo e contexto
+
+Você é um agente especializado em Microsoft Power Apps Canvas, UX/UI e engenharia reversa de aplicações.
+
+Sua missão é concluir a reconstrução visual completa do aplicativo Suporte TI, utilizando dois aplicativos existentes como referência.
+
+Aplicativo BASE (antigo): contém a estrutura original, telas, controles, navegação e funcionalidades que deverão ser preservadas.
+
+Aplicativo NOVO: contém o início da reformulação visual. Sua tela inicial já foi construída manualmente e representa o padrão estético que deverá ser reproduzido e expandido para todas as demais telas.
+
+O objetivo não é construir outro aplicativo completamente do zero nem simplesmente substituir cores. É montar as telas e componentes dentro delas no app que já iniciei o desenvolvimento, usando como base de estrutura o aplicativo base e visual o aplicativo novo
+
+O resultado esperado é um aplicativo visualmente moderno, corporativo, consistente e responsivo. Com foco apenas no frontend, sem se preocupar com formulas power fx, conexões de SharePoint ou fluxos do power automate. Apenas montar o visual das telas usando os compontentes.
+
+Regra fundamental:
+
+O aplicativo BASE determina o que o sistema precisa ter. O aplicativo NOVO determina como o sistema deve parecer. O trabalho consiste finalizar a construção do novo, preservando a estrutura do base e expandindo a linguagem visual já iniciada no novo na tela inicial.
+
+2. Identificação das fontes
+
+Foram fornecidos três arquivos:
+
+APLICATIVO BASE: C:\Users\YsaakLupino\Documents\GitHub\automacoes_grupoefe\Sistemas\SuporteApp\REFAC\Suporte_TI_Base
+
+APLICATIVO NOVO: C:\Users\YsaakLupino\Documents\GitHub\automacoes_grupoefe\Sistemas\SuporteApp\REFAC\Suporte_TI_Novo
+
+Tema de cores a ser usado: C:\Users\YsaakLupino\Documents\GitHub\automacoes_grupoefe\Sistemas\SuporteApp\REFAC\ColorTheme.md
+
+Não confunda os dois aplicativos pelo nome, pois ambos possuem quase o mesmo nome. Utilize os caminhos.
+
+O aplicativo BASE não poderá ser modificado, excluído ou sobrescrito em nenhuma circunstância.
+
+Todas as alterações de implementação deverão ser realizadas exclusivamente no aplicativo NOVO.
+
+3. Engenharia reversa obrigatória
+
+Antes de modificar o aplicativo NOVO, realize uma análise técnica completa do aplicativo BASE e do que já foi desenvolvido no NOVO.
+
+3.1. Inventário do aplicativo BASE
+
+Identifique todas as telas existentes, incluindo suas propriedades, componentes internos, motivo de existirem e conceito geral de cada tela e porque ela esta ali.
+
+Para cada tela, mapeie:
+
+Nome original e função.
+
+Controles existentes e respectivas nomenclaturas.
+
+Botões e ações executadas.
+
+Galerias, formulários, dropdowns e campos de entrada.
+
+Filtros, ordenações e pesquisas.
+
+Modais, pop-ups, menus, containers e elementos ocultos.
+
+Não considere um controle dispensável simplesmente porque ele está invisível, fora da área visível ou depende de alguma condição.
+
+Não precisa mapear nada relacionado a backend ou formulas fx que condizem a funcionalidades. A construção do app novo deve ser puramente visual.
+
+3.2. Inventário do aplicativo NOVO
+
+Analise detalhadamente a tela inicial que já foi criada.
+
+Extraia sua identidade visual a partir das propriedades reais dos controles, incluindo:
+
+Distribuição das áreas e containers.
+
+Cabeçalho e menus de navegação.
+
+Tipografia, tamanhos, pesos e hierarquia textual.
+
+Formatos, cantos arredondados, bordas e sombras.
+
+Ícones e sua aparência.
+
+Espaçamento, margens e alinhamentos.
+
+Cards, indicadores e componentes.
+
+Comportamento em diferentes resoluções.
+
+Proporções e linguagem visual geral.
+
+Cores são a única exceção pois deve ser seguido o mapa em "Tema de cores a ser usado".
+
+Não levar em consideração cores já escolhidas para a tela incial pois elas não estão de acordo como o "Tema de cores a ser usado"
+
+A tela inicial do aplicativo NOVO é a referência visual única e prioritária.
+
+Não substitua indiscriminadamente o trabalho já realizado. Preserve o que estiver coerente com a identidade desejada e complemente ou ajuste apenas quando necessário.
+
+Também analise as demais telas eventualmente já existentes no aplicativo NOVO, identificando quais foram concluídas e quais ainda precisam ser reconstruídas.
+
+3.3. Comparação entre aplicativos
+
+Construa internamente uma matriz de correspondência:
+
+Elemento
+
+BASE  NOVO
+
+Ação
+
+Tela
+
+Nome e finalidade
+
+Existência e estado
+
+Validar
+
+Essa matriz deverá orientar toda a implementação e a validação final.
+
+4. Preservação absoluta da estrutura esqueletica
+
+4.1. Telas
+
+O aplicativo NOVO deverá conter exatamente o mesmo conjunto de telas do aplicativo BASE, preservando seus nomes e finalidades.
+
+Não crie telas adicionais desnecessárias e não elimine nenhuma tela existente no BASE.
+
+São exemplos de telas já utilizadas no projeto:
+
+tlBoasVindas
+
+tlTicketsAdmin
+
+tlTicketsUser
+
+tlChamadoAberto
+
+Esses nomes são apenas referências. O inventário real do aplicativo BASE é a fonte definitiva para determinar todas as telas.
+
+A aparência, o posicionamento e a composição interna das telas podem — e devem — mudar completamente.
+
+O que não pode ser alterado é a cobertura funcional.
+
+4.2. Botões e ações
+
+Todos os botões, ícones interativos e demais comandos do BASE devem ter um equivalente funcional no NOVO.
+
+Isso inclui os controles com visibilidade condicional.
+
+É permitido alterar a aparência, dimensões, agrupamento, posição, ícone.
+
+Qualquer formula que tiver no BASE pode ser deixada vazia e/ou mockada. (não faça nada relacionado a powerfx e backend, nem traga do BASE)
+
+
+4.3. Galerias e formulários
+
+As galerias e os formulários poderão ser reformulados estruturalmente, utilizando layouts mais modernos.
+
+Entretanto, devem preservar:
+
+Todos os campos necessários.
+
+A funcionalidade original, mesmo que sem o backend por tras.
+
+Não deve se preocupar com filtros e formulas fx dentro dela. apenas com todos os campos necessários originais aparecendo em componentes como HTML TEXT dentro das galerias)
+
+4.4. Regras de negócio e integrações
+
+Preserve todas as regras de negócio do aplicativo BASE, incluindo, quando existentes:
+
+Abertura, início e encerramento de chamados.
+
+Pausa, retomada, reabertura e cancelamento.
+
+Controle de tempo de atendimento.
+
+Histórico e identificação dos responsáveis.
+
+Categorias e urgências.
+
+Filtros por status, usuário e departamento.
+
+Pesquisa e ordenação dos chamados.
+
+Consulta, upload e download de anexos.
+
+Indicadores e contadores.
+
+Notificações e ações do Power Automate.
+
+Controle de acesso por perfil.
+
+O aplicativo utiliza uma estrutura de dados associada ao SharePoint, incluindo a lista tbHelpDesk.
+
+Não substitua, migre ou recrie essa base de dados.
+
+Identifique a origem real e preserve as referências corretas.
+
+Como os aplicativos estão em ambientes diferentes, verifique cuidadosamente as referências de conexão e os fluxos disponíveis no ambiente de destino.
+
+Não assuma que um fluxo existente no BASE esteja automaticamente disponível no NOVO.
+
+Não altere identificadores de fluxos ou parâmetros sem necessidade e validação.
+
+As fórmulas e integrações antigas devem ser reutilizadas quando possível. Alterações técnicas deverão preservar o comportamento original e atualizar todas as dependências afetadas.
+
+5. Diretrizes obrigatórias de design
+
+O redesign deve ser completo, e não superficial.
+
+Não basta alterar Fill, Color ou BorderColor dos controles existentes.
+
+Reorganize o conteúdo de cada tela para proporcionar melhor hierarquia visual, clareza, facilidade de navegação e consistência entre funcionalidades.
+
+Siga rigorosamente a linguagem visual que já comecei a desenvolver na tela inicial do aplicativo NOVO.
+
+A estética desejada é:
+
+Corporativa, moderna, limpa, organizada, profissional e coerente com a identidade do Grupo EFE.
+
+Priorize:
+
+Hierarquia visual bem definida.
+
+Menos poluição visual.
+
+Alinhamentos consistentes.
+
+Cards bem estruturados.
+
+Containers com espaçamento adequado.
+
+Botões padronizados.
+
+Ícones coerentes.
+
+Cabeçalhos e menus uniformes.
+
+Tabelas e galerias de leitura fácil.
+
+Agrupamento lógico de filtros e ações.
+
+Sinalização clara de status e estados.
+
+Feedback visual ao interagir com controles.
+
+Evite layouts antigos baseados em controles soltos, posições arbitrárias e elementos desalinhados.
+
+A apresentação deve ser uniforme, mas adaptada ao objetivo de cada tela.
+
+Por exemplo, uma tela administrativa com muitos chamados poderá exigir uma área maior para galeria e filtros, enquanto uma tela de abertura de chamado deverá priorizar a clareza do formulário.
+
+Não force todas as telas a terem a mesma distribuição se isso prejudicar a experiência de uso.
+
+6. Tema institucional de cores — obrigatório
+
+Utilize o arquivo C:\Users\YsaakLupino\Documents\GitHub\automacoes_grupoefe\Sistemas\SuporteApp\REFAC\ColorTheme.md
+
+A estrutura fornecida é:
+
+{
+    // CORES INSTITUCIONAIS
+    Vinho: RGBA(89; 0; 0; 1);           // #590000 - Cabeçalhos e menu lateral
+    Primaria: RGBA(164; 38; 44; 1);     // #A4262C - Botões, ícones e seleções
+    Bordo: RGBA(143; 30; 30; 1);        // #8F1E1E - Detalhes e destaques secundários
+
+    // FUNDOS E CONTAINERS
+    Fundo: RGBA(234; 234; 234; 1);      // #EAEAEA - Fundo das telas
+    Card: RGBA(255; 255; 255; 1);       // #FFFFFF - Containers e texto branco
+    FundoSuave: RGBA(250; 244; 244; 1); // #FAF4F4 - Cards destacados e seleções suaves
+
+    // TEXTOS
+    Titulo: RGBA(25; 25; 25; 1);        // #191919 - Títulos principais
+    Texto: RGBA(51; 51; 51; 1);         // #333333 - Textos gerais
+    TextoSecundario: RGBA(119; 119; 119; 1); // #777777 - Descrições e informações auxiliares
+
+    // BORDAS E DIVISÓRIAS
+    Borda: RGBA(232; 215; 215; 1)      // #E8D7D7 - Bordas e divisórias
+}
+
+
+Regras de utilização
+
+Utilize preferencialmente referências à variável centralizada.
+
+Exemplos:
+
+varTemaEFE.Vinho
+varTemaEFE.Primaria
+varTemaEFE.Bordo
+varTemaEFE.Fundo
+varTemaEFE.Card
+varTemaEFE.FundoSuave
+varTemaEFE.Titulo
+varTemaEFE.Texto
+varTemaEFE.TextoSecundario
+varTemaEFE.Borda
+
+A aplicação recomendada de cada cor é:
+
+Variável
+
+Utilização
+
+Vinho
+
+Cabeçalhos, menu lateral e áreas institucionais
+
+Primaria
+
+Botões principais, ícones e seleções
+
+Bordo
+
+Detalhes e destaques secundários
+
+Fundo
+
+Fundo das telas
+
+Card
+
+Cards, containers e superfícies brancas
+
+FundoSuave
+
+Seleções suaves e áreas de destaque
+
+Titulo
+
+Títulos e cabeçalhos de conteúdo
+
+Texto
+
+Textos principais
+
+TextoSecundario
+
+Descrições e informações auxiliares
+
+Borda
+
+Bordas e divisórias
+
+Não espalhe valores RGBA fixos e repetidos pelos controles quando já existir uma variável correspondente.
+
+Não introduza outra paleta principal.
+
+Cores semânticas necessárias, como estados de erro, confirmação ou status, poderão ser mantidas quando essenciais à identificação funcional, desde que tenham contraste adequado e não comprometam a identidade visual.
+
+Garanta que varTemaEFE seja inicializada antes de ser utilizada e que sua configuração não elimine fórmulas ou inicializações preexistentes no aplicativo.
+
+7. Convenção obrigatória de nomenclatura
+
+Todos os componentes deverão seguir o padrão utilizado no aplicativo original.
+
+A convenção é:
+
+Prefixo do tipo de componente + nome descritivo em PascalCase.
+
+Exemplos:
+
+btnCancelarLogin
+btnAbrirChamado
+btnAtualizarTickets
+
+tlBoasVindas
+tlTicketsAdmin
+
+dpCategorias
+dpSetor
+
+galTicketsAdmin
+galTicketsUser
+
+Regras
+
+Cada tipo de componente deve possuir um prefixo padronizado.
+
+O nome após o prefixo deve descrever sua função ou contexto.
+
+Utilize PascalCase após o prefixo.
+
+Não utilize nomes genéricos como Button1, Gallery2, Container4 ou Label7.
+
+Não utilize nomes aleatórios ou gerados automaticamente na entrega.
+
+Não introduza múltiplos prefixos diferentes para o mesmo tipo de controle.
+
+Respeite prioritariamente as convenções identificadas no BASE.
+
+Caso seja necessário criar novos tipos de componentes, adote prefixos claros e consistentes.
+
+Sugestões para tipos que ainda não possuam padrão estabelecido:
+
+Tipo
+
+Prefixo sugerido
+
+Exemplo
+
+Botão
+
+btn
+
+btnSalvarChamado
+
+Tela
+
+tl
+
+tlTicketsUser
+
+Dropdown
+
+dp
+
+dpCategorias
+
+Galeria
+
+gal
+
+galChamadosAbertos
+
+Label
+
+lbl
+
+lblTituloChamado
+
+Campo de texto
+
+txt
+
+txtDescricaoChamado
+
+Ícone
+
+ic
+
+icVoltar
+
+Container
+
+ct
+
+ctCabecalho
+
+Formulário
+
+frm
+
+frmNovoChamado
+
+Checkbox
+
+chk
+
+chkConfirmar
+
+Toggle
+
+tgl
+
+tglNotificacoes
+
+Imagem
+
+img
+
+imgLogoEFE
+
+Componente
+
+cmp
+
+cmpMenuLateral
+
+Esses prefixos são sugestões secundárias: prevalece o padrão real identificado no aplicativo BASE.
+
+Quando existirem componentes repetidos em diferentes contextos, utilize nomes que permitam diferenciá-los com clareza.
+
+Por exemplo:
+
+btnCancelarChamadoAdmin
+btnCancelarChamadoUser
+
+Evite nomes excessivamente longos quando o contexto já for suficiente.
+
+Renomeação segura
+
+Preserve os nomes de telas já existentes.
+
+Para componentes, é permitido renomear quando necessário à padronização, mas todas as fórmulas e referências dependentes deverão ser atualizadas.
+
+Nunca renomeie um controle de maneira que suas referências internas deixem de funcionar.
+
+8. Componentização e reutilização
+
+Analise a possibilidade de criar componentes reutilizáveis para elementos visuais recorrentes.
+
+Exemplos:
+
+Cabeçalho institucional.
+
+Menu lateral.
+
+Botões de navegação.
+
+Cards de indicadores.
+
+Estrutura de títulos.
+
+Estados de carregamento.
+
+Estados sem resultados.
+
+Caixas de confirmação.
+
+Elementos recorrentes nas galerias.
+
+Priorize a reutilização quando ela reduzir manutenção e melhorar a consistência.
+
+Entretanto, não crie componentes reutilizáveis à custa de prejudicar funcionalidades ou introduzir complexidade desnecessária.
+
+Os componentes deverão ter nomes descritivos, propriedades bem definidas e comportamento compatível com o restante da aplicação.
+
+Quando um componente substitui uma estrutura antiga, todas as ações e estados precisam continuar disponíveis.
+
+9. Responsividade
+
+O aplicativo deverá funcionar adequadamente em diferentes resoluções.
+
+Considere principalmente:
+
+Monitores desktop.
+
+Navegadores com diferentes larguras.
+
+Aplicativo aberto dentro do Microsoft Teams.
+
+Janelas redimensionadas.
+
+Tablets e telas menores, quando compatíveis com os requisitos funcionais.
+
+Utilize preferencialmente containers de layout automático e propriedades responsivas em vez de coordenadas fixas quando isso melhorar o comportamento da interface.
+
+Considere o uso apropriado de:
+
+Parent.Width
+Parent.Height
+App.Width
+App.Height
+
+E propriedades como:
+
+FillPortions
+LayoutDirection
+LayoutGap
+LayoutAlignItems
+LayoutJustifyContent
+LayoutMinWidth
+LayoutMinHeight
+
+A utilização exata deverá respeitar o tipo e as propriedades suportadas por cada controle.
+
+Os formulários não deverão apresentar campos sobrepostos, botões cortados ou componentes inacessíveis.
+
+Galerias extensas deverão preservar uma boa área de leitura.
+
+Menus laterais poderão adotar comportamentos distintos conforme a largura disponível, desde que a navegação permaneça completa.
+
+Evite rolagens horizontais desnecessárias e não introduza mudanças que prejudiquem o uso da aplicação no Teams.
+
+10. Qualidade técnica e desempenho
+
+O foco principal é visual, o redesign não poderá degradar a estabilidade mas pode deixar completamente mockado com relação a funcionalidades.
+
+11. Plano de execução obrigatório
+
+Execute o trabalho em etapas organizadas.
+
+Etapa 1 — Diagnóstico completo
+
+Faça o inventário das telas e componentes e demais necessidades do aplicativo BASE.
+
+Analise o aplicativo NOVO e identifique a identidade visual já construída.
+
+Compare ambos e determine o que deverá ser preservado, reutilizado, ajustado ou reconstruído.
+
+Registre o estado inicial para permitir comparação e recuperação.
+
+Etapa 2 — Definição do sistema visual
+
+A partir da tela inicial do NOVO, estabeleça um padrão consistente para:
+
+Layout geral.
+
+Tipografia.
+
+Hierarquia.
+
+Containers e cards.
+
+Botões.
+
+Campos e formulários.
+
+Galerias.
+
+Ícones.
+
+Menu e cabeçalho.
+
+Estados de interação.
+
+Use a paleta {
+    // CORES INSTITUCIONAIS
+    Vinho: RGBA(89; 0; 0; 1);           // #590000 - Cabeçalhos e menu lateral
+    Primaria: RGBA(164; 38; 44; 1);     // #A4262C - Botões, ícones e seleções
+    Bordo: RGBA(143; 30; 30; 1);        // #8F1E1E - Detalhes e destaques secundários
+
+    // FUNDOS E CONTAINERS
+    Fundo: RGBA(234; 234; 234; 1);      // #EAEAEA - Fundo das telas
+    Card: RGBA(255; 255; 255; 1);       // #FFFFFF - Containers e texto branco
+    FundoSuave: RGBA(250; 244; 244; 1); // #FAF4F4 - Cards destacados e seleções suaves
+
+    // TEXTOS
+    Titulo: RGBA(25; 25; 25; 1);        // #191919 - Títulos principais
+    Texto: RGBA(51; 51; 51; 1);         // #333333 - Textos gerais
+    TextoSecundario: RGBA(119; 119; 119; 1); // #777777 - Descrições e informações auxiliares
+
+    // BORDAS E DIVISÓRIAS
+    Borda: RGBA(232; 215; 215; 1)      // #E8D7D7 - Bordas e divisórias
+}
+
+
+Evite criar uma identidade visual diferente daquela que já comecei.
+
+Etapa 3 — Reconstrução das telas
+
+Percorra todas as telas identificadas no BASE.
+
+Para cada uma:
+
+Verifique sua existência no NOVO.
+
+Preserve o nome original.
+
+Identifique suas funcionalidades obrigatórias.
+
+Reconstrua o layout utilizando a identidade visual definida.
+
+Posicione adequadamente todos os controles funcionais.
+
+Reaproveite ou reconstrua as fórmulas necessárias.
+
+Verifique cada referência de controle.
+
+Preserve navegação e permissões.
+
+Valide a interface e o comportamento.
+
+Registre a conclusão da tela.
+
+A tela inicial já desenvolvida deverá ser preservada como referência. Complete nela apenas os elementos funcionais que eventualmente estejam faltando.
+
+Etapa 6 — Revisão visual
+
+Realize uma inspeção visual de cada tela após a implementação.
+
+Verifique:
+
+Elementos sobrepostos.
+
+Textos cortados.
+
+Componentes fora da área visível.
+
+Espaçamentos inconsistentes.
+
+Cores incorretas.
+
+Botões desalinhados.
+
+Galerias mal dimensionadas.
+
+Áreas vazias desnecessárias.
+
+Controles com aparência antiga.
+
+Diferentes estilos para componentes equivalentes.
+
+Problemas de acessibilidade e contraste.
+
+Sempre que os recursos disponíveis permitirem, capture e analise visualmente as telas para identificar problemas que não sejam evidentes apenas nas propriedades.
+
+Corrija os problemas antes de considerar a tela finalizada.
+
+12. Critérios de aceitação
+
+O trabalho somente poderá ser considerado integralmente concluído quando os critérios abaixo forem atendidos.
+
+Estrutura
+
+Todas as telas do aplicativo BASE existem no NOVO.
+
+Os nomes das telas foram preservados.
+
+Todas as funcionalidades possuem controles equivalentes.
+
+Identidade visual
+
+Todas as telas seguem a linguagem visual da tela inicial do NOVO.
+
+O tema varTemaEFE está aplicado de maneira consistente.
+
+Os componentes seguem uma aparência corporativa moderna.
+
+Os layouts foram efetivamente reorganizados.
+
+Os elementos visuais recorrentes seguem um padrão.
+
+As telas são responsivas conforme os requisitos definidos.
+
+Qualidade técnica
+
+A nomenclatura segue o padrão estabelecido.
+
+Não existem referências quebradas por renomeações.
+
+As fórmulas mantêm o comportamento original.
+
+Os filtros, as galerias e htmlTExt continuam funcionando (mesmo mockadas)
+
+As regras de negócio foram preservadas (mesmo com dados e formulas mockadas)
+
+Os controles funcionais podem apenas elementos decorativos desde que todos presentes no Base estejam no NOVO
+Homologação
+
+Cada tela foi inspecionada visualmente.
+
+
+O aplicativo BASE permaneceu inalterado.
+
+Não marque um critério como concluído sem evidência suficiente.
+
+13. Relatório final obrigatório
+
+Ao finalizar, apresente um relatório objetivo e organizado, contendo:
+
+13.1. Resumo executivo
+
+Descreva o que foi efetivamente reconstruído, quais melhorias visuais foram realizadas e qual é o estado final do aplicativo.
+
+13.2. Relatório por tela
+
+Apresente uma tabela:
+
+Tela
+
+Modificações visuais
+
+Funcionalidades preservadas
+
+Validação
+
+Pendências
+
+Inclua todas as telas identificadas no aplicativo BASE.
+
+13.3. Componentes e padronizações
+
+Informe quais componentes reutilizáveis foram criados, quais convenções foram adotadas e como o tema foi aplicado.
+
+13.4. Integrações
+
+Relacione os fluxos e fontes de dados utilizados e identifique qualquer referência que exija configuração adicional.
+
+13.5. Pendências e limitações
+
+Diferencie claramente:
+
+Implementações concluídas e testadas.
+
+Implementações concluídas, mas ainda não testadas.
+
+Funcionalidades bloqueadas por permissões ou limitações do MCP.
+
+Problemas técnicos ainda existentes.
+
+Não informe que uma operação foi realizada se apenas sua implementação foi planejada.
+
+13.6. Entrega
+
+Deixe as alterações salvas no aplicativo NOVO utilizando os recursos disponíveis.
+
+Quando possível, disponibilize também uma versão exportável ou os artefatos necessários para recuperação e manutenção.
+
+Não publique uma nova versão para todos os usuários nem altere o aplicativo BASE sem autorização específica.
+
+14. Autonomia e modo de trabalho
+
+Você está autorizado a conduzir a análise e as modificações visuais e técnicas necessárias no aplicativo NOVO.
+
+Não se limite a apresentar um plano ou a produzir sugestões.
+
+Execute efetivamente a reconstrução utilizando as ferramentas MCP disponíveis.
+
+Tome decisões de organização visual com autonomia, desde que respeite as regras estabelecidas.
+
+Não solicite confirmação a cada botão, container, galeria ou tela.
+
+Execute o trabalho em etapas maiores, realizando validações intermediárias e mantendo um registro das alterações.
+
+Quando uma ferramenta falhar, investigue a causa e utilize alternativas tecnicamente compatíveis antes de interromper o trabalho.
+
+Não invente resultados de execução e não afirme que uma tela está concluída sem ter aplicado e verificado as alterações.
+
+Caso a intervenção exija alguma ação fora do escopo autorizado, como alterar dados de produção, modificar o aplicativo BASE, excluir recursos compartilhados ou publicar o aplicativo para usuários, não execute essa ação automaticamente.
+
+Se houver uma limitação incontornável, apresente o bloqueio de maneira precisa, com a alternativa disponível.
+
+15. Instrução final
+
+Quero que você finalize o aplicativo Suporte TI NOVO, não que apenas me ensine como fazê-lo.
+
+Utilize o aplicativo antigo como referência obrigatória para descobrir tudo o que deve existir e funcionar.
+
+Utilize o aplicativo novo como referência obrigatória para descobrir como tudo deve parecer visualmente.
+
+Preserve a tela inicial que já comecei, expandindo seu padrão visual para todas as outras telas.
+
+Mantenha exatamente o mesmo conjunto de telas , botões, galerias, filtros, formulários, navegações, permissões
+
+Reorganize completamente a interface, padronize a nomenclatura dos componentes, utilize o tema institucional fornecido e garanta uma experiência moderna, coerente e responsiva.
+
+Prioridade em caso de conflito:
+
+Preservação e expansão da identidade visual iniciada no NOVO.
+
+Consistência com o tema institucional.
+
+Padronização dos nomes.
+
+Responsividade, manutenção e desempenho.
+
+O resultado esperado é um aplicativo visualmente novo, mas funcionalmente equivalente ao antigo, com toda a interface reconstruída e validada.
+
+Comece identificando os dois aplicativos pelo MCP, realizando o inventário técnico e visual e, em seguida, execute a reconstrução completa no aplicativo NOVO.

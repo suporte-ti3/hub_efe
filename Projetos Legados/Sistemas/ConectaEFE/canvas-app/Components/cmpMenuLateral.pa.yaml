@@ -1,0 +1,725 @@
+ComponentDefinitions:
+  cmpMenuLateral:
+    DefinitionType: CanvasComponent
+    CustomProperties:
+      MenuAtivo:
+        PropertyKind: Input
+        DisplayName: MenuAtivo
+        Description: Uma propriedade personalizada
+        DataType: Text
+        Default: =""
+      OnSelectCentral:
+        PropertyKind: Event
+        DisplayName: OnSelectCentral
+        Description: Uma propriedade personalizada
+        ReturnType: None
+        Default: =false
+      OnSelectComunicados:
+        PropertyKind: Event
+        DisplayName: OnSelectComunicados
+        Description: Uma propriedade personalizada
+        ReturnType: None
+        Default: =false
+      OnSelectDocumentos:
+        PropertyKind: Event
+        DisplayName: OnSelectDocumentos
+        Description: Uma propriedade personalizada
+        ReturnType: None
+        Default: =false
+      OnSelectFerramentas:
+        PropertyKind: Event
+        DisplayName: OnSelectFerramentas
+        Description: Uma propriedade personalizada
+        ReturnType: None
+        Default: =false
+      OnSelectInicio:
+        PropertyKind: Event
+        DisplayName: OnSelectInicio
+        Description: Uma propriedade personalizada
+        ReturnType: None
+        Default: =false
+      OnSelectOnboarding:
+        PropertyKind: Event
+        DisplayName: OnSelectOnboarding
+        Description: Uma propriedade personalizada
+        ReturnType: None
+        Default: =false
+    Properties:
+      Height: =If(App.Width < 600, 72, App.Height)
+      Width: =If(App.Width < 600, App.Width, If(App.Width < 900, 76, If(App.Width < 1200, 220, 280)))
+    Children:
+      - imgBgMenuLateral_1:
+          Control: Image
+          Properties:
+            AutoDisableOnSelect: =false
+            BorderColor: =RGBA(89, 0, 0, 1)
+            Height: =Parent.Height
+            Image: |-
+              ="data:image/svg+xml;utf8," &
+              EncodeUrl(
+              "<svg xmlns='http://www.w3.org/2000/svg' width='280' height='900' viewBox='0 0 280 900' preserveAspectRatio='none'>
+
+              <defs>
+
+                  <linearGradient id='base' x1='0' y1='0' x2='1' y2='1'>
+                      <stop offset='0%' stop-color='#4C0111'/>
+                      <stop offset='25%' stop-color='#39010E'/>
+                      <stop offset='52%' stop-color='#25010B'/>
+                      <stop offset='78%' stop-color='#13010A'/>
+                      <stop offset='100%' stop-color='#090611'/>
+                  </linearGradient>
+
+                  <radialGradient id='redTopLeft' cx='0%' cy='0%' r='70%'>
+                      <stop offset='0%' stop-color='#E20A22' stop-opacity='0.92'/>
+                      <stop offset='30%' stop-color='#B40720' stop-opacity='0.70'/>
+                      <stop offset='62%' stop-color='#650317' stop-opacity='0.30'/>
+                      <stop offset='100%' stop-color='#17010A' stop-opacity='0'/>
+                  </radialGradient>
+
+                  <radialGradient id='softCenter' cx='44%' cy='48%' r='75%'>
+                      <stop offset='0%' stop-color='#520215' stop-opacity='0.34'/>
+                      <stop offset='58%' stop-color='#2B010C' stop-opacity='0.16'/>
+                      <stop offset='100%' stop-color='#090611' stop-opacity='0'/>
+                  </radialGradient>
+
+                  <radialGradient id='rightGlow' cx='100%' cy='50%' r='66%'>
+                      <stop offset='0%' stop-color='#B80720' stop-opacity='0.68'/>
+                      <stop offset='38%' stop-color='#7C0318' stop-opacity='0.40'/>
+                      <stop offset='100%' stop-color='#12010A' stop-opacity='0'/>
+                  </radialGradient>
+
+                  <radialGradient id='bottomDark' cx='50%' cy='100%' r='70%'>
+                      <stop offset='0%' stop-color='#000000' stop-opacity='0.34'/>
+                      <stop offset='100%' stop-color='#000000' stop-opacity='0'/>
+                  </radialGradient>
+
+                  <linearGradient id='waveRight' x1='0' y1='0' x2='1' y2='1'>
+                      <stop offset='0%' stop-color='#3A010F' stop-opacity='0.38'/>
+                      <stop offset='45%' stop-color='#8B031B' stop-opacity='0.72'/>
+                      <stop offset='100%' stop-color='#D60821' stop-opacity='0.82'/>
+                  </linearGradient>
+
+                  <linearGradient id='waveLeft' x1='0' y1='0' x2='1' y2='1'>
+                      <stop offset='0%' stop-color='#C90820' stop-opacity='0.38'/>
+                      <stop offset='50%' stop-color='#6B0318' stop-opacity='0.24'/>
+                      <stop offset='100%' stop-color='#15010B' stop-opacity='0'/>
+                  </linearGradient>
+
+                  <linearGradient id='iconGlow' x1='0' y1='0' x2='1' y2='1'>
+                      <stop offset='0%' stop-color='#D70823' stop-opacity='0.70'/>
+                      <stop offset='50%' stop-color='#8F0319' stop-opacity='0.54'/>
+                      <stop offset='100%' stop-color='#37010E' stop-opacity='0.36'/>
+                  </linearGradient>
+
+                  <pattern id='dotsStrong' x='0' y='0' width='18' height='18' patternUnits='userSpaceOnUse'>
+                      <circle cx='3' cy='3' r='1.25' fill='#B50720' opacity='0.55'/>
+                  </pattern>
+
+                  <pattern id='dotsSoft' x='0' y='0' width='18' height='18' patternUnits='userSpaceOnUse'>
+                      <circle cx='3' cy='3' r='1.1' fill='#C90820' opacity='0.34'/>
+                  </pattern>
+
+              </defs>
+
+              <rect width='280' height='900' fill='url(#base)'/>
+              <rect width='280' height='900' fill='url(#redTopLeft)'/>
+              <rect width='280' height='900' fill='url(#softCenter)'/>
+              <rect width='280' height='900' fill='url(#rightGlow)'/>
+              <rect width='280' height='900' fill='url(#bottomDark)'/>
+
+              <!-- Onda superior esquerda, mesma linguagem do título, redesenhada para o menu lateral -->
+              <path d='M0 0 H142 C158 92 139 176 99 245 C65 304 24 344 0 420 Z'
+                    fill='url(#waveLeft)'/>
+
+              <path d='M0 0 H114 C128 96 101 183 60 254 C34 300 12 347 0 405 Z'
+                    fill='#D80A22'
+                    opacity='0.09'/>
+
+              <path d='M0 0 H72 C85 105 61 203 34 280 C18 328 7 366 0 426 Z'
+                    fill='#000000'
+                    opacity='0.10'/>
+
+              <path d='M139 -34 C162 80 138 169 95 240 C57 303 18 352 -12 430'
+                    fill='none'
+                    stroke='#D70823'
+                    stroke-opacity='0.30'
+                    stroke-width='1.4'/>
+
+              <path d='M168 -42 C178 75 145 174 92 260 C49 330 8 408 -24 520'
+                    fill='none'
+                    stroke='#B50720'
+                    stroke-opacity='0.22'
+                    stroke-width='1.1'/>
+
+              <!-- Núcleo visual superior para manter a assinatura do SVG de título -->
+              <circle cx='76' cy='86' r='44' fill='url(#iconGlow)' opacity='0.88'/>
+              <circle cx='76' cy='86' r='44' fill='#000000' opacity='0.10'/>
+              <circle cx='76' cy='86' r='43' fill='none' stroke='#D70823' stroke-opacity='0.18' stroke-width='1.2'/>
+              <path d='M38 154 H238' stroke='#FFFFFF' stroke-opacity='0.16' stroke-width='1.1' stroke-linecap='round'/>
+
+              <!-- Onda inferior direita, equivalente à onda grande direita do título -->
+              <path d='M100 900 C125 820 177 790 205 716 C236 632 228 548 280 452 V900 Z'
+                    fill='#2B010D'
+                    opacity='0.62'/>
+
+              <path d='M135 900 C154 819 204 775 224 690 C244 602 244 510 280 395 V900 Z'
+                    fill='url(#waveRight)'/>
+
+              <path d='M172 900 C184 824 223 793 245 724 C265 663 258 584 280 515 V900 Z'
+                    fill='#D70823'
+                    opacity='0.16'/>
+
+              <path d='M121 900 C146 820 196 781 220 705 C244 628 247 531 286 430'
+                    fill='none'
+                    stroke='#E10A24'
+                    stroke-opacity='0.36'
+                    stroke-width='1.6'/>
+
+              <path d='M166 900 C187 838 229 799 254 732 C273 682 264 610 288 548'
+                    fill='none'
+                    stroke='#8F0319'
+                    stroke-opacity='0.34'
+                    stroke-width='1.2'/>
+
+              <!-- Pontilhados próximos às bordas, como no título -->
+              <rect x='210' y='24' width='88' height='112' fill='url(#dotsSoft)' opacity='0.56'/>
+              <rect x='24' y='646' width='76' height='126' fill='url(#dotsStrong)' opacity='0.38'/>
+              <rect x='204' y='754' width='96' height='112' fill='url(#dotsSoft)' opacity='0.25'/>
+
+              <!-- Detalhes soltos -->
+              <circle cx='222' cy='188' r='5.7' fill='none' stroke='#D70823' stroke-opacity='0.76' stroke-width='1.15'/>
+              <circle cx='48' cy='508' r='5.7' fill='none' stroke='#D70823' stroke-opacity='0.70' stroke-width='1.15'/>
+              <circle cx='218' cy='606' r='8.8' fill='none' stroke='#9A061D' stroke-opacity='0.44' stroke-width='1.05'/>
+              <circle cx='78' cy='790' r='5.3' fill='none' stroke='#D70823' stroke-opacity='0.55' stroke-width='1.1'/>
+
+              <path d='M238 244 H254 M246 236 V252' stroke='#D70823' stroke-opacity='0.58' stroke-width='1.35' stroke-linecap='round'/>
+              <path d='M54 836 H68 M61 829 V843' stroke='#D70823' stroke-opacity='0.52' stroke-width='1.25' stroke-linecap='round'/>
+
+              <circle cx='220' cy='36' r='1.15' fill='#D70823' opacity='0.46'/>
+              <circle cx='240' cy='36' r='1.15' fill='#D70823' opacity='0.42'/>
+              <circle cx='260' cy='36' r='1.15' fill='#D70823' opacity='0.38'/>
+
+              <circle cx='58' cy='684' r='1.1' fill='#D70823' opacity='0.34'/>
+              <circle cx='78' cy='706' r='1.1' fill='#D70823' opacity='0.30'/>
+              <circle cx='98' cy='728' r='1.1' fill='#D70823' opacity='0.26'/>
+
+              <!-- Acabamentos -->
+              <path d='M0 899 H280' stroke='#000000' stroke-opacity='0.22' stroke-width='2' stroke-linecap='round'/>
+              <path d='M0 1 H280' stroke='#FFFFFF' stroke-opacity='0.035' stroke-width='1' stroke-linecap='round'/>
+
+              </svg>"
+              )
+            ImagePosition: =ImagePosition.Fill
+            Width: =Parent.Width
+            X: =App.Height-App.Height
+            Y: =App.Width-App.Width
+      - MenuLateral_1:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =If(cmpMenuLateral.Height < 140, LayoutDirection.Horizontal, LayoutDirection.Vertical)
+            LayoutGap: =If(cmpMenuLateral.Height < 140, 4, 12)
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            PaddingBottom: =If(cmpMenuLateral.Height < 140, 4, 5)
+            PaddingLeft: =If(cmpMenuLateral.Height < 140, 4, 5)
+            PaddingRight: =If(cmpMenuLateral.Height < 140, 4, 5)
+            PaddingTop: =If(cmpMenuLateral.Height < 140, 4, 5)
+            Width: =Parent.Width
+          Children:
+            - ctRootTitMenuLateral_1:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  FillPortions: =0
+                  Height: =If(cmpMenuLateral.Height < 140, Parent.Height, If(Parent.Width < 180, 76, If(Parent.Height < 700, 96, 120)))
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =If(cmpMenuLateral.Height < 140, 16, 24)
+                  RadiusBottomRight: =If(cmpMenuLateral.Height < 140, 16, 24)
+                  RadiusTopLeft: =If(cmpMenuLateral.Height < 140, 16, 24)
+                  RadiusTopRight: =If(cmpMenuLateral.Height < 140, 16, 24)
+                  Width: =If(cmpMenuLateral.Height < 140, 68, Parent.Width)
+                Children:
+                  - TituloMenuLateral_1:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(255, 255, 255, 0.20)
+                        DropShadow: =DropShadow.ExtraBold
+                        Fill: =RGBA(255, 255, 255, 0.08)
+                        Height: =Parent.Height
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        PaddingBottom: =If(cmpMenuLateral.Height < 140, 5, 6)
+                        PaddingLeft: =If(cmpMenuLateral.Height < 140, 5, 8)
+                        PaddingRight: =If(cmpMenuLateral.Height < 140, 5, 8)
+                        PaddingTop: =If(cmpMenuLateral.Height < 140, 5, 6)
+                        RadiusBottomLeft: =If(cmpMenuLateral.Height < 140, 16, 24)
+                        RadiusBottomRight: =If(cmpMenuLateral.Height < 140, 16, 24)
+                        RadiusTopLeft: =If(cmpMenuLateral.Height < 140, 16, 24)
+                        RadiusTopRight: =If(cmpMenuLateral.Height < 140, 16, 24)
+                        Width: =Parent.Width
+                      Children:
+                        - imgLogoEFEMenuLateral_1:
+                            Control: Image
+                            Properties:
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Height: =Self.Width
+                              Image: ='Logo Grupo EFE - Branco'
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Transparency: =0.15
+                              Width: =If(cmpMenuLateral.Height < 140, 50, If(Parent.Width < 180, 58, If(Parent.Width < 240, 82, 112)))
+                        - Rectangle3:
+                            Control: Rectangle
+                            Properties:
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Height: =Min(60, Parent.Height - 20)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Visible: =cmpMenuLateral.Height >= 140 && Parent.Width >= 180
+                              Width: =1
+                        - ctTituloMenuLAteral_1:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              Height: =Parent.Height
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =
+                              Visible: =cmpMenuLateral.Height >= 140 && Parent.Width >= 180
+                            Children:
+                              - lblConectaEFEMenuLateral_1:
+                                  Control: Label
+                                  Properties:
+                                    Align: =Align.Center
+                                    AutoHeight: =true
+                                    BorderColor: =RGBA(89, 0, 0, 1)
+                                    Color: =RGBA(255, 255, 255, 0.9)
+                                    Font: =Font.'Open Sans'
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =50
+                                    LayoutMaxHeight: =80
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    LineHeight: =1
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =If(cmpMenuLateral.Width < 240, 14, 16)
+                                    Text: ="Conecta EFE"
+                                    Width: =Parent.Width
+                              - lblHubMenuLateral_1:
+                                  Control: Label
+                                  Properties:
+                                    Align: =Align.Center
+                                    AutoHeight: =true
+                                    BorderColor: =RGBA(89, 0, 0, 1)
+                                    Color: =RGBA(235, 220, 222, 0.9)
+                                    Font: =Font.'Open Sans'
+                                    LayoutMaxHeight: =30
+                                    LayoutMinHeight: =10
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =If(cmpMenuLateral.Width < 240, 10, 12)
+                                    Text: ="Hub de soluções"
+                                    VerticalAlign: =VerticalAlign.Top
+                                    Width: =Parent.Width
+                  - imgGlassTituloMenu_1:
+                      Control: Image
+                      Properties:
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Height: =Parent.Height
+                        Image: |-
+                          ="data:image/svg+xml;utf8," &
+                          EncodeUrl(
+                          "<svg xmlns='http://www.w3.org/2000/svg' width='280' height='120' viewBox='0 0 280 120' preserveAspectRatio='none'>
+
+                          <defs>
+                              <linearGradient id='glass' x1='0' y1='0' x2='1' y2='1'>
+                                  <stop offset='0%' stop-color='#FFFFFF' stop-opacity='0.20'/>
+                                  <stop offset='42%' stop-color='#FFFFFF' stop-opacity='0.075'/>
+                                  <stop offset='100%' stop-color='#FFFFFF' stop-opacity='0.035'/>
+                              </linearGradient>
+
+                              <linearGradient id='shine' x1='0' y1='0' x2='1' y2='0'>
+                                  <stop offset='0%' stop-color='#FFFFFF' stop-opacity='0'/>
+                                  <stop offset='50%' stop-color='#FFFFFF' stop-opacity='0.22'/>
+                                  <stop offset='100%' stop-color='#FFFFFF' stop-opacity='0'/>
+                              </linearGradient>
+
+                              <radialGradient id='glow' cx='18%' cy='0%' r='90%'>
+                                  <stop offset='0%' stop-color='#FFFFFF' stop-opacity='0.22'/>
+                                  <stop offset='100%' stop-color='#FFFFFF' stop-opacity='0'/>
+                              </radialGradient>
+                          </defs>
+
+                          <rect x='1' y='1' width='278' height='118' rx='24' fill='url(#glass)'/>
+                          <rect x='1' y='1' width='278' height='118' rx='24' fill='url(#glow)'/>
+                          <rect x='1' y='1' width='278' height='118' rx='24' fill='none' stroke='#FFFFFF' stroke-opacity='0.26' stroke-width='1'/>
+
+                          <path d='M18 14 C72 4 142 8 262 34' fill='none' stroke='#FFFFFF' stroke-opacity='0.18' stroke-width='1.2'/>
+                          <path d='M-45 18 L60 -22 L325 88 L220 132 Z' fill='url(#shine)' opacity='0.28'/>
+
+                          <circle cx='244' cy='24' r='30' fill='#FFFFFF' opacity='0.045'/>
+                          <circle cx='38' cy='102' r='42' fill='#FFFFFF' opacity='0.035'/>
+
+                          </svg>"
+                          )
+                        ImagePosition: =ImagePosition.Fill
+                        Transparency: =
+                        Width: =Parent.Width
+            - BtnsMenuLateral_1:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  Height: =If(cmpMenuLateral.Height < 140, Parent.Height, Parent.Height - ctRootTitMenuLateral_1.Height - Parent.LayoutGap)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutMaxWidth: =Parent.Width
+                  LayoutMinWidth: =0
+                  PaddingLeft: =If(cmpMenuLateral.Height < 140, 0, 4)
+                  PaddingRight: =If(cmpMenuLateral.Height < 140, 0, 4)
+                  PaddingTop: =If(cmpMenuLateral.Height < 140, 0, 4)
+                  Width: =If(cmpMenuLateral.Height < 140, Parent.Width - ctRootTitMenuLateral_1.Width - Parent.LayoutGap, Parent.Width)
+                Children:
+                  - Gallery3:
+                      Control: Gallery
+                      Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                      Properties:
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Height: =Parent.Height
+                        Items: |-
+                          =SortByColumns(
+                              Filter(
+                                  Table(
+                                      {
+                                          Ordem: 1,
+                                          Chave: "Inicio",
+                                          Texto: "Início",
+                                          Subtexto: "Página principal",
+                                          Icone: "Inicio",
+                                          Visivel: true
+                                      },
+                                      {
+                                          Ordem: 2,
+                                          Chave: "Ferramentas",
+                                          Texto: "Ferramentas",
+                                          Subtexto: "Acessos operacionais",
+                                          Icone: "Ferramentas",
+                                          Visivel: true
+                                      },
+                                      {
+                                          Ordem: 3,
+                                          Chave: "Onboarding",
+                                          Texto: "Onboarding",
+                                          Subtexto: "Integração EFE",
+                                          Icone: "Onboarding",
+                                          Visivel: true
+                                      },
+                                      {
+                                          Ordem: 4,
+                                          Chave: "Central",
+                                          Texto: "Central",
+                                          Subtexto: "Colaborador",
+                                          Icone: "Central",
+                                          Visivel: true
+                                      },
+                                      {
+                                          Ordem: 5,
+                                          Chave: "Comunicados",
+                                          Texto: "Radar EFE",
+                                          Subtexto: "Tudo que está pro vir!",
+                                          Icone: "Documentos",
+                                          Visivel: true
+                                      },
+                                      {
+                                          Ordem: 6,
+                                          Chave: "Sistemas",
+                                          Texto: "Sistemas",
+                                          Subtexto: "Apoio operacional",
+                                          Icone: "Sistemas",
+                                          Visivel: false
+                                      },
+                                      {
+                                          Ordem: 7,
+                                          Chave: "BI",
+                                          Texto: "Indicadores",
+                                          Subtexto: "Business Intelligence",
+                                          Icone: "Globo",
+                                          Visivel: true
+                                      }
+                                  ),
+                                  Visivel
+                              ),
+                              "Ordem",
+                              SortOrder.Ascending
+                          )
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        ShowScrollbar: =false
+                        TemplatePadding: =If(cmpMenuLateral.Height < 140, 2, If(cmpMenuLateral.Width < 180, 3, 5))
+                        TemplateSize: =If(cmpMenuLateral.Height < 140, Parent.Height - 2, If(cmpMenuLateral.Width < 180, 58, 64))
+                        Width: =Parent.Width
+                        WrapCount: =If(cmpMenuLateral.Height < 140, 5, 1)
+                      Children:
+                        - imgBgItemMenu:
+                            Control: Image
+                            Properties:
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Height: =Parent.TemplateHeight - 4
+                              Image: |-
+                                ="data:image/svg+xml;utf8," &
+                                EncodeUrl(
+                                "<svg xmlns='http://www.w3.org/2000/svg' width='270' height='58' viewBox='0 0 270 58' preserveAspectRatio='none'>
+
+                                <defs>
+                                    <linearGradient id='glassActive' x1='0' y1='0' x2='1' y2='1'>
+                                        <stop offset='0%' stop-color='#FFFFFF' stop-opacity='0.22'/>
+                                        <stop offset='42%' stop-color='#FFFFFF' stop-opacity='0.10'/>
+                                        <stop offset='100%' stop-color='#FFFFFF' stop-opacity='0.045'/>
+                                    </linearGradient>
+
+                                    <linearGradient id='glassInactive' x1='0' y1='0' x2='1' y2='1'>
+                                        <stop offset='0%' stop-color='#FFFFFF' stop-opacity='0.13'/>
+                                        <stop offset='100%' stop-color='#FFFFFF' stop-opacity='0.015'/>
+                                    </linearGradient>
+
+                                    <linearGradient id='shine' x1='0' y1='0' x2='1' y2='0'>
+                                        <stop offset='0%' stop-color='#FFFFFF' stop-opacity='0'/>
+                                        <stop offset='50%' stop-color='#FFFFFF' stop-opacity='0.22'/>
+                                        <stop offset='100%' stop-color='#FFFFFF' stop-opacity='0'/>
+                                    </linearGradient>
+
+                                    <radialGradient id='redGlow' cx='90%' cy='50%' r='70%'>
+                                        <stop offset='0%' stop-color='#E10A24' stop-opacity='0.28'/>
+                                        <stop offset='100%' stop-color='#E10A24' stop-opacity='0'/>
+                                    </radialGradient>
+                                </defs>"
+                                &
+                                If(
+                                    ThisItem.Chave = cmpMenuLateral.MenuAtivo,
+                                    "
+                                    <rect x='1' y='1' width='268' height='56' rx='17' fill='url(#glassActive)'/>
+                                    <rect x='1' y='1' width='268' height='56' rx='17' fill='url(#redGlow)'/>
+                                    <rect x='1' y='1' width='268' height='56' rx='17' fill='none' stroke='#FFFFFF' stroke-opacity='0.30' stroke-width='1'/>
+                                    <rect x='6' y='13' width='3.5' height='32' rx='2' fill='#FFFFFF' opacity='0.92'/>
+                                    <path d='M-45 5 L52 -20 L318 52 L220 86 Z' fill='url(#shine)' opacity='0.28'/>
+                                    <circle cx='238' cy='9' r='38' fill='#FFFFFF' opacity='0.040'/>
+                                    <circle cx='256' cy='49' r='48' fill='#E10A24' opacity='0.08'/>
+                                    ",
+                                    "
+                                    <rect x='1' y='1' width='268' height='56' rx='17' fill='url(#glassInactive)'/>
+                                    <rect x='1' y='1' width='268' height='56' rx='17' fill='none' stroke='#FFFFFF' stroke-opacity='0.085' stroke-width='1'/>
+                                    <path d='M-60 0 L42 -22 L310 54 L205 86 Z' fill='url(#shine)' opacity='0.08'/>
+                                    "
+                                )
+                                &
+                                "</svg>"
+                                )
+                              ImagePosition: =ImagePosition.Fill
+                              OnSelect: =Select(Parent)
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Width: =Parent.TemplateWidth
+                        - ctIconeItemMenu:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              BorderColor: |
+                                =If(
+                                    ThisItem.Chave = cmpMenuLateral.MenuAtivo,
+                                    RGBA(255, 255, 255, 0.28),
+                                    RGBA(255, 255, 255, 0.10)
+                                )
+                              DropShadow: |-
+                                =If(
+                                    ThisItem.Chave = cmpMenuLateral.MenuAtivo,
+                                    DropShadow.Semilight,
+                                    DropShadow.None
+                                )
+                              Fill: |-
+                                =If(
+                                    ThisItem.Chave = cmpMenuLateral.MenuAtivo,
+                                    RGBA(255, 255, 255, 0.18),
+                                    RGBA(255, 255, 255, 0.075)
+                                )
+                              Height: =Self.Width
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              Width: =If(cmpMenuLateral.Height < 140, Min(38, Parent.TemplateWidth - 10), 40)
+                              X: =If(cmpMenuLateral.Height < 140 || cmpMenuLateral.Width < 180, (Parent.TemplateWidth - Self.Width) / 2, 14)
+                              Y: =(Parent.TemplateHeight - Self.Height) / 2 - If(cmpMenuLateral.Height < 140, 2, 0)
+                            Children:
+                              - Icon1:
+                                  Control: Classic/Icon
+                                  Properties:
+                                    BorderColor: =RGBA(89, 0, 0, 1)
+                                    Color: |-
+                                      =If(
+                                          ThisItem.Chave = cmpMenuLateral.MenuAtivo,
+                                          RGBA(255, 255, 255, 1),
+                                          RGBA(245, 229, 232, 0.84)
+                                      )
+                                    Height: =Self.Width
+                                    Icon: |-
+                                      =Switch(
+                                          ThisItem.Icone,
+                                          "Inicio", Icon.Home,
+                                          "Ferramentas", Icon.ToolsWrench,
+                                          "Consultoria", Icon.Search,
+                                          "Onboarding", Icon.Flag,
+                                          "Central", Icon.Person,
+                                          "Infos", Icon.Information,
+                                          "Sistemas", Icon.ThumbsUp,
+                                          "Documentos", Icon.DocumentWithContent,
+                                          "Globo", Icon.Globe,
+                                          Icon.ChevronRight
+                                      )
+                                    Width: =If(cmpMenuLateral.Height < 140, 20, 22)
+                                    X: =(Parent.Width - Self.Width) / 2
+                                    Y: =(Parent.Height - Self.Height) / 2
+                        - lblSubItemMenu:
+                            Control: Label
+                            Properties:
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Color: |-
+                                =If(
+                                    ThisItem.Chave = cmpMenuLateral.MenuAtivo,
+                                    RGBA(235, 220, 222, 0.92),
+                                    RGBA(235, 220, 222, 0.56)
+                                )
+                              Font: =Font.'Open Sans'
+                              Height: =18
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =9.5
+                              Text: =ThisItem.Subtexto
+                              Visible: =cmpMenuLateral.Height >= 140 && cmpMenuLateral.Width >= 180
+                              Width: =Max(50, Parent.TemplateWidth - 112)
+                              X: =66
+                              Y: =31
+                        - lblItemMenu:
+                            Control: Label
+                            Properties:
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Color: |-
+                                =If(
+                                    ThisItem.Chave = cmpMenuLateral.MenuAtivo,
+                                    RGBA(255, 255, 255, 1),
+                                    RGBA(248, 240, 241, 0.88)
+                                )
+                              Font: =Font.'Open Sans'
+                              FontWeight: |-
+                                =If(
+                                    ThisItem.Chave = cmpMenuLateral.MenuAtivo,
+                                    FontWeight.Semibold,
+                                    FontWeight.Normal
+                                )
+                              Height: =20
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =12.5
+                              Text: =ThisItem.Texto
+                              Visible: =cmpMenuLateral.Height >= 140 && cmpMenuLateral.Width >= 180
+                              Width: =Max(50, Parent.TemplateWidth - 112)
+                              X: =66
+                              Y: =11
+                        - icoSetaItemMenu:
+                            Control: Classic/Icon
+                            Properties:
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Color: |-
+                                =If(
+                                    ThisItem.Chave = cmpMenuLateral.MenuAtivo,
+                                    RGBA(255, 255, 255, 0.92),
+                                    RGBA(255, 255, 255, 0.34)
+                                )
+                              Height: =20
+                              Icon: =Icon.ChevronRight
+                              OnSelect: =Select(Parent)
+                              Visible: =cmpMenuLateral.Height >= 140 && cmpMenuLateral.Width >= 240
+                              Width: =18
+                              X: =Parent.TemplateWidth - 34
+                              Y: =20
+                        - ctDotAtivoMenu:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 0.85)
+                              Height: =7
+                              RadiusBottomLeft: =7
+                              RadiusBottomRight: =7
+                              RadiusTopLeft: =7
+                              RadiusTopRight: =7
+                              Visible: =cmpMenuLateral.Height >= 140 && cmpMenuLateral.Width >= 240 && ThisItem.Chave = cmpMenuLateral.MenuAtivo
+                              Width: =7
+                              X: =Parent.TemplateWidth - 48
+                              Y: =25
+                        - Button3:
+                            Control: Classic/Button
+                            Properties:
+                              AutoDisableOnSelect: =false
+                              BorderColor: =RGBA(0,0,0,0)
+                              BorderThickness: =0
+                              Color: =RGBA(0, 0, 0, 0)
+                              DisabledBorderColor: =RGBA(255, 184, 174, 1)
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Open Sans'
+                              Height: =Parent.TemplateHeight - 4
+                              HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                              HoverColor: =RGBA(255, 255, 255, 1)
+                              HoverFill: =RGBA(255, 255, 255, 0.1)
+                              OnSelect: |-
+                                =Switch(
+                                    ThisItem.Chave,
+                                    "Inicio", cmpMenuLateral.OnSelectInicio(),
+                                    "Ferramentas", cmpMenuLateral.OnSelectFerramentas(),
+                                    "Onboarding", cmpMenuLateral.OnSelectOnboarding(),
+                                    "Central", cmpMenuLateral.OnSelectCentral(),
+                                    "Comunicados", cmpMenuLateral.OnSelectComunicados(),
+                                    "BI", cmpMenuLateral.OnSelectDocumentos()
+                                )
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              PressedBorderColor: =RGBA(0,0,0,0)
+                              PressedColor: =Self.Fill
+                              PressedFill: =RGBA(255, 255, 255, 0.20)
+                              Text: =
+                              Width: =Parent.TemplateWidth
+                        - icoSelectedTela:
+                            Control: Rectangle
+                            Properties:
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Fill: =RGBA(232, 72, 83, 0.9)
+                              Height: =If(cmpMenuLateral.Height < 140, 3, Parent.TemplateHeight - 8)
+                              OnSelect: =Select(Parent)
+                              Visible: =ThisItem.Chave = cmpMenuLateral.MenuAtivo
+                              Width: =If(cmpMenuLateral.Height < 140, Parent.TemplateWidth - 12, 2)
+                              X: =If(cmpMenuLateral.Height < 140, 6, 1.5)
+                              Y: =If(cmpMenuLateral.Height < 140, Parent.TemplateHeight - Self.Height - 3, (Parent.TemplateHeight - Self.Height - 4) / 2)

@@ -1,0 +1,109 @@
+Screens:
+  tlDashboard:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinner: =LoadingSpinner.Controls
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: =UpdateContext({ctTituloVisible:false})
+    Children:
+      - ifmDashboardPowerBI:
+          Control: CodeComponent
+          ComponentName: sample_SampleNamespace.IFrameControl
+          Properties:
+            Height: =App.Height
+            Width: =App.Width
+            url: ="https://app.powerbi.com/view?r=eyJrIjoiMDZkODA4MjUtZmMyZS00YzA2LWJkMDktY2Y5OTllMDM5YjU2IiwidCI6Ijk2NjBjOTU0LTgxZmEtNGEyZi05NjkzLTUxYWNlYjI2NDk0NSJ9"
+      - HtmlText3:
+          Control: HtmlViewer
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(161, 159, 157, 1)
+            DisplayMode: =DisplayMode.View
+            Font: =Font.'Segoe UI'
+            Height: =35
+            HtmlText: |-
+              ="
+              <div style='
+                  position:relative;
+                  width:100%;
+                  height:100%;
+                  min-height:57px;
+                  max-height:80px;
+                  overflow:hidden;
+                  box-sizing:border-box;
+                  font-family:Segoe UI, Arial, sans-serif;
+                  background:linear-gradient(180deg, #013459 0%, #002B4D 55%, #001E36 100%);
+                  border-top:1px solid #2D6F9F;
+              '>
+
+                  <div style='
+                      position:center;
+                      top:0;
+                      left:0;
+                      width:0%;
+                      height:6px;
+              ;
+                  '></div>
+
+
+
+                  <div style='
+                      position:center;
+                      height:100%;
+                      display:flex;
+                      align-items:center;
+                      justify-content:center;
+                      text-align:center;
+                      padding:0 14px;
+                      box-sizing:border-box;
+                  '>
+
+                      <div style='
+                          display:inline-flex;
+                          align-items:center;
+                          justify-content:center;
+                          gap:8px;
+                          height:calc(100% - 12px);
+                          min-height:22px;
+                          max-height:48px;
+                          padding:0 18px;
+                          border-radius:999px;
+                          background:#063B63;
+                          border:1px solid #4EA3D8;
+                          box-shadow:0 6px 18px #001729;
+                          box-sizing:border-box;
+                      '>
+
+                          <span style='
+                              display:inline-block;
+                              width:7px;
+                              height:7px;
+                              min-width:7px;
+                              border-radius:50%;
+                              background:#4BD37B;
+                              box-shadow:0 0 8px #4BD37B;
+                          '></span>
+
+                          <span style='
+                              color:#FFFFFF;
+                              font-size:12px;
+                              font-weight:600;
+                              letter-spacing:0.3px;
+                              white-space:nowrap;
+                          '>
+                              Dashboard interno - Grupo EFE
+                          </span>
+
+                      </div>
+
+                  </div>
+              </div>
+              "
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =12
+            Width: =App.Width*0.1+App.Width
+            X: =-(App.Width*0.1/2)
+            Y: =Parent.Height-Self.Height

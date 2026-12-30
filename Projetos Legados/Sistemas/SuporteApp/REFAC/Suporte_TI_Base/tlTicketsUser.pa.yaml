@@ -1,0 +1,1827 @@
+Screens:
+  tlTicketsUser:
+    Properties:
+      Fill: =RGBA(0, 0, 0, 0)
+      ImagePosition: =ImagePosition.Center
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - ctTicketsUser:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =RGBA(137, 195, 240, 1)
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(204, 228, 246, 0.28)
+            Height: |-
+              =If(
+                  App.Width > 1300,
+                  768,
+                  App.Height
+              )
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =5
+            RadiusBottomLeft: =15
+            RadiusBottomRight: =15
+            RadiusTopLeft: =15
+            RadiusTopRight: =15
+            Width: |-
+              =If(
+                  App.Width > 1300,
+                  1366,
+                  App.Width
+              )
+            X: =(Parent.Width - Self.Width) / 2
+          Children:
+            - ctTicketsUserCabecalho:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =Parent.Height*0.12
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =25
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutOverflowX: =LayoutOverflow.Scroll
+                  PaddingLeft: =10
+                  RadiusBottomLeft: =15
+                  RadiusBottomRight: =15
+                  RadiusTopLeft: =15
+                  RadiusTopRight: =15
+                Children:
+                  - ctTicketsAdminFundoAbertos_1:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =Parent.Height*0.7
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =40
+                        LayoutMinWidth: =10
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =160
+                        Y: =
+                      Children:
+                        - btnTicketsAdminAbertos_1:
+                            Control: Classic/Button
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              Color: =RGBA(0, 0, 0, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(0, 0, 0, 1)
+                              DisabledFill: =RGBA(204, 228, 246, 0.15)
+                              DisplayMode: '=If(status_popup, DisplayMode.View, DisplayMode.Edit) '
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Segoe UI'
+                              Height: =Parent.Height
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(0, 0, 0, 1)
+                              HoverFill: =RGBA(204, 228, 246, 0.16)
+                              OnSelect: |
+                                =Set(varFiltroStatus, "Abertos")
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(0, 0, 0, 1)
+                              PressedFill: =RGBA(204, 228, 246, 0.15)
+                              Text: ="Abertos"
+                              Width: =Parent.Width
+                              Y: =Parent.Y*0
+                  - ctTicketsAdminFundoPausados_1:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =Parent.Height*0.7
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =40
+                        LayoutMinWidth: =10
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =160
+                        Y: =
+                      Children:
+                        - btnTicketsAdminPausados_1:
+                            Control: Classic/Button
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              Color: =RGBA(0, 0, 0, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(0, 0, 0, 1)
+                              DisabledFill: =RGBA(204, 228, 246, 0.16)
+                              DisplayMode: '=If(status_popup, DisplayMode.View, DisplayMode.Edit) '
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Segoe UI'
+                              Height: =Parent.Height
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(0, 0, 0, 1)
+                              HoverFill: =RGBA(204, 228, 246, 0.15)
+                              OnSelect: =Set(varFiltroStatus, "Pausados")
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(0, 0, 0, 1)
+                              PressedFill: =RGBA(204, 228, 246, 0.15)
+                              Text: ="Pausados"
+                              Width: =Parent.Width
+                              Y: =Parent.Y*0
+                  - ctTicketsAdminFundoFechados_1:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =Parent.Height*0.7
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =40
+                        LayoutMinWidth: =10
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =160
+                        Y: =
+                      Children:
+                        - btnTicketsAdminFechados_1:
+                            Control: Classic/Button
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              Color: =RGBA(0, 0, 0, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(0, 0, 0, 1)
+                              DisabledFill: =RGBA(204, 228, 246, 0.15)
+                              DisplayMode: '=If(status_popup, DisplayMode.View, DisplayMode.Edit) '
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Segoe UI'
+                              Height: =Parent.Height
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(0, 0, 0, 1)
+                              HoverFill: =RGBA(204, 228, 246, 0.14)
+                              OnSelect: =Set(varFiltroStatus, "Fechados")
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(0, 0, 0, 1)
+                              PressedFill: =RGBA(204, 228, 246, 0.15)
+                              Text: ="Fechados"
+                              Width: =Parent.Width
+                              Y: =Parent.Y*0
+                  - ctTicketsAdminFundoCancelados_1:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =Parent.Height*0.7
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =40
+                        LayoutMinWidth: =10
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =160
+                        Y: =
+                      Children:
+                        - btnTicketsAdminCancelados_1:
+                            Control: Classic/Button
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              Color: =RGBA(0, 0, 0, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(0, 0, 0, 1)
+                              DisabledFill: =RGBA(204, 228, 246, 0.16)
+                              DisplayMode: '=If(status_popup, DisplayMode.View, DisplayMode.Edit) '
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Segoe UI'
+                              Height: =Parent.Height
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(0, 0, 0, 1)
+                              HoverFill: =RGBA(204, 228, 246, 0.15)
+                              OnSelect: =Set(varFiltroStatus, "Cancelados")
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(0, 0, 0, 1)
+                              PressedFill: =RGBA(204, 228, 246, 0.15)
+                              Text: ="Cancelados"
+                              Width: =Parent.Width
+                              Y: =Parent.Y*0
+                  - ctTicketsAdminFundoTodos_1:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =Parent.Height*0.7
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =40
+                        LayoutMinWidth: =10
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =160
+                        Y: =
+                      Children:
+                        - btnTicketsAdminTodos_1:
+                            Control: Classic/Button
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              Color: =RGBA(0, 0, 0, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(0, 0, 0, 1)
+                              DisabledFill: =RGBA(204, 228, 246, 0.16)
+                              DisplayMode: '=If(status_popup, DisplayMode.View, DisplayMode.Edit) '
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Segoe UI'
+                              Height: =Parent.Height
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(0, 0, 0, 1)
+                              HoverFill: =RGBA(204, 228, 246, 0.15)
+                              OnSelect: =Set(varFiltroStatus, "TODOS")
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(0, 0, 0, 1)
+                              PressedFill: =RGBA(204, 228, 246, 0.15)
+                              Text: ="Todos"
+                              Width: =Parent.Width
+                              Y: =Parent.Y*0
+                  - ctTicketAdminCabecalho2_1:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =15
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =60
+                        PaddingRight: =10
+                        Width: |-
+                          =If(
+                              App.Width > 1300,
+                              Parent.Width*0.44,
+                              Parent.Width*0.37
+                          )
+
+                          // Parent.Width*0,44
+                      Children:
+                        - IconTicketsAdminRecarregar_1:
+                            Control: Classic/Icon
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 0, 0, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(82, 73, 73, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              DisplayMode: '=If(status_popup, DisplayMode.View, DisplayMode.Edit) '
+                              FocusedBorderThickness: =4
+                              Height: =40
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(122, 113, 113, 0.97)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Reload
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              OnSelect: =Refresh(tbHelpDesk)
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =40
+                        - IconTicketsAdminHome_1:
+                            Control: Classic/Icon
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 0, 0, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(82, 73, 73, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              DisplayMode: '=If(status_popup, DisplayMode.View, DisplayMode.Edit) '
+                              FocusedBorderThickness: =4
+                              Height: =40
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(122, 113, 113, 0.97)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Home
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              OnSelect: |
+                                =Navigate(tlBoaVindas, ScreenTransition.UnCoverRight);
+
+                                UpdateContext({status_popup: false});
+                                UpdateContext({status_popup_reclassificar: false})
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =40
+                        - ctTicketsAdminFiltro_1:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.Semibold
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Height: =Parent.Height*0.7
+                              LayoutMaxHeight: =
+                              LayoutMinHeight: =40
+                              LayoutMinWidth: =120
+                              RadiusBottomLeft: =15
+                              RadiusBottomRight: =15
+                              RadiusTopLeft: =15
+                              RadiusTopRight: =15
+                              Width: =100
+                              Y: =
+                            Children:
+                              - IconTicketsAdminFiltro_1:
+                                  Control: Classic/Icon
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(0, 0, 0, 1)
+                                    DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                    DisabledColor: =RGBA(225, 223, 221, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    Height: =40
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(16, 110, 190, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.Filter
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(16, 110, 190, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =40
+                                    X: =5
+                                    Y: =(Parent.Height-Self.Height)/2
+                              - btnTicketsAdminFiltros_1:
+                                  Control: Classic/Button
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =0
+                                    Color: =RGBA(0, 0, 0, 1)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(0, 0, 0, 1)
+                                    DisabledFill: =RGBA(255, 255, 255, 1)
+                                    DisplayMode: '=If(status_popup, DisplayMode.View, DisplayMode.Edit) '
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =Parent.Height
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(0, 0, 0, 1)
+                                    HoverFill: =RGBA(207, 226, 242, 0.16)
+                                    OnSelect: |-
+                                      =UpdateContext({ status_popup_filtro: true })
+                                    PressedBorderColor: =RGBA(0, 69, 120, 1)
+                                    PressedColor: =RGBA(0, 0, 0, 1)
+                                    PressedFill: =RGBA(204, 228, 246, 0.15)
+                                    Text: ="Filtros"
+                                    Width: =Parent.Width
+            - ctTicketAbertosUser:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: |-
+                    =If( 
+                        App.Width > 1300,
+                        200,
+                        Parent.Height - Self.Y
+                    )
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinWidth: =200
+                  RadiusBottomLeft: =15
+                  RadiusBottomRight: =15
+                  RadiusTopLeft: =15
+                  RadiusTopRight: =15
+                  Width: |-
+                    =If(
+                        App.Width > 1300,
+                        ctTicketsUser.Width,
+                        Parent.Width
+                    )
+                Children:
+                  - galTicketsUser:
+                      Control: Gallery
+                      Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        BorderColor: =RGBA(245, 245, 245, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Height: =653
+                        Items: |-
+                          =Switch(
+                              varFiltroStatus,
+
+                              "Abertos",
+                              SortByColumns(
+                                  Filter(
+                                      tbHelpDesk,
+                                      EmailColaborador = User().Email &&
+                                      Status = "ON" &&
+                                      (
+                                          Pausado = "Não" ||
+                                          Pausado = Blank()
+                                      )
+                                  ),
+                                  "ID",
+                                  If(varOrdem = "ASC", SortOrder.Ascending, SortOrder.Descending)
+                              ),
+
+                              "Pausados",
+                              SortByColumns(
+                                  Filter(
+                                      tbHelpDesk,
+                                      EmailColaborador = User().Email &&
+                                      Status = "ON" &&
+                                      Pausado = "Sim"
+                                  ),
+                                  "ID",
+                                  If(varOrdem = "ASC", SortOrder.Ascending, SortOrder.Descending)
+                              ),
+
+                              "Fechados",
+                              SortByColumns(
+                                  Filter(
+                                      tbHelpDesk,
+                                      EmailColaborador = User().Email &&
+                                      Status = "OFF"
+                                  ),
+                                  "ID",
+                                  If(varOrdem = "ASC", SortOrder.Ascending, SortOrder.Descending)
+                              ),
+
+                              "Cancelados",
+                              SortByColumns(
+                                  Filter(
+                                      tbHelpDesk,
+                                      EmailColaborador = User().Email &&
+                                      Status = "CANCELADO"
+                                  ),
+                                  "ID",
+                                  If(varOrdem = "ASC", SortOrder.Ascending, SortOrder.Descending)
+                              ),
+
+                              SortByColumns(
+                                  Filter(
+                                      tbHelpDesk,
+                                      EmailColaborador = User().Email
+                                  ),
+                                  "ID",
+                                  If(varOrdem = "ASC", SortOrder.Ascending, SortOrder.Descending)
+                              )
+                          )
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        OnSelect: |-
+                          =UpdateContext({ status_popup: true }); 
+                          UpdateContext({ itemSelected: true, CurrentItem: ThisItem })
+                        Transition: =Transition.Pop
+                        Width: =Parent.Width
+                        X: =000
+                      Children:
+                        - HtmlText1:
+                            Control: HtmlViewer
+                            Properties:
+                              DisabledBorderColor: =RGBA(161, 159, 157, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =104
+                              HtmlText: |-
+                                =With(
+                                    {
+                                        largura: Text(Self.Width - 10, "[$-en-US]0"),
+                                        altura: Text(Parent.TemplateHeight - 8, "[$-en-US]0"),
+
+                                    ticket: If(
+                                        IsBlank(ThisItem.Ticket),
+                                        "",
+                                        Text(ThisItem.Ticket)
+                                    ),
+
+                                    atendente: If(
+                                        IsBlank(ThisItem.ResponsavelAtendimento),
+                                        "Chamado não atendido",
+                                        Text(ThisItem.ResponsavelAtendimento)
+                                    ),
+
+                                    setor: If(
+                                        IsBlank(ThisItem.Setor),
+                                        "",
+                                        Text(ThisItem.Setor)
+                                    ),
+
+                                    urgencia: If(
+                                        IsBlank(ThisItem.Urgencia),
+                                        "",
+                                        Text(ThisItem.Urgencia)
+                                    ),
+
+                                    descricao: If(
+                                        IsBlank(ThisItem.Descricao),
+                                        "",
+                                        Text(ThisItem.Descricao)
+                                    ),
+                                        dataCriacao: IfError(
+                                            Text(DateTimeValue(ThisItem.Data), "dd/mm/yyyy HH:mm"),
+                                            Text(ThisItem.Data)
+                                        ),
+
+                                        statusTexto: If(
+                                            Upper(Trim(ThisItem.Status)) = "OFF",
+                                            "Fechado",
+                                            If(
+                                                Upper(Trim(ThisItem.Status)) = "CANCELADO",
+                                                "Cancelado",
+                                                If(
+                                                    Upper(Trim(ThisItem.Pausado)) = "SIM",
+                                                    "Pausado",
+                                                    If(
+                                                        Upper(Trim(ThisItem.Iniciado)) = "SIM",
+                                                        "Iniciado",
+                                                        "Aberto"
+                                                    )
+                                                )
+                                            )
+                                        ),
+
+                                        statusCor: If(
+                                            Upper(Trim(ThisItem.Status)) = "OFF",
+                                            "#64748b",
+                                            If(
+                                                Upper(Trim(ThisItem.Status)) = "CANCELADO",
+                                                "#94a3b8",
+                                                If(
+                                                    Upper(Trim(ThisItem.Pausado)) = "SIM",
+                                                    "#f59e0b",
+                                                    If(
+                                                        Upper(Trim(ThisItem.Iniciado)) = "SIM",
+                                                        "#38bdf8",
+                                                        "#60a5fa"
+                                                    )
+                                                )
+                                            )
+                                        ),
+
+                                        urgenciaCor: Switch(
+                                            Upper(Trim(ThisItem.Urgencia)),
+                                            "BAIXA", "#22c55e",
+                                            "MÉDIA", "#f59e0b",
+                                            "MEDIA", "#f59e0b",
+                                            "ALTA", "#ef4444",
+                                            "#64748b"
+                                        ),
+
+                                        bordaSelecionado: If(
+                                            ThisItem.IsSelected,
+                                            "2px solid #0ea5e9",
+                                            "1px solid rgba(14,165,233,0.18)"
+                                        )
+                                    },
+
+                                    "
+                                    <div style='
+                                        width:" & largura & "px;
+                                        height:" & altura & "px;
+                                        max-height:" & altura & "px;
+                                        margin-left:5px;
+                                        margin-top:3px;
+                                        box-sizing:border-box;
+                                        font-family:Open Sans, Segoe UI, Arial, sans-serif;
+                                        background:
+                                            linear-gradient(135deg, rgba(255,255,255,0.98), rgba(239,246,255,0.98)),
+                                            #ffffff;
+                                        border:" & bordaSelecionado & ";
+                                        border-radius:18px;
+                                        box-shadow:0 6px 18px rgba(14,116,144,0.14);
+                                        overflow:hidden;
+                                        position:relative;
+                                    '>
+
+                                        <div style='
+                                            position:absolute;
+                                            left:0;
+                                            top:0;
+                                            bottom:0;
+                                            width:7px;
+                                            background:linear-gradient(180deg,#0ea5e9,#38bdf8,#bae6fd);
+                                        '></div>
+
+                                        <div style='
+                                            position:absolute;
+                                            right:-45px;
+                                            top:-60px;
+                                            width:150px;
+                                            height:150px;
+                                            border-radius:50%;
+                                            background:rgba(14,165,233,0.10);
+                                        '></div>
+
+                                        <div style='
+                                            position:absolute;
+                                            right:22px;
+                                            bottom:-42px;
+                                            width:120px;
+                                            height:120px;
+                                            border-radius:50%;
+                                            background:rgba(56,189,248,0.10);
+                                        '></div>
+
+                                        <div style='
+                                            position:relative;
+                                            z-index:2;
+                                            height:100%;
+                                            max-height:100%;
+                                            box-sizing:border-box;
+                                            padding:10px 20px 10px 24px;
+                                            display:flex;
+                                            align-items:center;
+                                            gap:16px;
+                                            overflow:hidden;
+                                        '>
+
+                                            <div style='
+                                                width:64px;
+                                                height:64px;
+                                                min-width:64px;
+                                                border-radius:50%;
+                                                background:linear-gradient(145deg,#0ea5e9,#38bdf8);
+                                                box-shadow:0 8px 18px rgba(14,165,233,0.25);
+                                                display:flex;
+                                                align-items:center;
+                                                justify-content:center;
+                                                color:#ffffff;
+                                                font-size:21px;
+                                                font-weight:800;
+                                                letter-spacing:0.5px;
+                                                overflow:hidden;
+                                            '>
+                                                " & Left(atendente, 1) & "
+                                            </div>
+
+                                            <div style='
+                                                flex:1;
+                                                min-width:0;
+                                                height:100%;
+                                                max-height:100%;
+                                                display:flex;
+                                                flex-direction:column;
+                                                justify-content:center;
+                                                gap:7px;
+                                                overflow:hidden;
+                                            '>
+
+                                                <div style='
+                                                    display:flex;
+                                                    align-items:center;
+                                                    justify-content:space-between;
+                                                    gap:12px;
+                                                    overflow:hidden;
+                                                '>
+                                                    <div style='
+                                                        display:flex;
+                                                        align-items:center;
+                                                        gap:9px;
+                                                        min-width:0;
+                                                        overflow:hidden;
+                                                    '>
+                                                        <div style='
+                                                            background:#ffffff;
+                                                            color:#0369a1;
+                                                            border:1px solid rgba(14,165,233,0.24);
+                                                            border-radius:999px;
+                                                            padding:4px 11px;
+                                                            font-size:12.5px;
+                                                            font-weight:800;
+                                                            box-shadow:0 4px 10px rgba(14,116,144,0.10);
+                                                            white-space:nowrap;
+                                                        '>
+                                                            #" & ticket & "
+                                                        </div>
+
+                                                        <div style='
+                                                            color:#0f172a;
+                                                            font-size:15.5px;
+                                                            font-weight:800;
+                                                            white-space:nowrap;
+                                                            overflow:hidden;
+                                                            text-overflow:ellipsis;
+                                                            max-width:430px;
+                                                        '>
+                                                            Atendido por: " & atendente & "
+                                                        </div>
+                                                    </div>
+
+                                                    <div style='
+                                                        display:flex;
+                                                        align-items:center;
+                                                        gap:8px;
+                                                        white-space:nowrap;
+                                                    '>
+                                                        <span style='
+                                                            background:" & statusCor & ";
+                                                            color:#ffffff;
+                                                            padding:5px 11px;
+                                                            border-radius:999px;
+                                                            font-size:11.5px;
+                                                            font-weight:800;
+                                                            box-shadow:0 5px 12px rgba(15,23,42,0.14);
+                                                        '>
+                                                            " & statusTexto & "
+                                                        </span>
+
+                                                        <span style='
+                                                            background:" & urgenciaCor & ";
+                                                            color:#ffffff;
+                                                            padding:5px 11px;
+                                                            border-radius:999px;
+                                                            font-size:11.5px;
+                                                            font-weight:800;
+                                                            box-shadow:0 5px 12px rgba(15,23,42,0.14);
+                                                        '>
+                                                            " & urgencia & "
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div style='
+                                                    display:flex;
+                                                    align-items:center;
+                                                    gap:16px;
+                                                    color:#475569;
+                                                    font-size:12px;
+                                                    font-weight:600;
+                                                    white-space:nowrap;
+                                                    overflow:hidden;
+                                                    text-overflow:ellipsis;
+                                                '>
+                                                    <div style='overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'>
+                                                        <span style='color:#0369a1;font-weight:800;'>Setor:</span>
+                                                        " & setor & "
+                                                    </div>
+
+                                                    <div style='white-space:nowrap;'>
+                                                        <span style='color:#0369a1;font-weight:800;'>Criado em:</span>
+                                                        " & dataCriacao & "
+                                                    </div>
+                                                </div>
+
+                                                <div style='
+                                                    background:rgba(255,255,255,0.78);
+                                                    border:1px solid rgba(14,165,233,0.13);
+                                                    border-radius:12px;
+                                                    padding:7px 11px;
+                                                    color:#334155;
+                                                    font-size:12.5px;
+                                                    line-height:1.25;
+                                                    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.72);
+                                                    white-space:nowrap;
+                                                    overflow:hidden;
+                                                    text-overflow:ellipsis;
+                                                '>
+                                                    <span style='color:#0369a1;font-weight:800;'>Descrição:</span>
+                                                    " & descricao & "
+                                                </div>
+                                            </div>
+
+                                            <div style='
+                                                width:36px;
+                                                height:36px;
+                                                min-width:36px;
+                                                border-radius:50%;
+                                                background:rgba(14,165,233,0.10);
+                                                border:1px solid rgba(14,165,233,0.18);
+                                                display:flex;
+                                                align-items:center;
+                                                justify-content:center;
+                                                color:#0369a1;
+                                                font-size:23px;
+                                                font-weight:900;
+                                            '>
+                                                ›
+                                            </div>
+                                        </div>
+                                    </div>
+                                    "
+                                )
+                              OnSelect: =Select(Parent)
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Width: =1366
+      - ctEfeitoApagarTelaUser:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            Fill: =RGBA(99, 96, 96, 0.3)
+            Height: =768
+            Visible: =status_popup
+            Width: =1366
+            X: =(Parent.Width - Self.Width) / 2
+      - ctPopupTicketSelecionadoUser:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.ExtraBold
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: |-
+              =If(
+                  App.Width > 1300,
+                  549,
+                  440
+              )
+            RadiusBottomLeft: =15
+            RadiusBottomRight: =15
+            RadiusTopLeft: =15
+            RadiusTopRight: =15
+            Visible: =status_popup
+            Width: |-
+              =If(
+                  App.Width > 1300,
+                  867,
+                  App.Width * 0.9
+              )
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - lblTicketSelecionadoNomeUser:
+                Control: Label
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =34
+                  Size: =17
+                  Text: =galTicketsUser.Selected.Nome
+                  Width: =400
+                  X: =125
+                  Y: =19
+            - lblTicketSelecionadoSetorUser:
+                Control: Label
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  Height: =34
+                  Text: =galTicketsUser.Selected.Setor
+                  X: =125
+                  Y: =49
+            - btnTicketSelecionadoCancelarUser:
+                Control: Classic/Button
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  DisplayMode: |-
+                    =If(
+                        galTicketsUser.Selected.Iniciado = "Sim" || galTicketsUser.Selected.Status = "Cancelado",
+                        DisplayMode.View,
+                        DisplayMode.Edit)
+                  Fill: |-
+                    =If(
+                        galTicketsUser.Selected.Iniciado = "Sim" || galTicketsUser.Selected.Status = "Cancelado",
+                        Color.Gray,
+                        ColorValue("#6a040f"))
+                  Font: =Font.'Segoe UI'
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(106, 4, 15, 0.9)
+                  OnSelect: =Set(status_motivo_cancelamento, true)
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(255, 255, 255, 1)
+                  PressedFill: =RGBA(106, 4, 15, 1)
+                  Text: |-
+                    =If(
+                        galTicketsUser.Selected.Iniciado = "Sim" && galTicketsUser.Selected.Status = "ON", 
+                        "Já iniciado",
+                        If(galTicketsUser.Selected.Status = "OFF",
+                            "Finalizado",
+                            If(galTicketsUser.Selected.Status = "Cancelado",
+                            "Cancelado", 
+                            "Cancelar"
+                            )
+                        )
+                    )
+                  Width: =200
+                  X: |-
+                    =Parent.Width - Self.Width - 40
+
+                    // 618
+                  Y: |-
+                    =If(
+                        App.Width > 1300,
+                        466,
+                        ctTicketSelecionadoDetalhesUser.Y + 240
+                    )
+            - IconTicketSelecionadoXUser:
+                Control: Classic/Icon
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(58, 134, 255, 1)
+                  DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                  DisabledColor: =RGBA(225, 223, 221, 1)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =4
+                  Height: =30
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(16, 110, 190, 1)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Icon: =Icon.Cancel
+                  OnSelect: |+
+                    =UpdateContext({status_popup: false});
+                    UpdateContext({status_popup_reclassificar: false});
+                    Set(status_motivo_cancelamento, false)
+
+
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(16, 110, 190, 1)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  Width: =20
+                  X: |-
+                    =Parent.Width - Self.Width - 20
+
+                    // 818
+                  Y: =10
+            - ImgTicketSelecionadoPerfilUser:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =4
+                  Height: =90
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Image: |-
+                    =If( 
+                        !IsBlank(galTicketsUser.Selected.EmailColaborador) &&
+                         IfError( UsuáriosdoOffice365.UserPhotoMetadata(galTicketsUser.Selected.EmailColaborador).HasPhoto, 
+                         false 
+                         ), 
+                         UsuáriosdoOffice365.UserPhotoV2(galTicketsUser.Selected.EmailColaborador), 
+                         'Ícone Grupo EFE (sem fundo)' 
+                        )
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  RadiusBottomLeft: =100
+                  RadiusBottomRight: =100
+                  RadiusTopLeft: =100
+                  RadiusTopRight: =100
+                  Width: =90
+                  X: =26
+                  Y: =15
+            - ctTicketSelecionadoDescricaoPaiUser:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  Height: |-
+                    =If(
+                        App.Width > 1300,
+                        400,
+                        280
+                    )
+
+                    // 400
+                  Width: |-
+                    =If(
+                        App.Width > 1300,
+                        530,
+                        ctTicketSelecionadoDetalhesUser.X - 50
+                    )
+
+                    // 530
+                  X: =30
+                  Y: =130
+                Children:
+                  - ctTicketSelecionadoDescricaoFilhoUser:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        Height: |-
+                          =ctTicketSelecionadoDescricaoPaiUser.Height - 60
+
+                          // 335
+                        Width: |-
+                          =ctTicketSelecionadoDescricaoPaiUser.Width - 30
+
+                          // 500
+                        X: =15
+                        Y: =50
+                      Children:
+                        - valueTicketSelecionadoDescricaoUser:
+                            Control: Classic/TextInput
+                            Properties:
+                              BorderColor: =RGBA(245, 245, 245, 1)
+                              Color: =RGBA(50, 49, 48, 1)
+                              Default: =galTicketsUser.Selected.Descricao
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              DisabledFill: =RGBA(242, 242, 241, 0)
+                              DisplayMode: =DisplayMode.View
+                              Font: =Font.'Segoe UI'
+                              Height: |-
+                                =
+
+                                Parent.Height
+                              HoverBorderColor: =RGBA(16, 110, 190, 1)
+                              HoverColor: =RGBA(50, 49, 48, 1)
+                              HoverFill: =RGBA(255, 255, 255, 1)
+                              Mode: =TextMode.MultiLine
+                              PaddingLeft: =15
+                              PaddingTop: =15
+                              PressedBorderColor: =RGBA(0, 120, 212, 1)
+                              PressedColor: =RGBA(50, 49, 48, 1)
+                              PressedFill: =RGBA(255, 255, 255, 1)
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =500
+                  - lblTicketSelecionadoDescricaoUser:
+                      Control: Label
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Text: ="Descrição"
+                        Width: =200
+                        X: =57
+                        Y: =5
+                  - IconTicketSelecionadoDescricaoUser:
+                      Control: Classic/Icon
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =30
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.Message
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =30
+                        X: =25
+                        Y: =15
+                  - btnEditarDescricao:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Right
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        Color: =RGBA(0, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(0, 0, 0, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        Fill: =RGBA(199, 197, 196, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =25
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(16, 110, 190, 1)
+                        OnSelect: =Set(viewEditarDescricao,true);
+                        PaddingBottom: =9
+                        PressedBorderColor: =RGBA(0, 69, 120, 1)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(16, 110, 190, 1)
+                        Size: =13
+                        Text: ="Editar descrição"
+                        X: =339
+                        Y: =15
+                  - btnConfEditarDescricao:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Right
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        Color: =RGBA(0, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(0, 0, 0, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        Fill: =RGBA(127, 178, 57, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =25
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(16, 110, 190, 1)
+                        OnSelect: |+
+                          =If(!IsBlank(valueEditDescTicketSelecionado.Text),
+                              PATCH_MudarDescricao.Run(galTicketsUser.Selected.Ticket,valueEditDescTicketSelecionado.Text),
+
+                              Notify("Você precisa inserir a nova descrição antes de clicar em confirmar",NotificationType.Error)
+                          );
+
+                          Set(varAguardar, false);
+                          Set(varAguardar, true);
+                          UpdateContext({status_popup: false});
+                          UpdateContext({status_popup_reclassificar: false});
+                          Reset(valueEditDescTicketSelecionado);
+                          Set(viewEditarDescricao,false);
+                          Notify("Descrição atualizada!", NotificationType.Success);
+
+
+
+                        PaddingBottom: =9
+                        PressedBorderColor: =RGBA(0, 69, 120, 1)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(16, 110, 190, 1)
+                        Size: =13
+                        Text: ="Confirmar"
+                        Visible: =viewEditarDescricao
+                        Width: =110
+                        X: =216
+                        Y: =15
+                  - IconEditardescricao:
+                      Control: Classic/Icon
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =21
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.Edit
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =21
+                        X: =347
+                        Y: =17
+                  - valueEditDescTicketSelecionado:
+                      Control: Classic/TextInput
+                      Properties:
+                        BorderColor: =RGBA(245, 245, 245, 1)
+                        Color: =RGBA(50, 49, 48, 1)
+                        Default: =
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        Font: =Font.'Segoe UI'
+                        Height: =340
+                        HintText: ="Insira a nova descrição"
+                        HoverBorderColor: =RGBA(16, 110, 190, 1)
+                        HoverColor: =RGBA(50, 49, 48, 1)
+                        HoverFill: =RGBA(255, 255, 255, 1)
+                        Mode: =TextMode.MultiLine
+                        PressedBorderColor: =RGBA(0, 120, 212, 1)
+                        PressedColor: =RGBA(50, 49, 48, 1)
+                        PressedFill: =RGBA(255, 255, 255, 1)
+                        Visible: =viewEditarDescricao
+                        Width: =500
+                        X: =15
+                        Y: =50
+                  - IconConfEditarDescricao:
+                      Control: Classic/Icon
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =21
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.Send
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Visible: =viewEditarDescricao
+                        Width: =21
+                        X: =221
+                        Y: =17
+            - ctTicketSelecionadoFundoUrgenciaUser:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.Semibold
+                  Height: =30
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+                  Width: =100
+                  X: |-
+                    =ctTicketSelecionadoFundoTicketUser.X - 110
+
+                    // 600
+                  Y: =40
+                Children:
+                  - valueTicketSelecionadoUrgenciaUser:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderThickness: =1
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        Fill: |-
+                          =Switch(
+                              Upper(Trim(Text(CurrentItem.Urgencia))),
+                              "BAIXA", ColorValue("#90a955"),
+                              "MÉDIA", ColorValue("#ffbe0b"),
+                              "MEDIA", ColorValue("#ffbe0b"),
+                              "ALTA", ColorValue("#bf0603"),
+                              Color.Gray
+                          )
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =Parent.Height
+                        Text: =galTicketsUser.Selected.Urgencia
+                        Width: =Parent.Width
+            - ctTicketSelecionadoFundoStatusUser:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.Semibold
+                  Fill: "=If(\r\n    galTicketsUser.Selected.Status = \"OFF\", \r\n    ColorValue(\"#f94144\"), \r\n    If(\r\n        galTicketsAdmin.Selected.Status = \"Cancelado\",\r\n        ColorValue(\"#e0e1dd\"),\r\n        If(galTicketsUser.Selected.Iniciado = \"Sim\",\r\n        ColorValue(\"#bde0fe\"),\r\n        ColorValue(\"#dda15e\")\r\n        \r\n        )\r\n    )\r\n)"
+                  Height: =30
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+                  Width: =100
+                  X: |-
+                    =ctTicketSelecionadoFundoUrgenciaUser.X - 110
+
+                    // 490
+                  Y: =40
+                Children:
+                  - valueTicketSelecionadoStatusUser:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderThickness: =1
+                        Color: =Color.Black
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        Fill: |-
+                          =If(
+                              galTicketsUser.Selected.Status = "OFF", 
+                              ColorValue("#f94144"), 
+                              If(
+                                  galTicketsUser.Selected.Status = "Cancelado",
+                                  ColorValue("#e0e1dd"),
+                                  If(galTicketsUser.Selected.Iniciado = "Sim" && galTicketsUser.Selected.Pausado = "Não",
+                                  ColorValue("#bde0fe"),
+                                  If(galTicketsUser.Selected.Pausado = "Sim",
+                                      ColorValue("#FAF28C"),
+                                      ColorValue("#dda15e")
+                                      )
+                                  )
+                              )
+                          )
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =Parent.Height
+                        Text: |-
+                          =If(
+                              galTicketsUser.Selected.Status = "OFF", 
+                              "Fechado", 
+                              If(
+                                  galTicketsUser.Selected.Status = "Cancelado",
+                                  "Cancelado",
+                                  If(galTicketsUser.Selected.Pausado = "Sim",
+                                      "Pausado",
+                                      If(
+                                          galTicketsUser.Selected.Iniciado = "Sim",
+                                          "Iniciado",
+                                          "Aberto"
+                                      )
+                                  )
+                              )
+                          )
+                        Width: =Parent.Width
+            - ctTicketSelecionadoFundoTicketUser:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.Semibold
+                  Height: =30
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
+                  Width: =100
+                  X: |-
+                    =
+                    Parent.Width - Self.Width - 50
+                    // 710
+                  Y: =40
+                Children:
+                  - valueTicketSelecionadoTicketUser:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderThickness: =1
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =Parent.Height
+                        Text: ="#" & galTicketsUser.Selected.Ticket
+                        Width: =Parent.Width
+            - ctTicketSelecionadoDetalhesUser:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  Width: =250
+                  X: |-
+                    =Parent.Width - Self.Width - 20
+
+
+                    // 590
+                  Y: =130
+                Children:
+                  - lblTicketSelecionadoCategoriaUser:
+                      Control: Label
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        Height: =41
+                        Text: ="Categoria - " & galTicketsUser.Selected.Categoria
+                        Visible: |-
+                          =If(
+                              IsBlank(galTicketsUser.Selected.Categoria),
+                              false,
+                              true
+                          )
+                        Width: =235
+                        X: =7
+                        Y: =91
+                  - lblTicketSelecionadoDataCriacaoUser:
+                      Control: Label
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        Height: =41
+                        Text: ="Criado em  " & galTicketsUser.Selected.Data
+                        Width: =235
+                        X: =7
+                        Y: =50
+                  - lblTicketSelecionadoDetalhesUser:
+                      Control: Label
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Text: ="Detalhes"
+                        X: =56
+                        Y: =10
+                  - IconTicketSelecionadoDetalhesUser:
+                      Control: Classic/Icon
+                      Properties:
+                        AutoDisableOnSelect: =false
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(0, 0, 0, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =30
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(0, 0, 0, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.OptionsList
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =30
+                        X: =15
+                        Y: =15
+      - ctPopupMotivoCancelamentoUser:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.Semibold
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =221
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Visible: =status_motivo_cancelamento
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =254
+          Children:
+            - btnVoltarCancelamentoUser:
+                Control: Classic/Button
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: =RGBA(217, 184, 22, 1)
+                  Font: =Font.'Segoe UI'
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(217, 184, 22, 0.86)
+                  OnSelect: =Set(status_motivo_cancelamento, false)
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(255, 255, 255, 1)
+                  PressedFill: =RGBA(217, 184, 22, 1)
+                  Text: ="Voltar"
+                  X: =139
+                  Y: =164
+            - btnEnviarCancelamentoUser:
+                Control: Classic/Button
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  DisplayMode: |-
+                    =If(IsBlank(inputMotivoCancelamentoUser.Text),
+                        DisplayMode.View,
+                        DisplayMode.Edit
+                    )
+                  Fill: |-
+                    =If(
+                        !IsBlank(inputMotivoCancelamentoUser.Text),
+                        RGBA(37, 196, 74, 1),
+                        RGBA(77, 196, 104, 0.3)
+                    )
+                  Font: =Font.'Segoe UI'
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(37, 196, 74, 0.85)
+                  OnSelect: |-
+                    =POST_CancelarTicket.Run(
+                        "Cancelado",
+                        inputMotivoCancelamentoUser.Text,
+                        galTicketsUser.Selected.Ticket,
+                        Text(Now())
+                    );
+
+                    Reset(inputMotivoCancelamentoUser);
+                    Set(varAguardar, false);
+                    Set(varAguardar, true);
+                    Set(status_motivo_cancelamento, false);
+                    UpdateContext({status_popup: false})
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(255, 255, 255, 1)
+                  PressedFill: =RGBA(37, 196, 74, 1)
+                  Text: ="Enviar"
+                  X: =313
+                  Y: =164
+            - lblMotivoCancelamentoUser:
+                Control: Label
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Text: ="Descreva o motivo do cancelamento:"
+                  Width: =313
+                  X: =15
+                  Y: =10
+            - inputMotivoCancelamentoUser:
+                Control: Classic/TextInput
+                Properties:
+                  BorderColor: =RGBA(230, 230, 230, 1)
+                  Color: =RGBA(50, 49, 48, 1)
+                  Default: =""
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Font: =Font.'Segoe UI'
+                  Height: =100
+                  HoverBorderColor: =RGBA(230, 230, 230, 1)
+                  HoverColor: =RGBA(50, 49, 48, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  Mode: =TextMode.MultiLine
+                  PaddingTop: =10
+                  PressedBorderColor: =RGBA(230, 230, 230, 1)
+                  PressedColor: =RGBA(50, 49, 48, 1)
+                  PressedFill: =RGBA(255, 255, 255, 1)
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =458
+                  X: =15
+                  Y: =50
+      - ctSemTicketsAbertosUser:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =454
+            Visible: =
+            Width: =672
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =175
+          Children:
+            - lblSemTicketsAbertosUser:
+                Control: Label
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Open Sans Condensed'
+                  FontWeight: =FontWeight.Bold
+                  Height: =62
+                  Size: =21
+                  Text: ="Nenhum chamado aberto no momento."
+                  Width: =466
+                  X: =((Parent.Width - Self.Width) / 2) + 30
+                  Y: =392
+            - imgSemTicketsAbertosUser:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =4
+                  Height: =420
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Image: =imgNenhumChamadoAbertoUsuario
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  Width: =681
+            - Image2_3:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =4
+                  Height: =39
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Image: ='Logo Grupo EFE - Branco'
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  Width: =30
+                  X: =351
+                  Y: =98
+      - ctSemTicketsUser:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =496
+            Visible: =
+            Width: =769
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =152
+          Children:
+            - lblSemTicketsUser:
+                Control: Label
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Open Sans Condensed'
+                  FontWeight: =FontWeight.Bold
+                  Height: =62
+                  Size: =21
+                  Text: ="Nenhum chamado por aqui."
+                  Width: =331
+                  X: =((Parent.Width - Self.Width) / 2) + 30
+                  Y: =410
+            - imgSemTicketsUser:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =4
+                  Height: =420
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Image: ='imgNenhumChamadoAbertoUsuario2.0'
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  Width: =681
+                  X: =(Parent.Width - Self.Width) / 2
+                  Y: =8
+            - Image2_2:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =4
+                  Height: =39
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Image: ='Logo Grupo EFE - Branco'
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  Width: =30
+                  X: =399
+                  Y: =108
+      - ctPopupFiltroUser:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            PaddingRight: =
+            Visible: =status_popup_filtro
+            Width: =288
+            X: =ctTicketsAdminCabecalho.Width-Self.Width-ctTicketAdminCabecalho2.PaddingRight
+            Y: =Parent.Height * 0.1
+          Children:
+            - radioPopupFiltroData_1:
+                Control: Classic/Radio
+                Properties:
+                  BorderColor: =RGBA(50, 49, 48, 1)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  HoverColor: =RGBA(50, 49, 48, 1)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Items: =["Mais recentes", "Mais antigas"]
+                  Items.Value: =Value
+                  Layout: =Layout.Horizontal
+                  OnChange: |
+                    =Set(
+                        varOrdem,
+                        If(
+                            radioPopupFiltroData_1.Selected.Value = "Mais antigas",
+                            "ASC",
+                            "DESC"
+                        )
+                    );
+                  PaddingBottom: =5
+                  PaddingTop: =5
+                  PressedColor: =RGBA(50, 49, 48, 1)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  RadioBorderColor: =RGBA(50, 49, 48, 1)
+                  RadioSelectionFill: =RGBA(0, 120, 212, 1)
+                  Width: =Parent.Width * 0.9
+                  X: =15
+                  Y: =80
+            - lblPopupFiltroOrdenar_1:
+                Control: Label
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Size: =15
+                  Text: ="Ordenar por:"
+                  X: =20
+                  Y: =10
+            - IconPopupFiltroX_1:
+                Control: Classic/Icon
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(0, 120, 212, 1)
+                  DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                  DisabledColor: =RGBA(225, 223, 221, 1)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderThickness: =4
+                  Height: =20
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(16, 110, 190, 1)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Icon: =Icon.Cancel
+                  OnSelect: |-
+                    =UpdateContext({ status_popup_filtro: false })
+                  PaddingRight: =
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(16, 110, 190, 1)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  Width: =20
+                  X: =Parent.Width-Self.Width-Parent.PaddingRight-20
+                  Y: =20
+            - lblPopupFiltroData_1:
+                Control: Label
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Text: ="Data"
+                  X: =25
+                  Y: =40

@@ -1,0 +1,7 @@
+requests
+pandas
+python-dotenv
+openpyxl
+pywin32
+pywebview
+pythonnet>=3.0.5,<3.1

@@ -1,0 +1,39 @@
+Pessoa cria:
+	FLOW: Post solicitação, recebe: (ID, Data criação, data atualização, categoria, formulário (Html que forma um tipo de conversa sendo horário daquela mensagem, nome da pessoa e texto) urgência, nome email e setor requisitante, status=pendente)
+
+Quando uma nova solicitação é criada, o Rh recebe notificação via teams e aparece lá em solicitações: 
+	FLOW: aviso nova solicitação-Contem, ID nome da pessoa, categoria,Mensagem , data da criação e urgência!
+
+Quando uma solicitação respondida é retrucada pelo requisitante o Rh recebe notificação via teams
+	FLOW: aviso solicitação atualizada por requisitante, contem:
+		-ID
+		-Nome da pessoa
+		-Data atualização
+		-Mensagem 
+	FLOW: Patch solicitação requisitante, recebe:
+		-ID
+		-status: pendente
+		-data atualização
+		-formulário(nova mensagem no json|html
+		
+
+RH responde:
+	FLOW: Patch solicitação rh, recebe:
+		-data atualização
+		-Atendente: Nome do rh 
+		-Adiciona data recebimento RH no primeiro patch
+		-Adiciona uma nova mensagem ao formulário ( conversa entre os dois )
+		-Status = RH escolhe se quer colocar como respondido ou em análise
+		 
+Quando a solicitação de uma pessoa é respondida ela recebe notificação via teams e aparece lá em solicitações:
+	FLOW:avisosolcitação respondedido: Contem o nome do rh, contém o status que foi deixado e a resposta dada.
+
+Depois de 24 horas úteis um ticket respondido que não teve mais atualizações é dado como finalizado
+
+Tipos de status:
+	Pendente: uma solicitação que ainda precisa ser analisada ou respondida, acabou de ser enviada uma nova mensagem
+	Respondida: Usada quando o rh considera o ticket como finalizado, nesse estado o solicitante pode enviar outra 	mensagem tornando o ticket pendente outra vez
+	Em análise: Usada quando o rh está colocando em progresso a solicitação descrita, neste está o solicitante não 	consegue adicionar outra mensagem
+	Finalizado: Tciekts com status respondidos sem atualizações por 24 horas se tornam finalizados
+
+ 

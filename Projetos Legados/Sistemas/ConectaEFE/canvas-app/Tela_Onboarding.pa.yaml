@@ -1,0 +1,730 @@
+Screens:
+  Tela_Onboarding:
+    Properties:
+      Fill: =RGBA(234, 234, 234, 1)
+      LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+      OnVisible: |-
+        =Set(varPopupOnboarding, LookUp(
+                    colOnboarding,
+                    Chave = "Organograma"
+                ));
+
+        Set(varMostrarPopupOnboarding,true);
+
+        ClearCollect(
+            colOnboarding,
+            {
+                Chave: "CulturaValores",
+                Titulo: "Cultura",
+                Html:
+                "<div style='font-family:Open Sans, Arial; color:#333; background:#ffffff; border-radius:18px; padding:26px; box-shadow:0 8px 24px rgba(0,0,0,0.22);'>
+            <div style='border-left:6px solid #8F1E1E; padding-left:16px; margin-bottom:20px;'>
+                <h1 style='color:#590000; margin:0; font-size:26px;'>Cultura & Valores</h1>
+                <p style='margin:6px 0 0 0; color:#777; font-size:14px;'>Conheça os princípios que orientam nossa forma de trabalhar.</p>
+            </div>
+
+            <p style='font-size:15px; line-height:1.6;'>
+                O Grupo EFE valoriza um relacionamento próximo, ético e profissional, buscando entregar qualidade, confiança e parceria em cada atendimento.
+            </p>
+
+            <div style='background:#FAF4F4; border-radius:14px; padding:16px; margin:18px 0;'>
+                <h3 style='color:#8F1E1E; margin-top:0;'>Valores importantes</h3>
+
+                <ul style='line-height:1.7; padding-left:22px; margin-bottom:0;'>
+
+                    <li>
+                        <b>Política de qualidade:</b> Empenhar-se na busca da excelência dos serviços prestados por meio de pessoas de alto desempenho, inovação, parcerias de sucesso com os clientes e melhoria contínua do Sistema de Gestão da Qualidade.
+                    </li>
+
+                    <li>
+                        <b>Nossa missão:</b> Fomentar o crescimento sustentável dos negócios, contribuir na tomada de decisões e facilitar o desenvolvimento empresarial dos nossos clientes.
+                    </li>
+
+                    <li>
+                        <b>Nossos valores:</b>
+
+                        <div style='margin-top:10px; padding-left:10px; line-height:1.75;'>
+
+                            <div style='margin-bottom:10px;'>
+                                - <b>Aprendizado e Crescimento:</b> Buscar e incentivar a busca de conhecimento para aprimorar e evoluir. Constante aprendizagem para fazer melhor, ser melhor e atender melhor.
+                            </div>
+
+                            <div style='margin-bottom:10px;'>
+                                - <b>Credibilidade:</b> Transmitir confiança, segurança e tranquilidade naquilo que fazemos às partes interessadas.
+                            </div>
+
+                            <div style='margin-bottom:10px;'>
+                                - <b>Inovação:</b> Fazer diferente com resultado melhor.
+                            </div>
+
+                            <div style='margin-bottom:10px;'>
+                                - <b>Relacionamento Cortês e Profissional:</b> Relacionamento educado, com seriedade profissional. Praticar a escuta ativa, alinhar as expectativas para entender e atender as partes interessadas.
+                            </div>
+
+                            <div style='margin-bottom:10px;'>
+                                - <b>Trabalho em Equipe:</b> Compromisso de trabalhar juntos para realizar objetivos comuns. Ser cordial e cooperar com o outro. Vencer juntos!
+                            </div>
+
+                            <div style='margin-bottom:0;'>
+                                - <b>Valorização das Pessoas:</b> Tratamento diferente para pessoas diferentes. Ser empático, ouvir, entender e apoiar. Fazer o nosso melhor e contribuir para o melhor do outro.
+                            </div>
+
+                        </div>
+                    </li>
+
+                    <li>
+                        <b>Nossa visão:</b> Sermos referência pelas partes interessadas pela qualidade superior dos serviços prestados, tendo o melhor time, buscando inovação tecnológica e pelo apoio dado para o crescimento dos empresários e empreendedores brasileiros e estrangeiros.
+                        <br><br>
+                        Mantermos parcerias de longo prazo, para crescermos em número de clientes satisfeitos com bons resultados.
+                    </li>
+
+                </ul>
+            </div>
+
+            <p style='font-size:14px; color:#666; margin-bottom:0;'>
+                No dia a dia, esses valores aparecem nas atitudes, na comunicação e no cuidado com clientes e colegas.
+            </p>
+        </div>"
+            },
+            {
+                Chave: "BoasPraticas",
+                Titulo: "Boas práticas",
+                Html:
+                "<div style='font-family:Open Sans, Arial; color:#333; background:#ffffff; border-radius:18px; padding:26px; box-shadow:0 8px 24px rgba(0,0,0,0.22);'>
+                    <div style='border-left:6px solid #8F1E1E; padding-left:16px; margin-bottom:20px;'>
+                        <h1 style='color:#590000; margin:0; font-size:26px;'>Boas práticas</h1>
+                        <p style='margin:6px 0 0 0; color:#777; font-size:14px;'>Comportamentos esperados para uma rotina mais clara, profissional e colaborativa.</p>
+                    </div>
+
+                    <p style='font-size:15px; line-height:1.6;'>
+                        No dia a dia, nosso padrão deve refletir proximidade, confiança, respeito e profissionalismo.
+                    </p>
+
+                    <div style='display:block; background:#FAF4F4; border-radius:14px; padding:16px; margin-top:18px;'>
+                        <h3 style='color:#8F1E1E; margin-top:0;'>Práticas recomendadas</h3>
+                        <ul style='line-height:1.8; padding-left:22px; margin-bottom:0;'>
+                            <li>Pratique a escuta ativa antes de responder ou executar.</li>
+                            <li>Alinhe expectativas, prazos e responsáveis.</li>
+                            <li>Comunique dificuldades e avanços com clareza.</li>
+                            <li>Trate clientes e colegas com cordialidade.</li>
+                            <li>Busque melhoria contínua nos processos.</li>
+                        </ul>
+                    </div>
+
+                    <div style='margin-top:18px; padding:14px; border-radius:12px; background:#F7F7F7; color:#555;'>
+                        <b>Dica:</b> uma boa comunicação evita retrabalho, ruídos e atrasos.
+                    </div>
+                </div>"
+            },
+            {
+                Chave: "MetasObjetivos",
+                Titulo: "Metas & Objetivos",
+                Html:
+                "<div style='font-family:Open Sans, Arial; color:#333; background:#ffffff; border-radius:18px; padding:26px; box-shadow:0 8px 24px rgba(0,0,0,0.22);'>
+                    <div style='border-left:6px solid #8F1E1E; padding-left:16px; margin-bottom:20px;'>
+                        <h1 style='color:#590000; margin:0; font-size:26px;'>Metas & Objetivos</h1>
+                        <p style='margin:6px 0 0 0; color:#777; font-size:14px;'>Entenda o propósito que direciona nossas entregas.</p>
+                    </div>
+
+                    <div style='background:#FAF4F4; border-radius:14px; padding:16px; margin-bottom:16px;'>
+                        <h3 style='color:#8F1E1E; margin-top:0;'>Missão</h3>
+                        <p style='font-size:15px; line-height:1.6; margin-bottom:0;'>
+                            Fomentar o crescimento sustentável dos negócios, contribuir na tomada de decisões e facilitar o desenvolvimento empresarial dos clientes.
+                        </p>
+                    </div>
+
+                    <div style='background:#F7F7F7; border-radius:14px; padding:16px;'>
+                        <h3 style='color:#8F1E1E; margin-top:0;'>Visão</h3>
+                        <p style='font-size:15px; line-height:1.6; margin-bottom:0;'>
+                            Ser referência pela qualidade dos serviços, pelo melhor time, pela inovação tecnológica e pelo apoio ao crescimento dos empresários.
+                        </p>
+                    </div>
+                </div>"
+            },
+            {
+            Chave: "Beneficios",
+            Titulo: "Benefícios",
+            Html:
+            "<div style='font-family:Open Sans, Arial; color:#333; background:#ffffff; border-radius:18px; padding:26px; box-shadow:0 8px 24px rgba(0,0,0,0.22);'>
+
+                <div style='border-left:6px solid #8F1E1E; padding-left:16px; margin-bottom:20px;'>
+                    <h1 style='color:#590000; margin:0; font-size:26px;'>Benefícios oferecidos</h1>
+                    <p style='margin:6px 0 0 0; color:#777; font-size:14px;'>Conheça os principais benefícios disponíveis aos colaboradores do Grupo EFE.</p>
+                </div>
+
+                <div style='background:#590000; color:#fff; border-radius:16px; padding:18px; margin-bottom:18px;'>
+                    <div style='font-size:13px; opacity:0.85; margin-bottom:6px;'>Resumo de integração</div>
+                    <div style='font-size:22px; font-weight:bold;'>12 benefícios mapeados</div>
+                    <div style='font-size:13px; line-height:1.5; margin-top:8px; color:#F3DADA;'>
+                        Os benefícios abrangem segurança, transporte, alimentação, saúde, bem-estar, desenvolvimento e flexibilidade.
+                    </div>
+                </div>
+
+                <table style='width:100%; border-collapse:separate; border-spacing:10px;'>
+                    <tr>
+                        <td style='width:50%; vertical-align:top; background:#FAF4F4; border-radius:14px; padding:16px; border-top:4px solid #8F1E1E;'>
+                            <h3 style='margin:0 0 8px 0; color:#8F1E1E;'>Seguro de Vida em Grupo</h3>
+                            <p style='font-size:14px; line-height:1.6; margin:0;'>
+                                Seguro de vida em grupo pela <b>MetLife</b>, conforme a Convenção Coletiva de Trabalho.
+                                A cobertura prevê indenização de <b>R$ 20.832,70</b> em caso de morte ou invalidez total permanente.
+                            </p>
+                        </td>
+
+                        <td style='width:50%; vertical-align:top; background:#F7F7F7; border-radius:14px; padding:16px; border-top:4px solid #8F1E1E;'>
+                            <h3 style='margin:0 0 8px 0; color:#8F1E1E;'>Vale Transporte ou VR Auto</h3>
+                            <p style='font-size:14px; line-height:1.6; margin:0;'>
+                                A escolha do benefício pode ser alterada a cada <b>6 meses</b>, nos meses de <b>janeiro</b> e <b>julho</b>.
+                            </p>
+                            <ul style='font-size:14px; line-height:1.7; padding-left:18px; margin:10px 0 0 0;'>
+                                <li><b>Vale Transporte:</b> pago via cartão de VT, conforme valor da operadora da cidade, com desconto de <b>2,5%</b> sobre o salário.</li>
+                                <li><b>VR Auto:</b> auxílio combustível pago no cartão benefício, com desconto de <b>R$ 5,00</b> no salário.</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style='width:50%; vertical-align:top; background:#F7F7F7; border-radius:14px; padding:16px; border-top:4px solid #A4262C;'>
+                            <h3 style='margin:0 0 8px 0; color:#8F1E1E;'>Valores do VR Auto</h3>
+                            <div style='font-size:14px; line-height:1.8;'>
+                                <div style='padding:8px 0; border-bottom:1px solid #E8D7D7;'><b>Jundiaí, Louveira e região:</b> R$ 170,00</div>
+                                <div style='padding:8px 0; border-bottom:1px solid #E8D7D7;'><b>Várzea Paulista, Itupeva e região:</b> R$ 230,00</div>
+                                <div style='padding:8px 0;'><b>Campo Limpo e Jarinu:</b> R$ 270,00</div>
+                            </div>
+                        </td>
+
+                        <td style='width:50%; vertical-align:top; background:#FAF4F4; border-radius:14px; padding:16px; border-top:4px solid #A4262C;'>
+                            <h3 style='margin:0 0 8px 0; color:#8F1E1E;'>Vale Alimentação ou Refeição</h3>
+                            <ul style='font-size:14px; line-height:1.7; padding-left:18px; margin:0;'>
+                                <li>Pago via cartão Multi Benefícios da Caixa.</li>
+                                <li>Valor por dia trabalhado: <b>R$ 31,00</b>.</li>
+                                <li>Média mensal aproximada: <b>R$ 620,00</b>.</li>
+                                <li>Pagamento realizado todo dia <b>30</b>, para uso no mês seguinte.</li>
+                                <li>Não é pago em férias e atestados.</li>
+                                <li>Não é descontado em home office e compensação de banco de horas.</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style='width:50%; vertical-align:top; background:#FAF4F4; border-radius:14px; padding:16px; border-top:4px solid #8F1E1E;'>
+                            <h3 style='margin:0 0 8px 0; color:#8F1E1E;'>Convênio Médico Amil</h3>
+                            <ul style='font-size:14px; line-height:1.7; padding-left:18px; margin:0;'>
+                                <li>Valor conforme faixa etária da operadora.</li>
+                                <li><b>Titular:</b> somente coparticipação.</li>
+                                <li><b>Dependente:</b> desconto da mensalidade integral + coparticipação.</li>
+                                <li>A relação de descontos fica salva em <b>Z:\Comum\7. Informativos RH</b>.</li>
+                                <li>A coparticipação pode levar até <b>4 meses</b> para repasse à EFE e desconto no holerite.</li>
+                            </ul>
+                        </td>
+
+                        <td style='width:50%; vertical-align:top; background:#F7F7F7; border-radius:14px; padding:16px; border-top:4px solid #8F1E1E;'>
+                            <h3 style='margin:0 0 8px 0; color:#8F1E1E;'>Total Pass</h3>
+                            <p style='font-size:14px; line-height:1.6; margin:0;'>
+                                Benefício para acesso a uma grande rede de atividades físicas.
+                            </p>
+                            <div style='margin-top:10px; padding:10px; background:#fff; border-radius:10px; font-size:13px; color:#555;'>
+                                O cadastro é feito pelo link:<br>
+                                <b>https://totalpass.com/cadastro/efecontabilidadeeau</b>
+                            </div>
+                            <p style='font-size:13px; line-height:1.5; margin:10px 0 0 0; color:#666;'>
+                                A escolha do plano e o pagamento da mensalidade são de responsabilidade do colaborador.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style='width:50%; vertical-align:top; background:#F7F7F7; border-radius:14px; padding:16px; border-top:4px solid #A4262C;'>
+                            <h3 style='margin:0 0 8px 0; color:#8F1E1E;'>Convênio com Farmácia</h3>
+                            <ul style='font-size:14px; line-height:1.7; padding-left:18px; margin:0;'>
+                                <li><b>Farmácia:</b> Drogaria JD do Lago.</li>
+                                <li><b>Contato:</b> 11 4607-1212, salvo no WhatsApp Geral.</li>
+                                <li><b>Limite de compra:</b> R$ 400,00.</li>
+                                <li>O pedido pode ser feito via WhatsApp ou telefone.</li>
+                                <li>A entrega é realizada na EFE.</li>
+                                <li>O desconto da compra é feito em holerite.</li>
+                            </ul>
+                        </td>
+
+                        <td style='width:50%; vertical-align:top; background:#FAF4F4; border-radius:14px; padding:16px; border-top:4px solid #A4262C;'>
+                            <h3 style='margin:0 0 8px 0; color:#8F1E1E;'>Day Off</h3>
+                            <p style='font-size:14px; line-height:1.6; margin:0;'>
+                                No dia do aniversário, o colaborador ganha uma folga de presente.
+                            </p>
+                            <div style='margin-top:10px; padding:10px; border-radius:10px; background:#fff; font-size:13px; color:#555;'>
+                                A folga deve ser combinada na semana do aniversário, em comum acordo com o gestor da área.
+                                <br><b>Não há descontos.</b>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style='width:50%; vertical-align:top; background:#FAF4F4; border-radius:14px; padding:16px; border-top:4px solid #8F1E1E;'>
+                            <h3 style='margin:0 0 8px 0; color:#8F1E1E;'>Trabalho Híbrido</h3>
+                            <ul style='font-size:14px; line-height:1.7; padding-left:18px; margin:0;'>
+                                <li>A partir de <b>6 meses</b> de empresa, é possível optar por <b>1 dia</b> da semana em home office.</li>
+                                <li>Não é permitido escolher segunda-feira ou sexta-feira.</li>
+                                <li>A opção deve ser solicitada por e-mail ao gestor da área.</li>
+                                <li>Haverá desconto de Vale Transporte ou VR Auto, pois são benefícios condicionados ao uso.</li>
+                            </ul>
+                        </td>
+
+                        <td style='width:50%; vertical-align:top; background:#F7F7F7; border-radius:14px; padding:16px; border-top:4px solid #8F1E1E;'>
+                            <h3 style='margin:0 0 8px 0; color:#8F1E1E;'>Descontos ACE, SESC e Massagem</h3>
+                            <ul style='font-size:14px; line-height:1.7; padding-left:18px; margin:0;'>
+                                <li><b>Descontos comerciais ACE:</b> consultar em Z:\Comum\7. Informativos RH.</li>
+                                <li><b>SESC:</b> consultar associação pelo site oficial da Credencial SESC.</li>
+                                <li><b>Massagem:</b> mensalmente, na última sexta-feira do mês, pela empresa L&J.</li>
+                                <li>O horário da massagem deve ser agendado com o RH.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style='margin-top:18px; background:#590000; color:#fff; border-radius:14px; padding:16px;'>
+                    <h3 style='margin:0 0 8px 0; color:#fff;'>Incentivo Inglês</h3>
+                    <p style='font-size:14px; line-height:1.6; margin:0; color:#F3DADA;'>
+                        Benefício voltado ao desenvolvimento profissional. As condições de mensalidade, material e subsídio seguem a política interna vigente.
+                    </p>
+                </div>
+
+                <p style='font-size:13px; color:#777; margin:16px 0 0 0; line-height:1.5;'>
+                    Em caso de dúvida sobre valores, elegibilidade ou solicitação de benefícios, procure o RH.
+                </p>
+
+            </div>"
+            },
+            {
+            Chave: "Organograma",
+            Titulo: "Organograma",
+            Html:
+            "<div style='font-family:Open Sans, Arial; color:#333; background:#ffffff; border-radius:18px; padding:26px; box-shadow:0 8px 24px rgba(0,0,0,0.22);'>
+
+                <div style='border-left:6px solid #8F1E1E; padding-left:16px; margin-bottom:20px;'>
+                    <h1 style='color:#590000; margin:0; font-size:26px;'>Organograma Grupo EFE</h1>
+                    <p style='margin:6px 0 0 0; color:#777; font-size:14px;'>Conheça a estrutura geral de Apoio e Operação.</p>
+                </div>
+
+                <div style='background:#590000; color:#fff; border-radius:16px; padding:18px; margin-bottom:18px;'>
+                    <div style='font-size:13px; color:#F3DADA; margin-bottom:6px;'>Estrutura principal</div>
+                    <div style='font-size:22px; font-weight:bold;'>Direção, Apoio e Operação</div>
+                    <div style='font-size:13px; line-height:1.5; margin-top:8px; color:#F3DADA;'>
+                        Organograma do grupo EFE.
+                    </div>
+                </div>
+
+                <div style='background:#FAF4F4; border-radius:14px; padding:16px; margin-bottom:18px; border-top:4px solid #8F1E1E;'>
+                    <h3 style='color:#8F1E1E; margin:0 0 10px 0;'>Direção</h3>
+                    <table style='width:100%; border-collapse:collapse; font-size:14px;'>
+                        <tr>
+                            <td style='width:35%; padding:10px; border-bottom:1px solid #E8D7D7;'><b>Felipe Franco</b></td>
+                            <td style='padding:10px; border-bottom:1px solid #E8D7D7;'>Sócio Contador</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div style='background:#F7F7F7; border-radius:14px; padding:16px; margin-bottom:18px;'>
+                    <h3 style='color:#8F1E1E; margin:0 0 12px 0;'>Apoio</h3>
+
+                    <table style='width:100%; border-collapse:separate; border-spacing:10px;'>
+                        <tr>
+                            <td style='width:50%; vertical-align:top; background:#fff; border-radius:12px; padding:14px; border-left:5px solid #8F1E1E;'>
+                                <h4 style='margin:0 0 8px 0; color:#590000;'>RH</h4>
+                                <div style='font-size:14px; line-height:1.7;'>
+                                    <b>Silvia Reis</b><br>
+                                    Assistente Administrativo<br><br>
+                                    <b>Silvana</b><br>
+                                    Auxiliar de Serviços Gerais
+                                </div>
+                            </td>
+
+                            <td style='width:50%; vertical-align:top; background:#fff; border-radius:12px; padding:14px; border-left:5px solid #8F1E1E;'>
+                                <h4 style='margin:0 0 8px 0; color:#590000;'>Qualidade</h4>
+                                <div style='font-size:14px; line-height:1.7;'>
+                                    <b>Mariana</b><br>
+                                    Analista Dpto Pessoal
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style='width:50%; vertical-align:top; background:#fff; border-radius:12px; padding:14px; border-left:5px solid #A4262C;'>
+                                <h4 style='margin:0 0 8px 0; color:#590000;'>Marketing e Comercial</h4>
+                                <div style='font-size:14px; line-height:1.7;'>
+                                    <b>Everest</b><br>
+                                    Agência de Marketing<br><br>
+                                    <b>Em aberto</b><br>
+                                    Analista Comercial
+                                </div>
+                            </td>
+
+                            <td style='width:50%; vertical-align:top; background:#fff; border-radius:12px; padding:14px; border-left:5px solid #A4262C;'>
+                                <h4 style='margin:0 0 8px 0; color:#590000;'>Administrativo Financeiro</h4>
+                                <div style='font-size:14px; line-height:1.7;'>
+                                    <b>Kelly Balsa</b><br>
+                                    Assistente Administrativo
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan='2' style='vertical-align:top; background:#fff; border-radius:12px; padding:14px; border-left:5px solid #590000;'>
+                                <h4 style='margin:0 0 8px 0; color:#590000;'>Tecnologia e Atendimento</h4>
+                                <table style='width:100%; border-collapse:collapse; font-size:14px;'>
+                                    <tr>
+                                        <td style='padding:8px; border-bottom:1px solid #eee;'><b>Cássio</b><br>Assistente TI</td>
+                                        <td style='padding:8px; border-bottom:1px solid #eee;'><b>Michele Dalmazo</b><br>Gestão</td>
+                                        <td style='padding:8px; border-bottom:1px solid #eee;'><b>Rodolfo Camargo</b><br>Gestão</td>
+                                    </tr>
+                                    <tr>
+                                        <td style='padding:8px;'><b>Andréia</b><br>Assist. Atendimento ao Cliente</td>
+                                        <td style='padding:8px;'><b>Bruno</b><br>Auxiliar TI</td>
+                                        <td style='padding:8px;'><b>Dylan</b><br>Auxiliar TI</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div style='background:#FAF4F4; border-radius:14px; padding:16px;'>
+                    <h3 style='color:#8F1E1E; margin:0 0 12px 0;'>Operação</h3>
+
+                    <div style='background:#fff; border-radius:12px; padding:14px; margin-bottom:12px; border-left:5px solid #590000;'>
+                        <h4 style='margin:0 0 8px 0; color:#590000;'>Gestão de Operações</h4>
+                        <div style='font-size:14px; line-height:1.7;'>
+                            <b>Tiago Garcia</b> — Gerente Operações
+                        </div>
+                    </div>
+
+                    <table style='width:100%; border-collapse:separate; border-spacing:10px;'>
+                        <tr>
+                            <td style='width:50%; vertical-align:top; background:#fff; border-radius:12px; padding:14px; border-left:5px solid #8F1E1E;'>
+                                <h4 style='margin:0 0 8px 0; color:#590000;'>Legalização</h4>
+                                <div style='font-size:14px; line-height:1.7;'>
+                                    <b>Pamela de Cassia</b><br>Analista Legalização<br><br>
+                                    <b>Camilly</b><br>Auxiliar Legalização
+                                </div>
+                            </td>
+
+                            <td style='width:50%; vertical-align:top; background:#fff; border-radius:12px; padding:14px; border-left:5px solid #8F1E1E;'>
+                                <h4 style='margin:0 0 8px 0; color:#590000;'>BPO Financeiro</h4>
+                                <div style='font-size:14px; line-height:1.7;'>
+                                    <b>Érica</b><br>Analista Adm. Financ.<br><br>
+                                    <b>Victória</b><br>Assistente Adm. Financ.<br><br>
+                                    <b>Michele Dalmazo</b> — Gestão<br>
+                                    <b>Rodolfo Camargo</b> — Gestão
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style='width:50%; vertical-align:top; background:#fff; border-radius:12px; padding:14px; border-left:5px solid #A4262C;'>
+                                <h4 style='margin:0 0 8px 0; color:#590000;'>Trabalhista</h4>
+                                <div style='font-size:14px; line-height:1.7;'>
+                                    <b>Beatriz Pereira</b><br>Analista DP Sênior<br><br>
+                                    <b>Mariana</b><br>Analista DP Junior<br><br>
+                                    <b>Rosevânia</b><br>Analista DP Junior<br><br>
+                                    <b>Maíra</b><br>Analista DP Junior<br><br>
+                                    <b>Lucas</b><br>Assistente DP Sênior<br><br>
+                                    <b>Bruna</b><br>Assistente DP Sênior<br><br>
+                                    <b>Lívia</b><br>Auxiliar DP
+                                </div>
+                            </td>
+
+                            <td style='width:50%; vertical-align:top; background:#fff; border-radius:12px; padding:14px; border-left:5px solid #A4262C;'>
+                                <h4 style='margin:0 0 8px 0; color:#590000;'>Fiscal</h4>
+                                <div style='font-size:14px; line-height:1.7;'>
+                                    <b>Beatriz Siqueira</b><br>Analista Fiscal Sênior<br><br>
+                                    <b>Ângela</b><br>Analista Fiscal Sênior<br><br>
+                                    <b>Daniele</b><br>Assistente Fiscal<br><br>
+                                    <b>Simone</b><br>Especialista Fiscal<br><br>
+                                    <b>Laura</b><br>Auxiliar Fiscal<br><br>
+                                    <b>Kauê</b><br>Auxiliar Fiscal
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan='2' style='vertical-align:top; background:#fff; border-radius:12px; padding:14px; border-left:5px solid #590000;'>
+                                <h4 style='margin:0 0 8px 0; color:#590000;'>Contabilidade</h4>
+                                <table style='width:100%; border-collapse:collapse; font-size:14px;'>
+                                    <tr>
+                                        <td style='width:33%; padding:8px; border-bottom:1px solid #eee;'><b>Ana Júlia</b><br>Estagiária</td>
+                                        <td style='width:33%; padding:8px; border-bottom:1px solid #eee;'><b>Pamela Simões</b><br>Analista Contábil Jr</td>
+                                        <td style='width:33%; padding:8px; border-bottom:1px solid #eee;'><b>Daliana</b><br>Especialista Contábil</td>
+                                    </tr>
+                                    <tr>
+                                        <td style='padding:8px; border-bottom:1px solid #eee;'><b>Ingrid</b><br>Analista Contábil Pl</td>
+                                        <td style='padding:8px; border-bottom:1px solid #eee;'><b>Keli</b><br>Analista Contábil Pl</td>
+                                        <td style='padding:8px; border-bottom:1px solid #eee;'><b>Regiane</b><br>Analista Contábil Jr</td>
+                                    </tr>
+                                    <tr>
+                                        <td style='padding:8px; border-bottom:1px solid #eee;'><b>Elaine</b><br>Analista Contábil Jr</td>
+                                        <td style='padding:8px; border-bottom:1px solid #eee;'><b>Leydiane</b><br>Assistente Contábil Jr</td>
+                                        <td style='padding:8px; border-bottom:1px solid #eee;'><b>Joad</b><br>Auxiliar Contábil</td>
+                                    </tr>
+                                    <tr>
+                                        <td style='padding:8px;'><b>Alexandre</b><br>Analista Contábil Jr</td>
+                                        <td style='padding:8px;'><b>Thaís</b><br>Assistente Contábil Pl</td>
+                                        <td style='padding:8px;'><b>Jhenifer</b><br>Auxiliar Contábil</td>
+                                    </tr>
+                                    <tr>
+                                        <td style='padding:8px;'><b>Miryhan</b><br>Auxiliar Contábil</td>
+                                        <td style='padding:8px;'></td>
+                                        <td style='padding:8px;'></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <p style='font-size:13px; color:#777; margin:16px 0 0 0; line-height:1.5;'>
+                    O organograma pode sofrer alterações conforme movimentações internas. Em caso de dúvida, consulte o RH ou a gestão da área.
+                </p>
+
+            </div>"
+        }
+        )
+    Children:
+      - ctRoot_4:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =If(App.Width < 600, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+            RadiusBottomLeft: =0
+            Width: =Parent.Width
+          Children:
+            - cmpMenuLateral_8:
+                Control: CanvasComponent
+                ComponentName: cmpMenuLateral
+                Properties:
+                  Height: =If(App.Width < 600, 72, Parent.Height)
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =If(App.Width < 600, 72, 0)
+                  LayoutMinWidth: =If(App.Width < 600, 72, 76)
+                  MenuAtivo: ="Onboarding"
+                  OnSelectCentral: =Navigate(Tela_Central, ScreenTransition.Fade)
+                  OnSelectComunicados: =Navigate(Tela_Radar, ScreenTransition.Fade)
+                  OnSelectDocumentos: =Navigate(Tela_BI, ScreenTransition.Fade)
+                  OnSelectFerramentas: =Navigate(Tela_Ferramentas, ScreenTransition.Fade)
+                  OnSelectInicio: =Navigate(Tela_Inicial, ScreenTransition.Fade)
+                  OnSelectOnboarding: |-
+                    =Set(conteudo, LookUp(
+                        colOnboarding,
+                        Chave = "organograma"
+                    ));
+
+                    Navigate(Tela_Onboarding, ScreenTransition.Fade)
+                  Width: =If(App.Width < 600, Parent.Width, If(App.Width < 900, 76, If(App.Width < 1200, 220, 280)))
+            - ctOptions_9:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Height: =If(App.Width < 600, Parent.Height - cmpMenuLateral_8.Height, Parent.Height)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =If(App.Width < 600, 12, If(App.Width < 900, 16, 20))
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingLeft: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingRight: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  PaddingTop: =If(App.Width < 600, 10, If(App.Width < 900, 12, 18))
+                  Width: =If(App.Width < 600, Parent.Width, Parent.Width - cmpMenuLateral_8.Width)
+                Children:
+                  - cmpTlHeader_2:
+                      Control: CanvasComponent
+                      ComponentName: cmpTlHeader
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Height: =If(App.Width < 600, 96, If(App.Height < 700, 96, 120))
+                        LayoutMinWidth: =200
+                        Subtitulo: ="Tudo que você precisa para se integrar ao grupo EFE!"
+                        Titulo: ="Onboarding"
+                        Width: =Parent.Width
+                  - ctExplorar_5:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.ExtraBold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =56 + RoundUp(CountIf(cmpButton_3.ItemsBotoes, Visivel) / Max(1, cmpButton_3.QtdColunas), 0) * (cmpButton_3.AlturaBotao + cmpButton_3.Lacunas) + 14
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Width: =Min(1280, Parent.Width)
+                      Children:
+                        - cmpButton_3:
+                            Control: CanvasComponent
+                            ComponentName: cmpButton
+                            Properties:
+                              AlturaBotao: =If(Parent.Width < 420, 112, If(Parent.Width < 600, 108, If(Parent.Width < 900, 102, 98)))
+                              Height: =Parent.Height
+                              ItemsBotoes: |-
+                                =Table(
+                                    {
+                                        Ordem: 1,
+                                        Chave: "CulturaValores",
+                                        Texto: "Cultura & Valores",
+                                        Subtexto: "Conheça os princípios e valores do Grupo EFE.",
+                                        Icone: Icon.Information,
+                                        TipoAcao: "Popup",
+                                        Destino: "CulturaValores",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 2,
+                                        Chave: "Beneficios",
+                                        Texto: "Benefícios",
+                                        Subtexto: "Acesse informações sobre benefícios internos.",
+                                        Icone: Icon.Document,
+                                        TipoAcao: "Popup",
+                                        Destino: "Beneficios",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 3,
+                                        Chave: "PoliticasInternas",
+                                        Texto: "Políticas internas",
+                                        Subtexto: "Consulte normas, políticas e orientações da empresa.",
+                                        Icone: Icon.Document,
+                                        TipoAcao: "Notify",
+                                        Destino: "",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 4,
+                                        Chave: "Organograma",
+                                        Texto: "Organograma",
+                                        Subtexto: "Visualize a estrutura organizacional.",
+                                        Icone: Icon.People,
+                                        TipoAcao: "Popup",
+                                        Destino: "Organograma",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 5,
+                                        Chave: "BoasPraticas",
+                                        Texto: "Boas práticas",
+                                        Subtexto: "Veja orientações para uma rotina mais clara e profissional.",
+                                        Icone: Icon.Check,
+                                        TipoAcao: "Popup",
+                                        Destino: "BoasPraticas",
+                                        Visivel: true
+                                    },
+                                    {
+                                        Ordem: 6,
+                                        Chave: "MetasObjetivos",
+                                        Texto: "Metas & Objetivos",
+                                        Subtexto: "Entenda a missão, visão e objetivos do Grupo EFE.",
+                                        Icone: Icon.Flag,
+                                        TipoAcao: "Popup",
+                                        Destino: "MetasObjetivos",
+                                        Visivel: true
+                                    }
+                                )
+                              Lacunas: =If(Parent.Width < 600, 8, 10)
+                              MostrarTitulo: =true
+                              OnSelecionar: |-
+                                =With(
+                                    {
+                                        item: cmpButton_3.ItemSelecionado,
+                                        conteudo: LookUp(
+                                            colOnboarding,
+                                            Chave = cmpButton_3.ItemSelecionado.Chave
+                                        )
+                                    },
+
+                                    Switch(
+                                        item.TipoAcao,
+
+                                        "Popup",
+                                        Set(varMostrarPopupOnboarding, false);
+                                        Set(varPopupOnboarding, Blank());
+
+                                        If(
+                                            IsBlank(item.Chave),
+                                            Notify(
+                                                "O botão foi clicado, mas não retornou a Chave.",
+                                                NotificationType.Warning
+                                            ),
+
+                                            IsBlank(conteudo),
+                                            Notify(
+                                                "Não encontrei conteúdo na colOnboarding para a chave: " & item.Chave &
+                                                " | Total na coleção: " & CountRows(colOnboarding),
+                                                NotificationType.Warning
+                                            ),
+
+                                            IsBlank(conteudo.Html),
+                                            Notify(
+                                                "Encontrei o registro, mas ele está sem HTML: " & item.Chave,
+                                                NotificationType.Warning
+                                            ),
+
+                                            Set(varPopupOnboarding, conteudo);
+                                            Set(varMostrarPopupOnboarding, true)
+                                        ),
+
+                                        "Notify",
+                                        Set(varMostrarPopupOnboarding, false);
+                                        Set(varPopupOnboarding, Blank());
+
+                                        Switch(
+                                            item.Chave,
+
+                                            "PoliticasInternas",
+                                            Notify(
+                                                "As políticas internas ainda não foram disponibilizadas no Conecta EFE.",
+                                                NotificationType.Information
+                                            ),
+
+                                            Notify(
+                                                "Ação ainda não configurada: " & item.Texto,
+                                                NotificationType.Warning
+                                            )
+                                        ),
+
+                                        Notify(
+                                            "Tipo de ação não configurado: " & item.TipoAcao,
+                                            NotificationType.Warning
+                                        )
+                                    )
+                                )
+                              QtdColunas: =If(Parent.Width < 520, 1, If(Parent.Width < 820, 2, 3))
+                              Titulo: ="|Conheça nossa empresa:"
+                              Width: =Parent.Width
+                  - ctPopupHTMLs:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =Min(680, App.Height - If(App.Width < 600, 104, 40))
+                        Visible: =varMostrarPopupOnboarding
+                        Width: =If(App.Width < 600, Parent.Width, Min(1000, Parent.Width))
+                        X: =(App.Width-Self.Width)/2
+                        Y: =(App.Height-Self.Height)/2
+                      Children:
+                        - HtmlBotoes:
+                            Control: HtmlViewer
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 0, 0, 0)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Open Sans'
+                              Height: =Parent.Height
+                              HtmlText: =Coalesce(varPopupOnboarding.Html,"SEM HTML")
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Width: =Parent.Width

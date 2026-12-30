@@ -1,0 +1,23 @@
+App:
+  Properties:
+    OnStart: |+
+      =Set(varUsuarioAtual, User().Email);
+
+      Set(
+          isAdmin,
+          varUsuarioAtual in [
+              "felipe@grupoefe.com.br",
+              "michele@grupoefe.com.br",
+              "rodolfo@grupoefe.com.br",
+              "suporte.ti@grupoefe.com.br",
+              "suporte.ti1@grupoefe.com.br",
+              "suporte.ti2@grupoefe.com.br",
+              "suporte.ti3@grupoefe.com.br",
+          ]
+      );
+
+      ClearCollect(colCronometro, {});
+
+      Refresh(tbHelpDesk);
+
+    Theme: =PowerAppsTheme

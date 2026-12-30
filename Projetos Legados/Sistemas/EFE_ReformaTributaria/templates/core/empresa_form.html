@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Cadastro da empresa | EFE{% endblock %}
+{% block conteudo %}
+<div class="panel" style="max-width:760px;margin:0 auto">
+  <h1>{% if empresa %}Editar empresa{% else %}Cadastro da empresa{% endif %}</h1>
+  <form method="post">{% csrf_token %}
+    <div class="grid g2">
+      {% for f in form %}<div><label>{{ f.label }}</label>{{ f }}{% if f.help_text %}<p class="muted">{{ f.help_text }}</p>{% endif %}{% if f.errors %}<p class="muted" style="color:#C0392B">{{ f.errors|striptags }}</p>{% endif %}</div>{% endfor %}
+    </div>
+    <p style="margin-top:1.2rem"><button class="btn" type="submit">Salvar e continuar</button> <a class="btn ghost" href="{% url 'painel' %}">Cancelar</a></p>
+  </form>
+</div>
+{% endblock %}

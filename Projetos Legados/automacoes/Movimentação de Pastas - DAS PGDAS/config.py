@@ -1,0 +1,1 @@
+df = r"Z:\Comum\TI\Automações - Auxiliares\Pastas Clientes\Clientes Ativos.xlsx"

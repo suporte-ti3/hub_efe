@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}CRM | EFE{% endblock %}
+{% block conteudo %}
+<h1>CRM do diagnóstico</h1>
+<p class="muted">Acompanhe cada empresa ao longo do funil de atendimento.</p>
+<div class="kanban">
+  {% for c in colunas %}
+  <div class="col">
+    <div style="display:flex;justify-content:space-between"><b>{{ c.label }}</b><span class="muted">{{ c.itens|length }}</span></div>
+    {% for e in c.itens %}
+      <div class="card">
+        <b style="font-size:.9rem">{{ e.razao_social }}</b>
+        <p class="muted" style="margin:.2rem 0">{{ e.responsavel|default:"Sem responsável" }}</p>
+        <form method="post">{% csrf_token %}
+          <input type="hidden" name="empresa_id" value="{{ e.id }}">
+          <select name="status" onchange="this.form.submit()">
+            {% for v, l in status_funil %}<option value="{{ v }}" {% if e.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+          </select>
+        </form>
+        <a class="muted" href="{% url 'diagnostico' e.id %}">Ver diagnóstico</a>
+      </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+Fazer Tela de confirmação para liberar lista
+
+Fazer esquema do aviso de agendamento de massagem. 
+
+Fazer Launch da impressão do home 
+
+Fazer arquivos de impressão salvos em deve serem nomeados como DEV através de variável de ambiente
+

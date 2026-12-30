@@ -1,0 +1,345 @@
+ComponentDefinitions:
+  cmpButton:
+    DefinitionType: CanvasComponent
+    CustomProperties:
+      AlturaBotao:
+        PropertyKind: Input
+        DisplayName: AlturaBotao
+        Description: Uma propriedade personalizada
+        DataType: Number
+        Default: =72
+      ItemSelecionado:
+        PropertyKind: Output
+        DisplayName: ItemSelecionado
+        Description: Uma propriedade personalizada
+        DataType: Record
+      ItemsBotoes:
+        PropertyKind: Input
+        DisplayName: ItemsBotoes
+        Description: Uma propriedade personalizada
+        DataType: Table
+        Default: |-
+          =Table(
+              {
+                  Ordem: 1,
+                  Chave: "Exemplo",
+                  Texto: "Botão exemplo",
+                  Subtexto: "Descrição do botão",
+                  Icone: Icon.ChevronRight,
+                  TipoAcao: "Link",
+                  Destino: "https://www.google.com",
+                  Visivel: true
+              }
+          )
+      Lacunas:
+        PropertyKind: Input
+        DisplayName: Lacunas
+        Description: Uma propriedade personalizada
+        DataType: Number
+        Default: =10
+      MostrarTitulo:
+        PropertyKind: Input
+        DisplayName: MostrarTitulo
+        Description: Uma propriedade personalizada
+        DataType: Boolean
+        Default: =true
+      OnSelecionar:
+        PropertyKind: Event
+        DisplayName: OnSelecionar
+        Description: Uma propriedade personalizada
+        ReturnType: None
+        Default: =false
+      QtdColunas:
+        PropertyKind: Input
+        DisplayName: QtdColunas
+        Description: Uma propriedade personalizada
+        DataType: Number
+        Default: =2
+      Titulo:
+        PropertyKind: Input
+        DisplayName: Titulo
+        Description: Uma propriedade personalizada
+        DataType: Text
+        Default: ="|Serviços Rápidos:"
+    Properties:
+      Height: =300
+      ItemSelecionado: |-
+        =Coalesce(
+            varItemSelecionado,
+            {
+                Ordem: 0,
+                Chave: "",
+                Texto: "",
+                Subtexto: "",
+                Icone: Icon.ChevronRight,
+                TipoAcao: "",
+                Destino: "",
+                Visivel: false
+            }
+        )
+      Width: =700
+    Children:
+      - ctRootCmpButton:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.ExtraBold
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height
+            RadiusBottomLeft: =If(Parent.Width < 600, 14, 18)
+            RadiusBottomRight: =If(Parent.Width < 600, 14, 18)
+            RadiusTopLeft: =If(Parent.Width < 600, 14, 18)
+            RadiusTopRight: =If(Parent.Width < 600, 14, 18)
+            Width: =Parent.Width
+          Children:
+            - imgFundoCmpButton:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(89, 0, 0, 1)
+                  DisplayMode: =DisplayMode.View
+                  Height: =Parent.Height
+                  Image: |-
+                    ="data:image/svg+xml;utf8," &
+                    EncodeUrl(
+                    "
+                    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 260' preserveAspectRatio='none'>
+                      <defs>
+                        <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+                          <stop offset='0%' stop-color='#ffffff'/>
+                          <stop offset='45%' stop-color='#fffafa'/>
+                          <stop offset='100%' stop-color='#f7eeee'/>
+                        </linearGradient>
+
+                        <linearGradient id='vinhoWave' x1='0' y1='1' x2='1' y2='0'>
+                          <stop offset='0%' stop-color='#590000' stop-opacity='0.90'/>
+                          <stop offset='40%' stop-color='#8f1e1e' stop-opacity='0.36'/>
+                          <stop offset='75%' stop-color='#b44a4a' stop-opacity='0.14'/>
+                          <stop offset='100%' stop-color='#ffffff' stop-opacity='0'/>
+                        </linearGradient>
+
+                        <linearGradient id='vinhoWaveTop' x1='1' y1='0' x2='0' y2='1'>
+                          <stop offset='0%' stop-color='#590000' stop-opacity='0.80'/>
+                          <stop offset='45%' stop-color='#8f1e1e' stop-opacity='0.34'/>
+                          <stop offset='100%' stop-color='#ffffff' stop-opacity='0'/>
+                        </linearGradient>
+
+                        <pattern id='dots' width='24' height='24' patternUnits='userSpaceOnUse'>
+                          <circle cx='4' cy='4' r='1.25' fill='#8f1e1e' opacity='0.16'/>
+                        </pattern>
+                      </defs>
+
+                      <rect width='900' height='260' fill='url(#bg)'/>
+
+                      <path d='M0 165 C110 195 185 230 315 225 C450 220 520 185 650 190 C760 194 825 225 900 207 L900 260 L0 260 Z'
+                            fill='url(#vinhoWave)'
+                            opacity='0.95'/>
+
+                      <path d='M0 205 C105 230 180 255 310 248 C455 240 530 215 650 218 C770 222 825 246 900 237 L900 260 L0 260 Z'
+                            fill='#590000'
+                            opacity='0.18'/>
+
+                      <path d='M620 0 C700 25 740 50 825 55 C860 57 885 48 900 40 L900 0 Z'
+                            fill='url(#vinhoWaveTop)'
+                            opacity='0.78'/>
+
+                      <path d='M-20 172 C95 202 170 218 290 210 C405 202 485 167 610 165 C735 163 820 190 930 168'
+                            fill='none'
+                            stroke='#8f1e1e'
+                            stroke-width='1.3'
+                            opacity='0.20'/>
+
+                      <path d='M-20 186 C95 214 175 232 300 224 C415 216 500 182 625 180 C742 178 828 205 930 186'
+                            fill='none'
+                            stroke='#590000'
+                            stroke-width='1'
+                            opacity='0.16'/>
+
+                      <rect x='24' y='38' width='190' height='72' fill='url(#dots)' opacity='0.55'/>
+                      <rect x='690' y='150' width='190' height='85' fill='url(#dots)' opacity='0.45'/>
+
+                      <circle cx='820' cy='195' r='4.8' fill='#8f1e1e' opacity='0.32'/>
+                      <circle cx='850' cy='215' r='2.8' fill='#590000' opacity='0.25'/>
+                      <circle cx='74' cy='66' r='3.8' fill='#8f1e1e' opacity='0.22'/>
+                      <circle cx='116' cy='84' r='2.5' fill='#590000' opacity='0.20'/>
+                    </svg>
+                    "
+                    )
+                  ImagePosition: =ImagePosition.Stretch
+                  Width: =Parent.Width
+            - galBotoesCmpButton:
+                Control: Gallery
+                Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Height: =Parent.Height - Self.Y - If(Parent.Width < 600, 8, 12)
+                  Items: |-
+                    =SortByColumns(
+                        Filter(
+                            cmpButton.ItemsBotoes,
+                            Visivel = true
+                        ),
+                        "Ordem",
+                        SortOrder.Ascending
+                    )
+                  ShowScrollbar: =false
+                  TemplatePadding: =If(Parent.Width < 600, 4, Max(4, RoundDown(cmpButton.Lacunas / 2, 0)))
+                  TemplateSize: =cmpButton.AlturaBotao
+                  Width: =Parent.Width - If(Parent.Width < 600, 16, 28)
+                  WrapCount: =Max(1, cmpButton.QtdColunas)
+                  X: =If(Parent.Width < 600, 8, 14)
+                  Y: =If(cmpButton.MostrarTitulo, If(Parent.Width < 600, 48, 52), 10)
+                Children:
+                  - ctCardCmpButton:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Height: =Parent.TemplateHeight
+                        RadiusBottomLeft: =If(Parent.Width < 220, 12, 14)
+                        RadiusBottomRight: =If(Parent.Width < 220, 12, 14)
+                        RadiusTopLeft: =If(Parent.Width < 220, 12, 14)
+                        RadiusTopRight: =If(Parent.Width < 220, 12, 14)
+                        Width: =Parent.TemplateWidth
+                      Children:
+                        - ctIconeCmpButton:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Height: =Self.Width
+                              Width: =If(Parent.Width < 220, 48, Min(60, Parent.Height * 0.58, Parent.Width * 0.22))
+                              X: =If(Parent.Width < 220, 10, 14)
+                              Y: =(Parent.Height - Self.Height) / 2
+                            Children:
+                              - shpBgIconeCmpButton:
+                                  Control: Circle
+                                  Properties:
+                                    BorderColor: =RGBA(89, 0, 0, 1)
+                                    Fill: =RGBA(227, 113, 115, 0.21)
+                                    Height: =Parent.Height
+                                    Width: =Parent.Width
+                              - icoItemCmpButton:
+                                  Control: Classic/Icon
+                                  Properties:
+                                    BorderColor: =RGBA(89, 0, 0, 1)
+                                    Color: =RGBA(89, 0, 0, 1)
+                                    Height: =Self.Width
+                                    Icon: =ThisItem.Icone
+                                    Width: =Max(20, Parent.Width - If(Parent.Width < 52, 14, 18))
+                                    X: =(Parent.Width-Self.Width)/2
+                                    Y: =(Parent.Height-Self.Height)/2
+                        - ctTextoCmpButton:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Height: =Parent.Height - 12
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =2
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              Width: =Max(72, icoSetaCmpButton.X - Self.X - 8)
+                              X: =ctIconeCmpButton.X + ctIconeCmpButton.Width + If(Parent.Width < 220, 8, 12)
+                              Y: =6
+                            Children:
+                              - lblTextoCmpButton:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(35, 35, 35, 1)
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =If(Parent.Width < 180, 38, 26)
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =If(Parent.Width < 180, 13.5, If(Parent.Width < 240, 14.5, 16))
+                                    Text: =ThisItem.Texto
+                                    Width: =Parent.Width
+                              - lblSubtextoCmpButton:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(71, 71, 71, 1)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =Max(34, Parent.Height - lblTextoCmpButton.Height - 12)
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =If(Parent.Width < 180, 10.5, 11.5)
+                                    Text: =ThisItem.Subtexto
+                                    Width: =Parent.Width
+                        - icoSetaCmpButton:
+                            Control: Classic/Icon
+                            Properties:
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Color: =RGBA(89, 0, 0, 1)
+                              Height: =Self.Width
+                              Icon: =Icon.ChevronRight
+                              Width: =If(Parent.Width < 190, 18, 22)
+                              X: =Parent.Width - Self.Width - If(Parent.Width < 220, 8, 10)
+                              Y: =(Parent.Height - Self.Height) / 2
+                        - btnFundoCardCmpButton:
+                            Control: Classic/Button
+                            Properties:
+                              BorderColor: =RGBA(227, 186, 190, 0.58)
+                              BorderThickness: =1
+                              Color: =RGBA(0, 0, 0, 0)
+                              DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                              DisabledColor: =RGBA(0, 0, 0, 0)
+                              Fill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =1
+                              Font: =Font.'Open Sans'
+                              Height: =Parent.Height - 4
+                              HoverBorderColor: =RGBA(227, 186, 190, 0.85)
+                              HoverColor: =RGBA(0, 0, 0, 0)
+                              HoverFill: =RGBA(255, 200, 200,0.15)
+                              OnSelect: |-
+                                =Set(varItemSelecionado, ThisItem);
+                                cmpButton.OnSelecionar()
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              PressedBorderColor: =RGBA(255, 184, 174, 1)
+                              PressedColor: =RGBA(0, 0, 0, 0)
+                              PressedFill: =RGBA(255, 200, 200,0.45)
+                              RadiusBottomLeft: =14
+                              RadiusBottomRight: =14
+                              RadiusTopLeft: =14
+                              RadiusTopRight: =14
+                              Text: =
+                              Width: =Parent.Width - 4
+                              X: =2
+                              Y: =2
+            - lblTituloCmpButton:
+                Control: Label
+                Properties:
+                  BorderColor: =RGBA(89, 0, 0, 1)
+                  Color: =RGBA(45, 45, 45, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =28
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =If(Parent.Width < 600, 11.5, 12.5)
+                  Text: =cmpButton.Titulo
+                  Visible: =cmpButton.MostrarTitulo
+                  Width: =Parent.Width - 2 * Self.X
+                  X: =If(Parent.Width < 600, 18, 28)
+                  Y: =If(Parent.Width < 600, 11, 14)
+            - Rectangle2:
+                Control: Rectangle
+                Properties:
+                  BorderColor: =RGBA(89, 0, 0, 1)
+                  Fill: =RGBA(164, 38, 44, 1)
+                  Height: =1
+                  Width: =Parent.Width - 2 * Self.X
+                  X: =If(Parent.Width < 600, 18, 30)
+                  Y: =If(Parent.Width < 600, 45, 50)

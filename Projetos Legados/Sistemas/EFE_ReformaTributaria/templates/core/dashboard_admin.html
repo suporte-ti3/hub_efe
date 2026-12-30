@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard executivo | EFE{% endblock %}
+{% block conteudo %}
+<h1>Dashboard executivo</h1>
+<p class="muted">Visão consolidada da carteira EFE.</p>
+
+<div class="grid g3" style="margin-top:1rem">
+  <div class="panel"><div class="kpi">{{ total }}</div><div class="muted">Empresas na carteira</div></div>
+  <div class="panel"><div class="kpi">{{ concluidos }}</div><div class="muted">Diagnósticos concluídos</div></div>
+  <div class="panel"><div class="kpi">{{ media_score }}</div><div class="muted">Score geral médio</div></div>
+  <div class="panel"><div class="kpi">{{ hibridos }}</div><div class="muted">Potencial modelo híbrido</div></div>
+  <div class="panel"><div class="kpi">{{ proximos_limite }}</div><div class="muted">Próximas do limite do Simples</div></div>
+  <div class="panel"><div class="kpi">{{ alto_risco|length }}</div><div class="muted">Empresas de alto risco</div></div>
+</div>
+
+<div class="grid g2" style="margin-top:1.2rem">
+  <div class="panel"><h2>Distribuição por risco</h2>
+    <table><tr><th>Classificação</th><th>Empresas</th></tr>{% for k, v in riscos %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% empty %}<tr><td colspan="2" class="muted">Sem diagnósticos concluídos.</td></tr>{% endfor %}</table>
+  </div>
+  <div class="panel"><h2>Funil</h2>
+    <table><tr><th>Status</th><th>Empresas</th></tr>{% for r in por_status %}<tr><td>{{ r.status }}</td><td>{{ r.n }}</td></tr>{% endfor %}</table>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:1.2rem">
+  <h2>Empresas</h2>
+  <table>
+    <tr><th>Empresa</th><th>Cidade/UF</th><th>Status</th><th>Score</th><th>Risco</th><th>Modelo</th><th></th></tr>
+    {% for e in empresas %}
+    <tr>
+      <td>{{ e.razao_social }}</td>
+      <td>{{ e.cidade }}{% if e.estado %}/{{ e.estado }}{% endif %}</td>
+      <td>{{ e.get_status_display }}</td>
+      <td>{{ e.questionario.score_geral|default:"—" }}</td>
+      <td>{% if e.questionario.classificacao_risco %}<span class="badge risco-{{ e.questionario.classificacao_risco }}">{{ e.questionario.classificacao_risco }}</span>{% else %}—{% endif %}</td>
+      <td>{{ e.questionario.modelo_recomendado|default:"—" }}</td>
+      <td><a href="{% url 'diagnostico' e.id %}">Ver</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
