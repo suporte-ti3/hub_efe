@@ -63,7 +63,8 @@ async function navigateTo(section) {
 const departmentAutomations = {
     "Tributário": [{ id: "movimentacao_das_pgdas", name: "Movimentação de Pastas - DAS PGDAS", open: openDas }],
     Geral: [
-        { id: "onvio_solicitacoes_gerais", name: "Onvio Solicitações Gerais", open: openOnvio }
+        { id: "onvio_solicitacoes_gerais", name: "Onvio Solicitações Gerais", open: openOnvio },
+        { id: "onvio_alerta_pendencias", name: "Onvio Alerta de Pendências", open: openAlertMonitor }
     ]
 };
 
@@ -198,4 +199,24 @@ async function openDas() {
         initDas(content.querySelector(".dasPage"));
         hubNativeReady.then(api=>api.record_automation_usage("movimentacao_das_pgdas")).catch(console.warn);
     } catch(error){if(version===navigationVersion)content.textContent="Não foi possível abrir a automação.";}
+}
+
+/** Abre o monitor visual, sem executar a rotina externa. */
+async function openAlertMonitor() {
+    if (onvioBusy || dasBusy) return;
+    const version = ++navigationVersion;
+    const content = document.getElementById("sectionContent");
+    document.getElementById("sectionTitle").textContent = "Onvio Alerta de Pendências";
+    content.textContent = "Carregando monitor...";
+    try {
+        const response = await fetch("html/automacoes/onvio_alerta_pendencias/index.html");
+        if (!response.ok) throw Error("HTTP " + response.status);
+        const html = await response.text();
+        if (version !== navigationVersion) return;
+        content.innerHTML = html;
+        initAlertMonitor(content.querySelector(".alertMonitor"));
+        hubNativeReady.then(api => api.record_automation_usage("onvio_alerta_pendencias")).catch(console.warn);
+    } catch (error) {
+        if (version === navigationVersion) content.textContent = "Não foi possível abrir o monitor.";
+    }
 }

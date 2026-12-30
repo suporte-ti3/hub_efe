@@ -151,7 +151,7 @@ class HubAPI:
         """Registra abertura da ferramenta, não envio de solicitações."""
         import time
         try:
-            if automation_id not in ("onvio_solicitacoes_gerais", "movimentacao_das_pgdas"):
+            if automation_id not in ("onvio_solicitacoes_gerais", "movimentacao_das_pgdas", "onvio_alerta_pendencias"):
                 raise ValueError("Automação desconhecida.")
             path = self._usage_path()
             with persistence.LOCK:
