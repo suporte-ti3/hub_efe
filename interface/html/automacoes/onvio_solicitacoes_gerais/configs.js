@@ -72,6 +72,7 @@ async function followJob(initial) {
         $("download-report").classList.add("hidden");
         while (true) {
             const job = await api().status();
+            if (!job) throw Error("Execução indisponível.");
             const log = $("execution-log");
             for (const entry of job.logs.slice(displayed)) {
                 const line = document.createElement("div");
@@ -148,6 +149,7 @@ async function initialize() {
         const data = {version, codes, missing, with_attachments:mode(), files:mode()?files.map(f=>f.id):[]};
         for (const key of ["email","password","subject","description","department"]) data[key] = $(key).value;
         await api().start(data);
+        $("password").value = "";
         $("execution-log").replaceChildren();
         $("execution-section").classList.remove("hidden");
         await followJob(await api().status());
