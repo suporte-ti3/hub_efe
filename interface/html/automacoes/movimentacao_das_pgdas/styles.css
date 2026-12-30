@@ -1,0 +1,25 @@
+/* Interface DAS-PGDAS: utiliza exclusivamente os temas do Hub. */
+.dasPage {max-width: 850px; margin: 0 auto; display:grid; gap:16px;}
+.dasPage .backButton {justify-self:start;}
+.dasPage .dasIntro {color:var(--muted); margin:0;}
+.dasPage .dasCard {background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; display:grid; gap:14px;}
+.dasPage h2 {font-size:1.1rem; margin:0;}
+.dasPage .dasHeading,.dasPage .dasLine,.dasPage .dasActions {display:flex; align-items:center; gap:12px; justify-content:space-between;}
+.dasPage button,.dasPage input,.dasPage output {font:inherit; color:var(--text); background:var(--background); border:1px solid var(--border); border-radius:8px; padding:10px 12px;}
+.dasPage button {cursor:pointer;}
+.dasPage button:hover:not(:disabled) {border-color:var(--accent);}
+.dasPage button:disabled {opacity:.5; cursor:default;}
+.dasPage input,.dasPage output {flex:1; min-width:0; overflow-wrap:anywhere;}
+.dasPage .dasMetrics {display:flex; gap:12px; flex-wrap:wrap;}
+.dasPage .dasMetrics>div {flex:1; min-width:100px; background:var(--background); border-radius:8px; padding:12px; display:grid; gap:6px;}
+.dasPage small {color:var(--muted);}
+.dasPage strong {font-size:1.15rem;}
+.dasPage .dasCalendarWrap {position:relative;}
+.dasPage .dasCalendar {position:absolute; z-index:5; top:100%; left:0; width:min(300px,100%); padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 8px 24px #0004;}
+.dasPage .dasMonths {display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px;}
+.dasPage [hidden] {display:none!important;}
+.dasPage progress {width:100%; accent-color:var(--accent);}
+.dasPage pre {white-space:pre-wrap; overflow-wrap:anywhere; height:160px; overflow:auto; background:var(--background); padding:12px; border-radius:8px; margin:0; font-size:.82rem;}
+.dasPage .dasActions {justify-content:flex-end;}
+.dasPage .dasPrimary {background:var(--accent); color:#111; font-weight:600;}
+.dasPage [data-das="status"] {margin:0; color:var(--muted);}

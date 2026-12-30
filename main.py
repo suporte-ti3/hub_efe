@@ -30,6 +30,8 @@ class HubAPI:
         self._onvio_owner = None
         self._onvio_lock = RLock()
         self._window = None
+        self._das = None
+        self._das_owner = None
 
     def login(self):
         return self._auth.login()
@@ -40,8 +42,10 @@ class HubAPI:
     def logout(self):
         with self._onvio_lock:
             if not self._can_close():
-                return {"success": False, "message": "Aguarde a conclusão do Onvio."}
+                return {"success": False, "message": "Aguarde a conclusão da automação."}
             self._reset_onvio()
+            self._das = None
+            self._das_owner = None
             return self._auth.logout()
 
     def _reset_onvio(self):
@@ -52,7 +56,7 @@ class HubAPI:
 
     def _can_close(self):
         with self._onvio_lock:
-            return not self._onvio or self._onvio._can_close()
+            return (not self._onvio or self._onvio._can_close()) and (not self._das or not self._das.status()["active"])
 
     def _onvio_call(self, method, *args):
         """Isola os dados do robô por sessão corporativa."""
@@ -94,6 +98,40 @@ class HubAPI:
         return self._onvio_call("report")
 
 
+    def _das_call(self, method, *args):
+        """Isola o controlador DAS por conta e impede operações concorrentes."""
+        try:
+            with self._onvio_lock:
+                identity = self._auth.session.current()
+                if not identity:
+                    raise PermissionError("Sessão indisponível.")
+                if self._das_owner != identity["id"]:
+                    if not self._can_close():
+                        raise RuntimeError("Operação em andamento.")
+                    from applications.rpas.movimentacao_das_pgdas.api import DasAPI
+                    self._das = DasAPI(self._window)
+                    self._das_owner = identity["id"]
+                if method == "start" and not self._can_close():
+                    raise RuntimeError("Operação em andamento.")
+                return {"success": True, "data": getattr(self._das, method)(*args)}
+        except Exception as error:
+            return {"success": False, "message": str(error)}
+
+    def das_metadata(self):
+        return self._das_call("metadata")
+
+    def das_refresh(self):
+        return self._das_call("refresh")
+
+    def das_select(self):
+        return self._das_call("select")
+
+    def das_start(self, data):
+        return self._das_call("start", data)
+
+    def das_status(self):
+        return self._das_call("status")
+
     def _usage_path(self):
         """Histórico local separado pelo identificador da conta Microsoft."""
         import hashlib
@@ -113,7 +151,7 @@ class HubAPI:
         """Registra abertura da ferramenta, não envio de solicitações."""
         import time
         try:
-            if automation_id not in ("onvio_solicitacoes_gerais",):
+            if automation_id not in ("onvio_solicitacoes_gerais", "movimentacao_das_pgdas"):
                 raise ValueError("Automação desconhecida.")
             path = self._usage_path()
             with persistence.LOCK:

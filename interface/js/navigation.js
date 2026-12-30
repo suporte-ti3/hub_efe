@@ -21,7 +21,7 @@ let navigationVersion = 0;
 
 /** @param {string} section - Identificador da seção. */
 async function navigateTo(section) {
-    if (onvioBusy) { alert('Aguarde a operação do Onvio terminar.'); return; }
+    if (onvioBusy || dasBusy) { alert('Aguarde a operação terminar.'); return; }
     if (!Object.hasOwn(sections, section)) return;
     const version = ++navigationVersion;
     const content = document.getElementById("sectionContent");
@@ -61,6 +61,7 @@ async function navigateTo(section) {
 
 /** Registro das automações disponíveis por departamento. */
 const departmentAutomations = {
+    "Tributário": [{ id: "movimentacao_das_pgdas", name: "Movimentação de Pastas - DAS PGDAS", open: openDas }],
     Geral: [
         { id: "onvio_solicitacoes_gerais", name: "Onvio Solicitações Gerais", open: openOnvio }
     ]
@@ -68,7 +69,7 @@ const departmentAutomations = {
 
 /** @param {string} name - Nome do departamento. */
 function openDepartment(name) {
-    if (onvioBusy) return;
+    if (onvioBusy || dasBusy) return;
     ++navigationVersion;
     const content = document.getElementById("sectionContent");
     document.getElementById("sectionTitle").textContent = name;
@@ -180,4 +181,21 @@ async function openOnvio() {
             if (!result.success) console.warn(result.message);
         }).catch(error => console.warn("Histórico indisponível", error));
     } catch (error) { if (version === navigationVersion) content.textContent = "Não foi possível abrir a automação."; }
+}
+
+/** Abre a interface de movimentação DAS-PGDAS. */
+async function openDas() {
+    if (onvioBusy || dasBusy) return;
+    const version=++navigationVersion, content=document.getElementById("sectionContent");
+    document.getElementById("sectionTitle").textContent="Movimentação de Pastas - DAS PGDAS";
+    content.textContent="Carregando automação...";
+    try {
+        const response=await fetch("html/automacoes/movimentacao_das_pgdas/index.html");
+        if(!response.ok) throw Error("HTTP "+response.status);
+        const html=await response.text();
+        if(version!==navigationVersion)return;
+        content.innerHTML=html;
+        initDas(content.querySelector(".dasPage"));
+        hubNativeReady.then(api=>api.record_automation_usage("movimentacao_das_pgdas")).catch(console.warn);
+    } catch(error){if(version===navigationVersion)content.textContent="Não foi possível abrir a automação.";}
 }

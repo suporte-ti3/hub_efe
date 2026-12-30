@@ -1,0 +1,17 @@
+<section class="dasPage">
+<button class="backButton" data-das="back">← Voltar ao departamento</button>
+<p class="dasIntro">Organize os documentos tributários nas pastas dos clientes.</p>
+<section class="dasCard">
+<div class="dasHeading"><h2>Base de clientes</h2><button data-das="refresh">↻ Atualizar base</button></div>
+<div class="dasMetrics"><div><small>Clientes carregados</small><strong data-das="count">—</strong></div><div><small>Última atualização</small><strong data-das="updated">—</strong></div></div>
+</section>
+<section class="dasCard">
+<h2>Configuração do processamento</h2>
+<label for="dasCompetence">Competência</label>
+<div class="dasCalendarWrap"><div class="dasLine"><input id="dasCompetence" data-das="competence" placeholder="MM/AAAA" maxlength="7" inputmode="numeric"><button data-das="calendar" aria-label="Abrir calendário" aria-expanded="false">▦ Calendário</button></div>
+<div class="dasCalendar" data-das="picker" hidden><div class="dasHeading"><button data-das="prev" aria-label="Ano anterior">‹</button><strong data-das="year"></strong><button data-das="next" aria-label="Próximo ano">›</button></div><div class="dasMonths" data-das="months"></div></div></div>
+<label>Diretório de origem</label><div class="dasLine"><output data-das="source">Selecione o diretório...</output><button data-das="select">Selecionar</button></div>
+</section>
+<section class="dasCard"><h2>Processamento</h2><div class="dasMetrics"><div><small>Encontrados</small><strong data-das="total">0</strong></div><div><small>Movidos</small><strong data-das="moved">0</strong></div><div><small>Ocorrências</small><strong data-das="errors">0</strong></div></div><progress data-das="progress" max="1" value="0"></progress><pre data-das="logs" role="log">Aguardando processamento...</pre></section>
+<p data-das="status" role="status"></p><div class="dasActions"><button data-das="clear">Limpar</button><button class="dasPrimary" data-das="run">▶ Executar processo</button></div>
+</section>
